@@ -1,0 +1,17 @@
+# Competition data (download from Kaggle; do not redistribute)
+data/
+app/img/
+*.csv
+
+# Trained model artifacts (regenerate with notebook/train_baseline.py)
+*.pkl
+
+# Secrets / local config
+.env
+*.env
+kaggle.json
+
+# Python / OS noise
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
