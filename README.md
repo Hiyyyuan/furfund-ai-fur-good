@@ -25,7 +25,7 @@ boarding needs into small, concrete donation tiers.
    against receipts, and donors see the update. The demo simulates this flow.
 
 The demo pool is 16 real pets from the competition test set, scored by the
-baseline model, with needs inferred from their vaccination/deworming/neutering
+v2 ensemble model, with needs inferred from their vaccination/deworming/neutering
 status. Fundraising progress figures in the demo are illustrative. An
 in-browser, rule-based story generator (English/中文) drafts an adoption story
 from each pet's real listing fields — no API key in the browser; production
@@ -33,24 +33,28 @@ would swap in a server-side LLM call with the same fields.
 
 ## Model
 
-`notebook/train_baseline.py` — HistGradientBoosting (180 iterations, 28
-features; breed/state frequency encoding). Leakage controls: `PetID` and
-`RescuerID` are dropped (RescuerID has zero train/test overlap), and only
-fields known at listing time are used. See `docs/EDA.md` for the data audit
-(e.g. pets with no photo have a 72.4% lag rate vs 49.2% with a photo).
+`notebook/train_v2.py` — ensemble of LightGBM, CatBoost, XGBoost,
+HistGradientBoosting and a TF-IDF logistic-regression head over the listing
+description, with smoothed target/frequency encoding and Platt calibration.
+`notebook/train_baseline.py` is the v1 HistGradientBoosting baseline.
+Leakage controls: `PetID` and `RescuerID` are dropped (RescuerID has zero
+train/test overlap), only fields known at listing time are used, and all
+encoders/TF-IDF are fitted inside each CV fold. See `docs/EDA.md` for the
+data audit (e.g. pets with no photo have a 72.4% lag rate vs 49.2% with a
+photo) and `docs/WRITEUP.md` / `docs/DEMO_VIDEO.md` for the submission draft
+and demo script.
 
-Baseline results (5-fold CV, `model/metrics.json`):
+Results (same 5-fold CV, seed 42, `model/metrics.json`):
 
-| Metric | Value |
-|---|---|
-| Lag-risk AUC | 0.732 (v2 ensemble, 5-fold CV) |
-| Average precision | 0.696 |
-| Log loss | 0.628 |
-| Accuracy @0.5 | 0.647 (majority baseline 0.503) |
-| 5-class QWK | 0.343 |
+| Metric | v1 baseline | v2 ensemble |
+|---|---|---|
+| Lag-risk AUC | 0.702 | **0.732** |
+| Average precision | 0.696 | **0.730** |
+| Log loss | 0.628 | **0.606** (0.605 after Platt) |
+| Accuracy @0.5 | 0.647 | **0.669** (majority baseline 0.503) |
 
-Top features (permutation importance): Age ≫ Breed frequency > PhotoAmt >
-Sterilized > State frequency.
+Slice AUCs (v2): dogs 0.747, cats 0.705. Top baseline features (permutation
+importance): Age ≫ Breed frequency > PhotoAmt > Sterilized > State frequency.
 
 ## Repository structure
 
@@ -58,10 +62,14 @@ Sterilized > State frequency.
 index.html                  Self-contained demo site (photos embedded; GitHub Pages root)
 app/index.html              Site template (references img/*.jpg)
 scripts/build_site.py       Embeds photos into app/index.html -> index.html
-notebook/train_baseline.py  Reproducible baseline training + evaluation
-notebook/lag_risk_baseline.ipynb  Notebook version of the baseline
-model/metrics.json          Baseline metrics and feature importance
+notebook/train_v2.py        v2 ensemble training + evaluation (--ablation)
+notebook/train_baseline.py  v1 baseline training + evaluation
+notebook/lag_risk_baseline.ipynb  Public notebook (v2)
+model/metrics.json          Metrics, ablation and slice results
 docs/EDA.md                 Exploratory data analysis notes
+docs/COST.md                Per-1,000-MAU cost model (sourced)
+docs/WRITEUP.md             Kaggle writeup draft (<=1,500 words)
+docs/DEMO_VIDEO.md          <=3-minute demo video script + shot list
 ```
 
 ## Run locally
@@ -74,8 +82,9 @@ open index.html            # or: python -m http.server
 # (needs the competition photos in app/img/, not committed)
 python scripts/build_site.py
 
-# Retrain the baseline (needs competition CSVs in data/train, data/test)
-python notebook/train_baseline.py
+# Retrain (needs competition CSVs in data/train, data/test)
+python notebook/train_v2.py            # v2 ensemble
+python notebook/train_baseline.py      # v1 baseline
 ```
 
 ## Data & cost notes
@@ -86,5 +95,5 @@ python notebook/train_baseline.py
 - The site is a single static file (~0.4 MB) with zero external requests, so
   hosting on GitHub Pages / any static free tier costs ~RM 0 at demo scale;
   the dominant production cost is payment processing fees. A full
-  per-1,000-active-users cost model is part of the competition writeup.
+  per-1,000-active-users cost model is in `docs/COST.md`.
 - No secrets, API keys or credentials are stored in this repository.

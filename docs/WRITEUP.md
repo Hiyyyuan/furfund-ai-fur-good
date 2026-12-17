@@ -1,0 +1,135 @@
+<!-- Kaggle Writeup draft, 2026-12-17. Body below the title is the submission
+     text; keep it <=1,500 words (count in progress.md). Placeholders in
+     [brackets] to fill at submission: notebook URL, video URL.
+     Demo: https://hiyyyuan.github.io/furfund-ai-fur-good/
+     Code: https://github.com/Hiyyyuan/furfund-ai-fur-good -->
+
+# FurFund — the pets waiting longest, funded first
+
+Every shelter knows the pattern: kittens and puppies are adopted in days,
+while older, mixed-breed, unphotogenic animals wait months — eating,
+needing vaccinations and neutering, and quietly draining the budget that
+keeps the shelter open. Donors, meanwhile, give to whoever tells the best
+story, not to whoever needs it most. FurFund closes that gap. A model
+trained on 14,993 real PetFinder.my listings predicts which animals are
+likely to wait 31+ days for adoption, and our web app surfaces those pets
+first, turning each one's concrete needs — food, vaccination, neutering,
+boarding — into small, itemised donations.
+
+**Live demo:** https://hiyyyuan.github.io/furfund-ai-fur-good/ ·
+**Code:** https://github.com/Hiyyyuan/furfund-ai-fur-good ·
+**Notebook:** [public Kaggle notebook URL] · **Video:** [YouTube URL]
+
+## The problem in the data
+
+AdoptionSpeed in the training data is sobering: only 2.7% of pets are
+adopted the same day, while 49.7% wait 31 days or more (21.7% take 31–90
+days; 28.0% are still waiting after 100 days). The wait is not random.
+Pets listed without a photo lag at 72.4%, versus 49.2% with a photo. Dogs
+lag more than cats (53.7% vs 45.1%). Age is the single strongest signal.
+In other words, the animals most likely to be scrolled past are
+identifiable on the day they are listed — early enough for fundraising to
+help, rather than after months of boarding costs have accumulated.
+
+## What we built
+
+1. **Lag-risk triage.** Each listing gets a calibrated probability of
+   waiting 31+ days. The donor feed is ranked by this score, so attention
+   flows to the longest-waiting animals first instead of the cutest
+   thumbnails.
+2. **Concrete donation tiers.** Shelters confirm a real, itemised need per
+   pet (RM 20 food/week, RM 50 food/month, RM 120 vaccination + deworming,
+   RM 250 neutering/vet). Donors fund a named need for a named animal, not
+   a general pool.
+3. **AI story assistant.** Many rescuers write two flat lines and lose the
+   donor. Our generator drafts a warm, specific adoption story (English and
+   中文, three variants, one-tap copy) from the pet's real listing fields.
+   The demo runs a rule-based version in the browser — no API key exposed;
+   production swaps in a server-side LLM call with the same fields.
+4. **Shelter dashboard.** Rescuers list a pet and its need in under a
+   minute; the model scores it immediately and the story assistant drafts
+   its page.
+
+The demo pool is 16 real pets from the competition test set with real
+photos and model scores; needs are inferred from their vaccination,
+deworming and neutering status, and fundraising progress figures are
+illustrative. Checkout is a demo flow — no real payment is taken.
+
+## Who pays, and how money reaches shelters
+
+Donors pay by card/FPX/GrabPay through a Malaysian payment provider
+(Stripe Malaysia pricing used in our costing). In production, funds are
+held against the pet's itemised need and released to the verified
+shelter/rescuer against receipts (vet invoice, food purchase), with the
+update shown to donors. This "fund a need, verify the receipt" loop is
+the trust mechanism: it is what lets a first-time donor give RM 50 to an
+animal they will never meet. Shelters pay nothing to list; the platform's
+only variable cost is payment processing.
+
+## The model, honestly validated
+
+Target: binary lag risk, AdoptionSpeed ≥ 3 (31+ days or not adopted;
+positive rate 49.7%). We deliberately do not predict the 5-class label —
+the fundraising decision only needs "will this pet wait?", and a
+calibrated probability ranks a feed better than a class.
+
+Leakage controls: `PetID` is dropped; `RescuerID` is dropped (5,595
+rescuers in train, zero overlap with test — target-encoding it would leak
+and could not generalise); only fields known at listing time are used;
+every encoder, TF-IDF vocabulary and SVD is fitted inside each CV fold;
+early stopping uses an inner split, never the outer validation fold.
+
+The v2 model is an ensemble of LightGBM, CatBoost, XGBoost,
+HistGradientBoosting and a TF-IDF (1–2 gram) logistic-regression head over
+the listing description, with hand-built text features, smoothed
+target/frequency encoding, and Platt calibration. Same 5-fold CV (seed 42)
+for both versions:
+
+| Metric | v1 baseline (HGB) | v2 ensemble |
+|---|---|---|
+| AUC | 0.702 | **0.732** |
+| Average precision | 0.696 | **0.730** |
+| Log loss | 0.628 | **0.606** |
+| Accuracy @0.5 | 0.647 | **0.669** |
+
+Ablation (HGB): 0.701 → +target encoding 0.709 → +TF-IDF SVD 0.718; the
+full ensemble reaches 0.732. Slice AUCs: dogs 0.747, cats 0.705. We also
+report a weakness: pets without photos are under-predicted (mean
+prediction 0.670 vs actual lag rate 0.724), so cross-group ranking needs
+care — in production we would add a no-photo uplift and prompt rescuers
+to add a photo, the cheapest intervention in the whole system. Image
+embeddings are the next modelling step; they are not in v2 and we do not
+claim them.
+
+Crucially, the score never hides an animal. It only orders fundraising
+exposure; every pet remains adoptable and listed, and shelters confirm
+every need. The model directs money toward waiting, not away from worth.
+
+## Cost per 1,000 active users
+
+FurFund is a static site with batch-scored listings, so infrastructure is
+effectively free at launch scale: **≈ RM 0–21 per 1,000 monthly active
+users** (hosting, images and story generation fit published free tiers;
+RM 21 is an optional paid server tier, per account — so per-user cost
+falls as we grow). The real cost is payment processing: Stripe Malaysia
+charges 3% + RM 1.00, i.e. RM 2.50 (5.0%) on a RM 50 gift. Under a
+deliberately conservative assumption — 0.5% of monthly users donate
+RM 50 — 1,000 users raise RM 250 gross, RM 237.50 after fees, covering
+infrastructure more than ten times over. Break-even is below one donor
+per 1,000 users. Full itemised model, sources and assumptions:
+`docs/COST.md` in the repo.
+
+## Impact and what happens next
+
+If FurFund works, three things change: long-waiting pets get funded
+*before* boarding debt accumulates; rescuers who cannot write marketing
+copy still get a story that converts; and donors see a receipt, so they
+give again. The system is cheap enough for a single shelter to run and
+simple enough to white-label for PetFinder.my's rescuer network.
+
+Next steps, in order: image-embedding features; a no-photo uplift and
+photo prompt; real shelter verification and receipt upload; recurring
+monthly giving (the demo tiers are already shaped for it). We would
+rather ship a small, honest, working loop — triage, fund, verify — than a
+larger promise. The pets waiting longest should not also have to wait for
+the technology.
