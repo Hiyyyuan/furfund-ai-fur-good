@@ -19,7 +19,7 @@ with no photo wait seventy-two percent of the time. The model spots them
 on day one, while help is still cheap."
 
 **[0:42]** "This is the live demo. Sixteen real pets from the competition
-test set, ranked by lag-risk. Angel here: seventy-nine percent chance of
+test set, ranked by lag-risk. Angel here: eighty-nine percent chance of
 waiting over a month. Not because she's any less lovable — because pets
 like her are the easiest to scroll past."
 
@@ -45,7 +45,7 @@ monthly users. The real cost is payment fees — about five percent. If
 just half a percent of users give fifty ringgit, a thousand users raise
 two hundred and fifty ringgit a month. Break-even is less than one donor."
 
-**[2:38]** "Our model scores 0.732 AUC in five-fold cross-validation, up
+**[2:38]** "Our model scores 0.743 AUC in five-fold cross-validation, up
 from a 0.702 baseline — validated honestly, no leakage, code and notebook
 public. FurFund: the pets waiting longest, funded first."
 
@@ -55,7 +55,7 @@ public. FurFund: the pets waiting longest, funded first."
 |---|---|---|
 | 0:00–0:18 | Hero | Open demo, slow scroll to pet grid |
 | 0:18–0:42 | Pet grid | Filter "Highest lag-risk"; hover lag-risk tags |
-| 0:42–1:02 | Angel card (79%) | Scroll to Angel, pause on photo + tag |
+| 0:42–1:02 | Angel card (89%) | Scroll to Angel, pause on photo + tag |
 | 1:02–1:30 | Donate dialog | Tap Donate → select RM 120 tier → confirm demo checkout → close |
 | 1:30–1:55 | AI story dialog | Tap ✨ AI story → switch English/中文 → "Another version" → Copy |
 | 1:55–2:12 | Shelter dashboard | Bottom nav "Shelters" → fill name/need/target → Preview listing → back to grid top |
@@ -67,7 +67,7 @@ public. FurFund: the pets waiting longest, funded first."
 - [ ] Record at 1080p, mobile-width window (~430px) centred, cursor visible
 - [ ] Voiceover recorded separately, normalised; background music optional, low
 - [ ] Burn in English captions (script above); check "RM" read as "ringgit"
-- [ ] Verify Angel's on-screen risk matches script (79% after v2 rescore;
+- [ ] Verify Angel's on-screen risk matches script (89% after v3 rescore;
       re-check if model changes again)
 - [ ] Export ≤3:00, upload to YouTube, paste URL into WRITEUP.md and the
       Kaggle Media Gallery; keep video public through judging

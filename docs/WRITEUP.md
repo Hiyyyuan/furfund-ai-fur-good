@@ -1,6 +1,7 @@
 <!-- Kaggle Writeup draft, 2026-12-17. Body below the title is the submission
      text; keep it <=1,500 words (count in progress.md). Placeholders in
-     [brackets] to fill at submission: notebook URL, video URL.
+     [brackets] to fill at submission: video URL. Notebook public 2026-12-18:
+     https://www.kaggle.com/code/huyuanbo/furfund-lag-risk-model-ai-fur-good
      Demo: https://hiyyyuan.github.io/furfund-ai-fur-good/
      Code: https://github.com/Hiyyyuan/furfund-ai-fur-good -->
 
@@ -18,7 +19,7 @@ boarding — into small, itemised donations.
 
 **Live demo:** https://hiyyyuan.github.io/furfund-ai-fur-good/ ·
 **Code:** https://github.com/Hiyyyuan/furfund-ai-fur-good ·
-**Notebook:** [public Kaggle notebook URL] · **Video:** [YouTube URL]
+**Notebook:** https://www.kaggle.com/code/huyuanbo/furfund-lag-risk-model-ai-fur-good · **Video:** [YouTube URL]
 
 ## The problem in the data
 
@@ -79,27 +80,33 @@ and could not generalise); only fields known at listing time are used;
 every encoder, TF-IDF vocabulary and SVD is fitted inside each CV fold;
 early stopping uses an inner split, never the outer validation fold.
 
-The v2 model is an ensemble of LightGBM, CatBoost, XGBoost,
-HistGradientBoosting and a TF-IDF (1–2 gram) logistic-regression head over
-the listing description, with hand-built text features, smoothed
-target/frequency encoding, and Platt calibration. Same 5-fold CV (seed 42)
-for both versions:
+The v3 model is an ensemble of LightGBM, CatBoost, XGBoost and
+HistGradientBoosting, plus TF-IDF (1–2 gram) and photo-embedding
+logistic-regression heads, with hand-built text features, smoothed
+target/frequency encoding, and Platt calibration. v3 adds the first
+listing photo: handcrafted photo-quality statistics (brightness,
+sharpness, colourfulness, centre-vs-border contrast) and a pretrained
+ResNet50 embedding compressed to 32 PCA components, fitted inside each
+fold. Same 5-fold CV (seed 42) for all versions:
 
-| Metric | v1 baseline (HGB) | v2 ensemble |
-|---|---|---|
-| AUC | 0.702 | **0.732** |
-| Average precision | 0.696 | **0.730** |
-| Log loss | 0.628 | **0.606** |
-| Accuracy @0.5 | 0.647 | **0.669** |
+| Metric | v1 baseline (HGB) | v2 ensemble | v3 ensemble (+photo) |
+|---|---|---|---|
+| AUC | 0.702 | 0.732 | **0.743** |
+| Average precision | 0.696 | 0.730 | **0.737** |
+| Log loss | 0.628 | 0.606 | **0.598** (0.597 after Platt) |
+| Accuracy @0.5 | 0.647 | 0.669 | **0.679** |
 
-Ablation (HGB): 0.701 → +target encoding 0.709 → +TF-IDF SVD 0.718; the
-full ensemble reaches 0.732. Slice AUCs: dogs 0.747, cats 0.705. We also
-report a weakness: pets without photos are under-predicted (mean
-prediction 0.670 vs actual lag rate 0.724), so cross-group ranking needs
-care — in production we would add a no-photo uplift and prompt rescuers
-to add a photo, the cheapest intervention in the whole system. Image
-embeddings are the next modelling step; they are not in v2 and we do not
-claim them.
+Ablation on a single LightGBM (same folds): tabular+text 0.728 →
++photo-quality stats 0.733 → +photo embedding 0.737; the full ensemble
+reaches 0.743 (simple-mean 0.743, reported alongside the weighted
+ensemble for honesty). The photo alone carries real signal — an
+embedding-only head scores 0.668 AUC — which matches the product story:
+how a pet is presented changes how long it waits. Slice AUCs (v3): dogs
+0.757, cats 0.717. We also report a weakness: pets without photos are
+still under-predicted (mean prediction 0.699 vs actual lag rate 0.724),
+so cross-group ranking needs care — in production we would add a
+no-photo uplift and prompt rescuers to add a photo, the cheapest
+intervention in the whole system.
 
 Crucially, the score never hides an animal. It only orders fundraising
 exposure; every pet remains adoptable and listed, and shelters confirm
@@ -127,8 +134,7 @@ copy still get a story that converts; and donors see a receipt, so they
 give again. The system is cheap enough for a single shelter to run and
 simple enough to white-label for PetFinder.my's rescuer network.
 
-Next steps, in order: image-embedding features; a no-photo uplift and
-photo prompt; real shelter verification and receipt upload; recurring
+Next steps, in order: a no-photo uplift and photo prompt; real shelter verification and receipt upload; recurring
 monthly giving (the demo tiers are already shaped for it). We would
 rather ship a small, honest, working loop — triage, fund, verify — than a
 larger promise. The pets waiting longest should not also have to wait for
