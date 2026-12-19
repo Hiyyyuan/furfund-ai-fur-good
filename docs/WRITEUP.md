@@ -19,7 +19,7 @@ boarding — into small, itemised donations.
 
 **Live demo:** https://hiyyyuan.github.io/furfund-ai-fur-good/ ·
 **Code:** https://github.com/Hiyyyuan/furfund-ai-fur-good ·
-**Notebook:** https://www.kaggle.com/code/huyuanbo/furfund-lag-risk-model-ai-fur-good · **Video:** [YouTube URL]
+**Notebook:** https://www.kaggle.com/code/huyuanbo/furfund-lag-risk-model-ai-fur-good · **Video:** https://youtu.be/KcxXWl76mW4
 
 ## The problem in the data
 
