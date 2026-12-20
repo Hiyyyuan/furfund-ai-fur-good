@@ -25,7 +25,7 @@ boarding needs into small, concrete donation tiers.
    against receipts, and donors see the update. The demo simulates this flow.
 
 The demo pool is 16 real pets from the competition test set, scored by the
-v3 ensemble model, with needs inferred from their vaccination/deworming/neutering
+v5 ensemble model, with needs inferred from their vaccination/deworming/neutering
 status. Fundraising progress figures in the demo are illustrative. An
 in-browser, rule-based story generator (English/中文) drafts an adoption story
 from each pet's real listing fields — no API key in the browser; production
@@ -33,11 +33,13 @@ would swap in a server-side LLM call with the same fields.
 
 ## Model
 
-`notebook/v3_train.py` — v3 ensemble of LightGBM, CatBoost, XGBoost,
-HistGradientBoosting, a TF-IDF logistic-regression head over the listing
-description and a ResNet50 first-photo embedding head (photo-quality stats
-+ 32 PCA components per GBM), with smoothed target/frequency encoding and
-Platt calibration. `notebook/train_v2.py` is the tabular+text v2 ensemble.
+`notebook/v5_train.py` — v5 ensemble of LightGBM, CatBoost, XGBoost,
+HistGradientBoosting (each averaged over three seeds), a TF-IDF
+logistic-regression head over the listing description and a ResNet50
+multi-photo embedding head (up to three photos per pet, mean-pooled,
+plus photo-quality aggregates, embedding dispersion and 32 PCA
+components per GBM), with smoothed target/frequency encoding and Platt
+calibration. `notebook/v3_train.py` is the first-photo v3 ensemble. `notebook/train_v2.py` is the tabular+text v2 ensemble.
 `notebook/train_baseline.py` is the v1 HistGradientBoosting baseline.
 Leakage controls: `PetID` and `RescuerID` are dropped (RescuerID has zero
 train/test overlap), only fields known at listing time are used, and all
@@ -48,14 +50,14 @@ and demo script.
 
 Results (same 5-fold CV, seed 42, `model/metrics.json`):
 
-| Metric | v1 baseline | v2 ensemble | v3 ensemble (+photo) |
-|---|---|---|---|
-| Lag-risk AUC | 0.702 | 0.732 | **0.743** |
-| Average precision | 0.696 | 0.730 | **0.737** |
-| Log loss | 0.628 | 0.606 | **0.598** (0.597 after Platt) |
-| Accuracy @0.5 | 0.647 | 0.669 | **0.679** (majority baseline 0.503) |
+| Metric | v1 baseline | v2 ensemble | v3 (+photo) | v5 (multi-photo) |
+|---|---|---|---|---|
+| Lag-risk AUC | 0.702 | 0.732 | 0.743 | **0.746** |
+| Average precision | 0.696 | 0.730 | 0.737 | **0.739** |
+| Log loss | 0.628 | 0.606 | 0.598 | **0.596** (0.594 after Platt) |
+| Accuracy @0.5 | 0.647 | 0.669 | 0.679 | **0.680** (majority baseline 0.503) |
 
-Slice AUCs (v3): dogs 0.757, cats 0.717. Single-LightGBM ablation:
+Slice AUCs (v5): dogs 0.757, cats 0.724. Single-LightGBM ablation:
 tabular+text 0.728 -> +photo-quality stats 0.733 -> +photo embedding 0.737. Top baseline features (permutation
 importance): Age ≫ Breed frequency > PhotoAmt > Sterilized > State frequency.
 
@@ -65,12 +67,14 @@ importance): Age ≫ Breed frequency > PhotoAmt > Sterilized > State frequency.
 index.html                  Self-contained demo site (photos embedded; GitHub Pages root)
 app/index.html              Site template (references img/*.jpg)
 scripts/build_site.py       Embeds photos into app/index.html -> index.html
+notebook/v5_train.py        v5 ensemble (multi-photo) training + evaluation
 notebook/v3_train.py        v3 ensemble (+photo) training + evaluation
 notebook/train_v2.py        v2 ensemble training + evaluation (--ablation)
 notebook/train_baseline.py  v1 baseline training + evaluation
-notebook/lag_risk_baseline.ipynb  Public notebook (v3)
+notebook/lag_risk_baseline.ipynb  Public notebook (v5)
 model/metrics.json          v1/v2 metrics, ablation and slice results
 model/metrics_v3.json       v3 metrics, weights, slices, demo scores
+model/metrics_v5.json       v5 metrics, weights, slices, demo scores
 docs/EDA.md                 Exploratory data analysis notes
 docs/COST.md                Per-1,000-MAU cost model (sourced)
 docs/WRITEUP.md             Kaggle writeup draft (<=1,500 words)
@@ -88,8 +92,8 @@ open index.html            # or: python -m http.server
 python scripts/build_site.py
 
 # Retrain (needs competition CSVs in data/train, data/test;
-# v3 also needs train_images/test_images and a GPU for embeddings)
-python notebook/v3_train.py            # v3 ensemble (Kaggle GPU kernel)
+# v5 also needs train_images/test_images and a GPU for embeddings)
+python notebook/v5_train.py            # v5 ensemble (Kaggle GPU kernel)
 python notebook/train_v2.py            # v2 ensemble
 python notebook/train_baseline.py      # v1 baseline
 ```
