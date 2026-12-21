@@ -77,6 +77,7 @@ model/metrics_v3.json       v3 metrics, weights, slices, demo scores
 model/metrics_v5.json       v5 metrics, weights, slices, demo scores
 docs/EDA.md                 Exploratory data analysis notes
 docs/COST.md                Per-1,000-MAU cost model (sourced)
+docs/IMPACT.md              Triage-impact analysis from v5 OOF scores
 docs/WRITEUP.md             Kaggle writeup draft (<=1,500 words)
 docs/DEMO_VIDEO.md          <=3-minute demo video script + shot list
 ```

@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FurFund — AI Fur Good</title><style>
+<title>FurFund — AI Fur Good</title><meta name="description" content="FurFund ranks shelter pets by lag-risk so the animals waiting longest get funded first."><style>
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,sans-serif;background:#fff;color:#111}
 .wrap{max-width:1080px;margin:0 auto;padding:24px 20px 120px}
 nav{position:fixed;left:50%;transform:translateX(-50%);bottom:22px;z-index:9;display:flex;gap:6px;padding:8px;border-radius:999px;background:rgba(255,255,255,.72);backdrop-filter:blur(22px) saturate(1.6);border:1px solid rgba(0,0,0,.08);box-shadow:0 18px 50px rgba(0,0,0,.14)}
@@ -23,9 +23,16 @@ input,select{width:100%;padding:13px 16px;border:1px solid #e5e5ea;border-radius
 <button class="btn ghost" onclick="document.getElementById('how').scrollIntoView({behavior:'smooth'})">How it works</button></p>
 
 <section id="pets"><div class="row"><h2>Needs funding now</h2>
-<select id="filter" style="width:auto" onchange="render()"><option value="all">All pets</option><option value="1">Dogs</option><option value="2">Cats</option><option value="hot">Highest lag-risk</option></select></div>
+<select id="filter" aria-label="Filter pets" style="width:auto" onchange="render()"><option value="all">All pets</option><option value="1">Dogs</option><option value="2">Cats</option><option value="hot">Highest lag-risk</option></select></div>
 <p class="muted">Demo pool scored by our v5 ensemble (5-fold CV AUC 0.746; see public notebook). Risk = predicted chance of waiting 31+ days.</p>
 <div class="grid" id="grid"></div></section>
+
+<section id="impact"><h2>Why triage works</h2><div class="stats">
+<div class="stat"><b>80.7%</b><p class="muted">of the top-20% highest-risk pets really waited 31+ days (base rate 49.7%) — out-of-fold, 14,993 listings.</p></div>
+<div class="stat"><b>44.0%</b><p class="muted">of all pets waiting 100+ days sit in that top quintile, where FurFund points donors first.</p></div>
+<div class="stat"><b>2.14×</b><p class="muted">more truly-lagging pets reached than youngest-first ordering, for the same donation budget.</p></div>
+<div class="stat"><b>87.0%</b><p class="muted">precision in the top 10% by lag-risk — the "fund first" queue is rarely wrong.</p></div>
+</div></section>
 
 <section id="how"><h2>How the money moves</h2><div class="stats">
 <div class="stat"><b>1 · Triage</b><p class="muted">Model ranks listings by lag-risk. Shelters confirm a real, itemised need.</p></div>
