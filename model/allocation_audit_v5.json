@@ -1,0 +1,224 @@
+{
+  "n": 14993,
+  "queue_size_top20": 2999,
+  "oof_auc_check": 0.7458,
+  "groups": {
+    "species": {
+      "cat": {
+        "n": 6861,
+        "population_share": 0.4576,
+        "actual_lag_rate": 0.4508,
+        "mean_prediction": 0.4475,
+        "auc": 0.7244,
+        "queue_share": 0.2504,
+        "in_queue_rate": 0.1095,
+        "queue_precision": 0.7896,
+        "lag_recall": 0.1917
+      },
+      "dog": {
+        "n": 8132,
+        "population_share": 0.5424,
+        "actual_lag_rate": 0.5365,
+        "mean_prediction": 0.5364,
+        "auc": 0.7568,
+        "queue_share": 0.7496,
+        "in_queue_rate": 0.2764,
+        "queue_precision": 0.8127,
+        "lag_recall": 0.4187
+      }
+    },
+    "photo_amt": {
+      "1-2": {
+        "n": 5593,
+        "population_share": 0.373,
+        "actual_lag_rate": 0.5094,
+        "mean_prediction": 0.5067,
+        "auc": 0.7431,
+        "queue_share": 0.3975,
+        "in_queue_rate": 0.2131,
+        "queue_precision": 0.8096,
+        "lag_recall": 0.3387
+      },
+      "3+": {
+        "n": 9059,
+        "population_share": 0.6042,
+        "actual_lag_rate": 0.4813,
+        "mean_prediction": 0.4808,
+        "auc": 0.7443,
+        "queue_share": 0.5292,
+        "in_queue_rate": 0.1752,
+        "queue_precision": 0.8028,
+        "lag_recall": 0.2922
+      },
+      "none": {
+        "n": 341,
+        "population_share": 0.0227,
+        "actual_lag_rate": 0.7243,
+        "mean_prediction": 0.7115,
+        "auc": 0.6975,
+        "queue_share": 0.0734,
+        "in_queue_rate": 0.6452,
+        "queue_precision": 0.8227,
+        "lag_recall": 0.7328
+      }
+    },
+    "age": {
+      "3-11m": {
+        "n": 5258,
+        "population_share": 0.3507,
+        "actual_lag_rate": 0.5415,
+        "mean_prediction": 0.5395,
+        "auc": 0.713,
+        "queue_share": 0.3945,
+        "in_queue_rate": 0.225,
+        "queue_precision": 0.7904,
+        "lag_recall": 0.3284
+      },
+      "<3m": {
+        "n": 5986,
+        "population_share": 0.3993,
+        "actual_lag_rate": 0.3894,
+        "mean_prediction": 0.3936,
+        "auc": 0.7264,
+        "queue_share": 0.11,
+        "in_queue_rate": 0.0551,
+        "queue_precision": 0.8212,
+        "lag_recall": 0.1163
+      },
+      "1-3y": {
+        "n": 2374,
+        "population_share": 0.1583,
+        "actual_lag_rate": 0.6281,
+        "mean_prediction": 0.622,
+        "auc": 0.7556,
+        "queue_share": 0.3501,
+        "in_queue_rate": 0.4423,
+        "queue_precision": 0.8133,
+        "lag_recall": 0.5728
+      },
+      "3y+": {
+        "n": 1375,
+        "population_share": 0.0917,
+        "actual_lag_rate": 0.5724,
+        "mean_prediction": 0.5545,
+        "auc": 0.7524,
+        "queue_share": 0.1454,
+        "in_queue_rate": 0.3171,
+        "queue_precision": 0.8257,
+        "lag_recall": 0.4574
+      }
+    },
+    "named": {
+      "named": {
+        "n": 13736,
+        "population_share": 0.9162,
+        "actual_lag_rate": 0.4956,
+        "mean_prediction": 0.496,
+        "auc": 0.7485,
+        "queue_share": 0.9223,
+        "in_queue_rate": 0.2014,
+        "queue_precision": 0.8066,
+        "lag_recall": 0.3277
+      },
+      "unnamed": {
+        "n": 1257,
+        "population_share": 0.0838,
+        "actual_lag_rate": 0.5155,
+        "mean_prediction": 0.4928,
+        "auc": 0.7161,
+        "queue_share": 0.0777,
+        "in_queue_rate": 0.1854,
+        "queue_precision": 0.8112,
+        "lag_recall": 0.2917
+      }
+    },
+    "health": {
+      "healthy": {
+        "n": 14478,
+        "population_share": 0.9657,
+        "actual_lag_rate": 0.4947,
+        "mean_prediction": 0.4943,
+        "auc": 0.7456,
+        "queue_share": 0.954,
+        "in_queue_rate": 0.1976,
+        "queue_precision": 0.8043,
+        "lag_recall": 0.3213
+      },
+      "minor_injury": {
+        "n": 481,
+        "population_share": 0.0321,
+        "actual_lag_rate": 0.5593,
+        "mean_prediction": 0.5294,
+        "auc": 0.7339,
+        "queue_share": 0.0407,
+        "in_queue_rate": 0.2536,
+        "queue_precision": 0.8443,
+        "lag_recall": 0.3829
+      },
+      "serious_injury": {
+        "n": 34,
+        "population_share": 0.0023,
+        "actual_lag_rate": 0.7353,
+        "mean_prediction": 0.5988,
+        "auc": 0.8844,
+        "queue_share": 0.0053,
+        "in_queue_rate": 0.4706,
+        "queue_precision": 1.0,
+        "lag_recall": 0.64
+      }
+    }
+  },
+  "policies": {
+    "global_top20": {
+      "n": 2999,
+      "queue_precision": 0.8069,
+      "truly_lagging_reached": 2420,
+      "lag_recall": 0.3246,
+      "share_of_100plus_day_pets": 0.4401,
+      "dog_slot_share": 0.7496,
+      "cat_lag_recall": 0.1917,
+      "dog_lag_recall": 0.4187
+    },
+    "species_60_40_floor": {
+      "n": 2999,
+      "queue_precision": 0.7999,
+      "truly_lagging_reached": 2399,
+      "lag_recall": 0.3218,
+      "share_of_100plus_day_pets": 0.4413,
+      "dog_slot_share": 0.5999,
+      "cat_lag_recall": 0.29,
+      "dog_lag_recall": 0.3443
+    },
+    "species_proportional": {
+      "n": 2999,
+      "queue_precision": 0.7973,
+      "truly_lagging_reached": 2391,
+      "lag_recall": 0.3207,
+      "share_of_100plus_day_pets": 0.4382,
+      "dog_slot_share": 0.5425,
+      "cat_lag_recall": 0.3304,
+      "dog_lag_recall": 0.3138
+    },
+    "species_50_50": {
+      "n": 3000,
+      "queue_precision": 0.795,
+      "truly_lagging_reached": 2385,
+      "lag_recall": 0.3199,
+      "share_of_100plus_day_pets": 0.4367,
+      "dog_slot_share": 0.5,
+      "cat_lag_recall": 0.3582,
+      "dog_lag_recall": 0.2927
+    },
+    "all_no_photo_reserve": {
+      "n": 2999,
+      "queue_precision": 0.7966,
+      "truly_lagging_reached": 2389,
+      "lag_recall": 0.3204,
+      "share_of_100plus_day_pets": 0.4365,
+      "dog_slot_share": 0.7519,
+      "cat_lag_recall": 0.1875,
+      "dog_lag_recall": 0.4146
+    }
+  },
+  "no_photo_pets_outside_global_queue": 121
+}
