@@ -111,6 +111,14 @@ so cross-group ranking needs care — in production we would add a
 no-photo uplift and prompt rescuers to add a photo, the cheapest
 intervention in the whole system.
 
+Does the ranking pay off? On out-of-fold predictions, the top 20% by
+lag-risk are 80.7% truly-lagging pets (base rate 49.7%, 1.62× lift) and
+contain 44.0% of all pets that waited 100+ days; the top 10% reach 87.0%
+precision. Funding that top quintile reaches 2,420 truly-lagging pets
+versus ≈1,491 at random and 1,130 under youngest-first ordering — 2.14×
+the cute-thumbnail default for the same money (`docs/IMPACT.md`,
+reproducible from the OOF scores).
+
 Crucially, the score never hides an animal. It only orders fundraising
 exposure; every pet remains adoptable and listed, and shelters confirm
 every need. The model directs money toward waiting, not away from worth.
