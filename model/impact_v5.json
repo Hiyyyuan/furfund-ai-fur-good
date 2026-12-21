@@ -1,0 +1,140 @@
+{
+  "n": 14993,
+  "base_lag_rate": 0.4973,
+  "oof_auc_check": 0.7458,
+  "top_k": {
+    "top_10pct": {
+      "n": 1499,
+      "lag_precision": 0.8699,
+      "lift_vs_random": 1.749,
+      "share_of_all_lagging_pets_captured": 0.1749,
+      "min_score_in_group": 0.769
+    },
+    "top_20pct": {
+      "n": 2999,
+      "lag_precision": 0.8069,
+      "lift_vs_random": 1.623,
+      "share_of_all_lagging_pets_captured": 0.3246,
+      "min_score_in_group": 0.681
+    },
+    "top_30pct": {
+      "n": 4498,
+      "lag_precision": 0.7626,
+      "lift_vs_random": 1.533,
+      "share_of_all_lagging_pets_captured": 0.46,
+      "min_score_in_group": 0.61
+    },
+    "top_50pct": {
+      "n": 7496,
+      "lag_precision": 0.6782,
+      "lift_vs_random": 1.364,
+      "share_of_all_lagging_pets_captured": 0.6819,
+      "min_score_in_group": 0.484
+    }
+  },
+  "calibration_deciles": [
+    {
+      "decile": 1,
+      "n": 1500,
+      "mean_pred": 0.197,
+      "actual_lag_rate": 0.15
+    },
+    {
+      "decile": 2,
+      "n": 1499,
+      "mean_pred": 0.28,
+      "actual_lag_rate": 0.274
+    },
+    {
+      "decile": 3,
+      "n": 1499,
+      "mean_pred": 0.34,
+      "actual_lag_rate": 0.32
+    },
+    {
+      "decile": 4,
+      "n": 1499,
+      "mean_pred": 0.396,
+      "actual_lag_rate": 0.392
+    },
+    {
+      "decile": 5,
+      "n": 1499,
+      "mean_pred": 0.453,
+      "actual_lag_rate": 0.446
+    },
+    {
+      "decile": 6,
+      "n": 1500,
+      "mean_pred": 0.514,
+      "actual_lag_rate": 0.521
+    },
+    {
+      "decile": 7,
+      "n": 1499,
+      "mean_pred": 0.578,
+      "actual_lag_rate": 0.582
+    },
+    {
+      "decile": 8,
+      "n": 1499,
+      "mean_pred": 0.645,
+      "actual_lag_rate": 0.674
+    },
+    {
+      "decile": 9,
+      "n": 1499,
+      "mean_pred": 0.724,
+      "actual_lag_rate": 0.744
+    },
+    {
+      "decile": 10,
+      "n": 1500,
+      "mean_pred": 0.829,
+      "actual_lag_rate": 0.87
+    }
+  ],
+  "thresholds": {
+    ">=0.5": {
+      "n": 7098,
+      "share": 0.4734,
+      "lag_precision": 0.6877,
+      "recall_of_lagging": 0.6546
+    },
+    ">=0.6": {
+      "n": 4750,
+      "share": 0.3168,
+      "lag_precision": 0.756,
+      "recall_of_lagging": 0.4816
+    },
+    ">=0.7": {
+      "n": 2635,
+      "share": 0.1757,
+      "lag_precision": 0.8182,
+      "recall_of_lagging": 0.2892
+    }
+  },
+  "counterfactuals": {
+    "furfund_risk_first": {
+      "funded_n": 2999,
+      "truly_lagging_reached": 2420,
+      "lag_precision": 0.8069
+    },
+    "youngest_first_proxy": {
+      "funded_n": 2999,
+      "truly_lagging_reached": 1130,
+      "lag_precision": 0.3768
+    },
+    "oldest_first": {
+      "funded_n": 2999,
+      "truly_lagging_reached": 1809,
+      "lag_precision": 0.6032
+    },
+    "random_expected": {
+      "funded_n": 2999,
+      "truly_lagging_reached_expected": 1491.4,
+      "lag_precision": 0.4973
+    }
+  },
+  "top20_share_of_100plus_day_pets": 0.4401
+}
