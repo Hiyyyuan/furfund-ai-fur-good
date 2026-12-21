@@ -78,6 +78,9 @@ model/metrics_v5.json       v5 metrics, weights, slices, demo scores
 docs/EDA.md                 Exploratory data analysis notes
 docs/COST.md                Per-1,000-MAU cost model (sourced)
 docs/IMPACT.md              Triage-impact analysis from v5 OOF scores
+docs/ALLOCATION.md          Subgroup allocation audit + 60/40 species exposure floor
+notebook/allocation_audit.py  Reproduce the allocation audit from OOF scores
+model/allocation_audit_v5.json  Allocation audit numbers
 docs/WRITEUP.md             Kaggle writeup draft (<=1,500 words)
 docs/DEMO_VIDEO.md          <=3-minute demo video script + shot list
 ```
