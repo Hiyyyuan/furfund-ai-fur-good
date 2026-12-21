@@ -119,6 +119,16 @@ versus ≈1,491 at random and 1,130 under youngest-first ordering — 2.14×
 the cute-thumbnail default for the same money (`docs/IMPACT.md`,
 reproducible from the OOF scores).
 
+We also audited who the queue reaches. Dogs lag more often, so a purely
+global top 20% gives them 75.0% of fund-first slots and reaches only
+19.2% of lagging cats (41.9% of lagging dogs), even though calibration
+and queue precision (79–83%) are uniform across species, photo and age
+groups. FurFund therefore ranks within species and mixes the fund-first
+feed 60/40 dog/cat: on the same OOF scores precision moves 80.7% →
+80.0% (21 fewer truly-lagging pets per 2,999), 100+-day capture is
+unchanged (44.1%), and lagging-cat coverage rises to 29.0%
+(`docs/ALLOCATION.md`).
+
 Crucially, the score never hides an animal. It only orders fundraising
 exposure; every pet remains adoptable and listed, and shelters confirm
 every need. The model directs money toward waiting, not away from worth.
