@@ -35,6 +35,7 @@ input,select{width:100%;padding:13px 16px;border:1px solid #e5e5ea;border-radius
 </div>
 <p class="muted" style="margin-top:14px"><b style="color:inherit">Exposure guardrail:</b> dogs lag more often, so one global ranking would give them 75% of fund-first slots and reach only 19.2% of lagging cats. FurFund ranks within species and mixes the feed 60/40 dog/cat — queue precision moves 80.7% → 80.0%, while lagging-cat coverage rises to 29.0% (allocation audit in docs/ALLOCATION.md).</p>
 <p class="muted" style="margin-top:10px"><b style="color:inherit">Urgent-need bypass:</b> serious-injury pets are the one group the model under-predicts (mean score 0.60 vs 73.5% actually lagging), so a shelter-verified urgent medical need skips the ranking entirely. Simulated on the same out-of-fold scores, that costs 0.1 points of queue precision (80.0% → 79.9%) and covers 100% of serious-injury pets.</p>
+<p class="muted" style="margin-top:10px"><b style="color:inherit">Queue size follows the budget:</b> the fund-first queue defaults to the top 20% by lag-risk (79.9% precision with guardrail + bypass), but it is a knob, not a constant — a tight top-10% queue is 85.7% precise, and widening to 30% still adds 64.9 truly-lagging pets per 100 extra slots (random would add 49.7). Shelters set the size their budget supports; serious-injury coverage stays 100% at every size.</p>
 </section>
 
 <section id="how"><h2>How the money moves</h2><div class="stats">
