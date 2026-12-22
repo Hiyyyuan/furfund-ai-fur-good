@@ -1,0 +1,77 @@
+{
+  "n": 14993,
+  "policy": "60/40 dog/cat guardrail + urgent-need bypass at every queue size",
+  "queue_sizes": {
+    "top_5pct": {
+      "queue_size": 750,
+      "precision": 0.8693,
+      "truly_lagging_reached": 652,
+      "share_of_all_lagging_captured": 0.0874,
+      "capture_100plus_day": 0.1313,
+      "lagging_cat_coverage": 0.0763,
+      "serious_injury_coverage": 1.0,
+      "marginal_lagging_per_100_extra_slots": null
+    },
+    "top_10pct": {
+      "queue_size": 1499,
+      "precision": 0.8572,
+      "truly_lagging_reached": 1285,
+      "share_of_all_lagging_captured": 0.1723,
+      "capture_100plus_day": 0.2528,
+      "lagging_cat_coverage": 0.1526,
+      "serious_injury_coverage": 1.0,
+      "marginal_lagging_per_100_extra_slots": 84.5
+    },
+    "top_15pct": {
+      "queue_size": 2249,
+      "precision": 0.8257,
+      "truly_lagging_reached": 1857,
+      "share_of_all_lagging_captured": 0.2491,
+      "capture_100plus_day": 0.3503,
+      "lagging_cat_coverage": 0.2211,
+      "serious_injury_coverage": 1.0,
+      "marginal_lagging_per_100_extra_slots": 76.3
+    },
+    "top_20pct": {
+      "queue_size": 2999,
+      "precision": 0.7986,
+      "truly_lagging_reached": 2395,
+      "share_of_all_lagging_captured": 0.3212,
+      "capture_100plus_day": 0.4398,
+      "lagging_cat_coverage": 0.2877,
+      "serious_injury_coverage": 1.0,
+      "marginal_lagging_per_100_extra_slots": 71.7
+    },
+    "top_25pct": {
+      "queue_size": 3748,
+      "precision": 0.7826,
+      "truly_lagging_reached": 2933,
+      "share_of_all_lagging_captured": 0.3934,
+      "capture_100plus_day": 0.5247,
+      "lagging_cat_coverage": 0.3573,
+      "serious_injury_coverage": 1.0,
+      "marginal_lagging_per_100_extra_slots": 71.8
+    },
+    "top_30pct": {
+      "queue_size": 4498,
+      "precision": 0.7603,
+      "truly_lagging_reached": 3420,
+      "share_of_all_lagging_captured": 0.4587,
+      "capture_100plus_day": 0.5926,
+      "lagging_cat_coverage": 0.4138,
+      "serious_injury_coverage": 1.0,
+      "marginal_lagging_per_100_extra_slots": 64.9
+    },
+    "top_40pct": {
+      "queue_size": 5997,
+      "precision": 0.7174,
+      "truly_lagging_reached": 4302,
+      "share_of_all_lagging_captured": 0.577,
+      "capture_100plus_day": 0.7124,
+      "lagging_cat_coverage": 0.5205,
+      "serious_injury_coverage": 1.0,
+      "marginal_lagging_per_100_extra_slots": 58.8
+    }
+  },
+  "note": "Out-of-fold simulation on historical listings; precision is the share of queued pets that actually lagged (31+ days / not adopted). Marginal return is truly-lagging pets added per 100 extra slots versus the next-smaller queue shown."
+}
