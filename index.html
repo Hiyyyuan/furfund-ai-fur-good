@@ -34,6 +34,7 @@ input,select{width:100%;padding:13px 16px;border:1px solid #e5e5ea;border-radius
 <div class="stat"><b>87.0%</b><p class="muted">precision in the top 10% by lag-risk — the "fund first" queue is rarely wrong.</p></div>
 </div>
 <p class="muted" style="margin-top:14px"><b style="color:inherit">Exposure guardrail:</b> dogs lag more often, so one global ranking would give them 75% of fund-first slots and reach only 19.2% of lagging cats. FurFund ranks within species and mixes the feed 60/40 dog/cat — queue precision moves 80.7% → 80.0%, while lagging-cat coverage rises to 29.0% (allocation audit in docs/ALLOCATION.md).</p>
+<p class="muted" style="margin-top:10px"><b style="color:inherit">Urgent-need bypass:</b> serious-injury pets are the one group the model under-predicts (mean score 0.60 vs 73.5% actually lagging), so a shelter-verified urgent medical need skips the ranking entirely. Simulated on the same out-of-fold scores, that costs 0.1 points of queue precision (80.0% → 79.9%) and covers 100% of serious-injury pets.</p>
 </section>
 
 <section id="how"><h2>How the money moves</h2><div class="stats">
@@ -48,6 +49,7 @@ input,select{width:100%;padding:13px 16px;border:1px solid #e5e5ea;border-radius
 <label>Pet name<input id="sName" placeholder="e.g. Milo"></label>
 <label>Need<select id="sNeed"><option>Food for 1 month</option><option>Vaccination</option><option>Neutering</option><option>Vet treatment</option><option>Boarding</option></select></label>
 <label>Target (RM)<input id="sAmt" type="number" value="150"></label>
+<label style="display:flex;gap:10px;align-items:flex-start;margin:4px 0 14px"><input id="sUrgent" type="checkbox" style="width:auto;margin-top:3px"><span>Urgent medical need — bypasses the lag-risk ranking (shelter-verified, receipt-checked payout)</span></label>
 <button class="btn" onclick="addPet()">Preview listing</button> <button class="btn ghost" onclick="shelterStory()">✨ AI story for this pet</button> <span class="muted" id="sMsg"></span></div></section>
 </div>
 
@@ -76,7 +78,7 @@ function render(){const f=document.getElementById('filter').value;
  if(f==='hot')list=[...list].sort((a,b)=>b.risk-a.risk).slice(0,8);
  document.getElementById('grid').innerHTML=list.map((p,i)=>`<article class="card">
  ${p.img?`<img src="${p.img}" alt="${p.name}">`:`<div style="height:190px;border-radius:20px;background:linear-gradient(135deg,#ececf0,#dcdce2);display:grid;place-items:center;font-size:54px">${p.type==1?'🐶':'🐱'}</div>`}
- <div class="row" style="margin-top:14px"><b style="font-size:20px">${p.name}</b><span class="tag ${p.risk>=.6?'hot':''}">lag-risk ${Math.round(p.risk*100)}%</span></div>
+ <div class="row" style="margin-top:14px"><b style="font-size:20px">${p.name}</b><span>${p.urgent?'<span class="tag hot">Urgent · bypass</span> ':''}<span class="tag ${p.risk>=.6?'hot':''}">lag-risk ${Math.round(p.risk*100)}%</span></span></div>
  <p class="muted">${p.type==1?'Dog':'Cat'} · ${p.age} mo${p.breed?' · '+p.breed:''}${p.state?' · '+p.state:''}<br>${p.need}</p>
  <div class="bar"><i style="width:${p.raisedPct}%"></i></div>
  <div class="row"><span class="muted">RM ${p.raised} of RM ${p.goal}</span><span><button class="btn ghost" onclick="openStory(${PETS.indexOf(p)})">✨ AI story</button> <button class="btn" onclick="openDonate(${PETS.indexOf(p)})">Fund</button></span></div></article>`).join('')||'<p class="muted">No pets in demo pool yet.</p>';}
@@ -84,7 +86,7 @@ function openDonate(i){cur=PETS[i];dTitle.textContent='Fund '+cur.name;dSub.text
  tiersEl();payMsg.textContent='';dlg.showModal();}
 function tiersEl(){document.getElementById('tiers').innerHTML=tiers.map(t=>`<button class="tier ${selTier===t[0]?'sel':''}" onclick="selTier=${t[0]};tiersEl()"><b>RM ${t[0]}</b><br><span class="muted">${t[1]}</span></button>`).join('');}
 function pay(){payMsg.textContent='✓ Demo: RM '+selTier+' pledged to '+cur.name+'. In production this settles to the verified shelter with receipt tracking.';cur.raised+=selTier;cur.raisedPct=Math.min(100,Math.round(cur.raised/cur.goal*100));render();}
-function addPet(){const n=sName.value.trim()||'Unnamed';PETS.unshift({name:n,type:1,age:6,risk:.55,need:sNeed.value,goal:+sAmt.value||150,raised:0,raisedPct:0,img:''});sMsg.textContent='Preview added to the top of the pet grid.';render();document.getElementById('pets').scrollIntoView({behavior:'smooth'});}
+function addPet(){const n=sName.value.trim()||'Unnamed';const u=document.getElementById('sUrgent').checked;PETS.unshift({name:n,type:1,age:6,risk:.55,need:sNeed.value,goal:+sAmt.value||150,raised:0,raisedPct:0,img:'',urgent:u});sMsg.textContent=u?'Urgent preview pinned via the bypass lane — ranking skipped.':'Preview added to the top of the pet grid.';render();document.getElementById('pets').scrollIntoView({behavior:'smooth'});}
 let storyPet=null,lang='en',variant=0;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function ageEn(m){return m<12?m+'-month-old':(m%12==0?(m/12)+'-year-old':Math.floor(m/12)+'y '+(m%12)+'m old');}

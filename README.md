@@ -81,6 +81,8 @@ docs/IMPACT.md              Triage-impact analysis from v5 OOF scores
 docs/ALLOCATION.md          Subgroup allocation audit + 60/40 species exposure floor
 notebook/allocation_audit.py  Reproduce the allocation audit from OOF scores
 model/allocation_audit_v5.json  Allocation audit numbers
+notebook/urgent_lane.py     Price the urgent-need bypass lane on OOF scores
+model/urgent_lane_v5.json   Urgent bypass simulation numbers
 docs/WRITEUP.md             Kaggle writeup draft (<=1,500 words)
 docs/DEMO_VIDEO.md          <=3-minute demo video script + shot list
 ```
