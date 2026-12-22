@@ -83,6 +83,8 @@ notebook/allocation_audit.py  Reproduce the allocation audit from OOF scores
 model/allocation_audit_v5.json  Allocation audit numbers
 notebook/urgent_lane.py     Price the urgent-need bypass lane on OOF scores
 model/urgent_lane_v5.json   Urgent bypass simulation numbers
+notebook/queue_budget.py    Price queue size (5-40%) under guardrail + bypass
+model/queue_budget_v5.json  Queue-size sensitivity numbers
 docs/WRITEUP.md             Kaggle writeup draft (<=1,500 words)
 docs/DEMO_VIDEO.md          <=3-minute demo video script + shot list
 ```
