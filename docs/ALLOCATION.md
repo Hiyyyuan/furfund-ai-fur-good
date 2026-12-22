@@ -74,3 +74,31 @@ members, moves queue precision 80.0% → 79.9% (4 fewer truly-lagging
 pets per 2,999) and 100+-day capture 44.1% → 44.0%, while
 serious-injury coverage goes 47% → 100%. That is the cheapest insurance
 in the system, so the bypass is policy, not an exception.
+
+## Queue size is a budget knob, not a constant
+
+Shelters will not all fund the same share of listings, so the queue
+size was priced at 5–40% of listings with the production policy
+(60/40 guardrail + urgent bypass) applied at every size
+(`notebook/queue_budget.py` → `model/queue_budget_v5.json`, same OOF
+scores):
+
+| Queue | Precision | Lagging captured | 100+-day capture | Lagging-cat coverage | Marginal lagging /100 extra slots |
+|---|---|---|---|---|---|
+| top 5% | 86.9% | 8.7% | 13.1% | 7.6% | — |
+| top 10% | 85.7% | 17.2% | 25.3% | 15.3% | 84.5 |
+| top 15% | 82.6% | 24.9% | 35.0% | 22.1% | 76.3 |
+| top 20% | 79.9% | 32.1% | 44.0% | 28.8% | 71.7 |
+| top 25% | 78.3% | 39.3% | 52.5% | 35.7% | 71.8 |
+| top 30% | 76.0% | 45.9% | 59.3% | 41.4% | 64.9 |
+| top 40% | 71.7% | 57.7% | 71.2% | 52.1% | 58.8 |
+
+Two honest readings. First, there is no magic cutoff: returns
+diminish smoothly, and even expanding 30% → 40% adds 58.8
+truly-lagging pets per 100 extra slots, still above the 49.7%
+random base rate — so a shelter with more budget should widen the
+queue rather than deepen per-pet asks. Second, a tight budget loses
+little precision: a top-10% queue is 85.7% precise. The default 20%
+is a starting setting that captures 44.0% of 100+-day pets at 79.9%
+precision, and shelters can move it with their budget. Serious-injury
+coverage stays 100% at every size via the bypass.

@@ -131,7 +131,12 @@ unchanged (44.1%), and lagging-cat coverage rises to 29.0%
 under-predicted (0.60 mean score vs 73.5% lagging, n=34), so
 shelter-verified urgent medical needs bypass the ranking entirely —
 simulated on the same scores that costs 0.1 points of queue precision
-(80.0% → 79.9%) for 100% serious-injury coverage.
+(80.0% → 79.9%) for 100% serious-injury coverage. Queue size is likewise a
+budget knob, not a constant: with guardrail + bypass applied at every
+size, a tight top-10% queue is 85.7% precise, the default top-20%
+captures 44.0% of 100+-day pets at 79.9% precision, and widening
+30% → 40% still adds 58.8 truly-lagging pets per 100 extra slots
+versus 49.7 at random — so shelters widen the queue as budget allows.
 
 Crucially, the score never hides an animal. It only orders fundraising
 exposure; every pet remains adoptable and listed, and shelters confirm
