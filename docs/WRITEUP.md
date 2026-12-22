@@ -136,7 +136,7 @@ budget knob, not a constant: with guardrail + bypass applied at every
 size, a tight top-10% queue is 85.7% precise, the default top-20%
 captures 44.0% of 100+-day pets at 79.9% precision, and widening
 30% → 40% still adds 58.8 truly-lagging pets per 100 extra slots
-versus 49.7 at random — so shelters widen the queue as budget allows.
+versus 49.7 at random — so shelters widen the queue as budget allows. Counted in shelter-days (realised waits at band midpoints, 100+-day pets floored at 100 — a lower bound), that top-20% queue holds 32.1% of all waiting days in the cohort (mean 75.5 vs 47.1 days overall), 2.07× the burden youngest-first ordering reaches with the same slots; at our RM20/week food tier alone that is ≈RM647k of food pointed at the longest waits first.
 
 Crucially, the score never hides an animal. It only orders fundraising
 exposure; every pet remains adoptable and listed, and shelters confirm

@@ -46,3 +46,22 @@ high-risk really do wait.
 Score ≥ 0.70 flags 17.6% of listings at 81.8% lag precision (28.9% of all
 lagging pets) — a practical "fund first" queue size for a shelter network.
 No pet is hidden by the score; it only orders fundraising exposure.
+
+## Counted in shelter-days (the burden shelters actually feel)
+
+Precision counts pets; shelters pay by the day. Converting realised
+AdoptionSpeed bands to days (midpoints 0/4/19/60.5, and the censored
+100+-day band floored at 100, so this is a lower bound), the 14,993
+listings represent **705,932 shelter-days** (mean 47.1 days/pet). The
+production top-20% queue (60/40 guardrail + urgent bypass, 2,999 pets)
+holds **226,476 of those days — 32.1% of all waiting from 20% of pets**
+(mean wait 75.5 days). Same-size alternatives: global ranking 32.3%
+(the guardrail costs 0.2 points of days for its cat-coverage gain),
+oldest-first 24.0%, random 20.0% expected, youngest-first 15.5%. The
+queue reaches **2.07× the waiting burden** of youngest-first ordering.
+At FurFund's own RM20/week food tier (assumption, food only), the
+queue's wait is ≈RM647,076 of food versus ≈RM312,549 under
+youngest-first — boarding and vet excluded. Sensitivity: flooring the
+censored band at 130 days instead raises the queue share to 33.9%
+(2.29× youngest-first). Reproduce: `python3 notebook/shelter_days.py`
+→ `model/shelter_days_v5.json`.
