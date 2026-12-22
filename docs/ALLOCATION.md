@@ -55,3 +55,22 @@ also tested: precision 79.7%, and 121 of them sit outside the global
 queue. Because 64.5% of photo-less pets already reach the queue and a
 photo prompt is cheaper than a slot, the product keeps the prompt +
 uplift route instead of a hard reserve.
+
+## Urgent-need bypass lane
+
+Serious-injury pets (Health=3) are the one group the model
+under-predicts — mean prediction 0.599 vs 73.5% actually lagging — and
+only 16 of 34 reach the 60/40 queue. Small sample, but the direction is
+exactly wrong for a fundraising product: the animals needing money most
+urgently should not wait on a ranking. FurFund therefore gives
+shelter-verified urgent medical needs a bypass lane that skips the
+ranking (payout still receipt-checked, so the flag cannot be gamed by
+editing a listing field).
+
+Priced on the same OOF scores (`notebook/urgent_lane.py` →
+`model/urgent_lane_v5.json`): swapping all 18 out-of-queue
+serious-injury pets in, displacing the lowest-scored non-urgent queue
+members, moves queue precision 80.0% → 79.9% (4 fewer truly-lagging
+pets per 2,999) and 100+-day capture 44.1% → 44.0%, while
+serious-injury coverage goes 47% → 100%. That is the cheapest insurance
+in the system, so the bypass is policy, not an exception.

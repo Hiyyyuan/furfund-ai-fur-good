@@ -127,7 +127,11 @@ groups. FurFund therefore ranks within species and mixes the fund-first
 feed 60/40 dog/cat: on the same OOF scores precision moves 80.7% →
 80.0% (21 fewer truly-lagging pets per 2,999), 100+-day capture is
 unchanged (44.1%), and lagging-cat coverage rises to 29.0%
-(`docs/ALLOCATION.md`).
+(`docs/ALLOCATION.md`). The audit also found serious-injury pets
+under-predicted (0.60 mean score vs 73.5% lagging, n=34), so
+shelter-verified urgent medical needs bypass the ranking entirely —
+simulated on the same scores that costs 0.1 points of queue precision
+(80.0% → 79.9%) for 100% serious-injury coverage.
 
 Crucially, the score never hides an animal. It only orders fundraising
 exposure; every pet remains adoptable and listed, and shelters confirm
