@@ -1,0 +1,24 @@
+{
+  "n": 14993,
+  "queue_size_top20": 2999,
+  "serious_injury": {
+    "n": 34,
+    "actual_lag_rate": 0.7353,
+    "mean_prediction": 0.5988,
+    "in_guardrail_queue": 16,
+    "swapped_in_by_bypass": 18,
+    "lag_rate_of_swapped_in": 0.5,
+    "lag_rate_of_displaced": 0.7222
+  },
+  "guardrail_60_40": {
+    "precision": 0.7999,
+    "truly_lagging_reached": 2399,
+    "capture_100plus_day": 0.4413
+  },
+  "guardrail_plus_urgent_bypass": {
+    "precision": 0.7986,
+    "truly_lagging_reached": 2395,
+    "capture_100plus_day": 0.4398
+  },
+  "note": "Small-sample caution: only 34 serious-injury listings. In production the bypass requires shelter verification and receipt-checked payout, so it cannot be gamed by editing a field."
+}
