@@ -1,0 +1,36 @@
+{
+  "n": 14993,
+  "queue_size": 2999,
+  "policy": "top 20%, 60/40 dog/cat guardrail + urgent bypass",
+  "band_days_assumption": "midpoints 0/4/19/60.5; censored band at floor (lower bound)",
+  "censored_floor_100d": {
+    "total_shelter_days": 705932,
+    "mean_days_per_listing": 47.1,
+    "production_queue_days": 226476,
+    "production_queue_share_of_all_days": 0.3208,
+    "production_queue_mean_days": 75.5,
+    "global_top20_share": 0.3227,
+    "youngest_first_share": 0.155,
+    "oldest_first_share": 0.2397,
+    "random_expected_share": 0.2,
+    "queue_vs_youngest_days_ratio": 2.07
+  },
+  "censored_floor_130d": {
+    "total_shelter_days": 831842,
+    "mean_days_per_listing": 55.5,
+    "production_queue_days": 281856,
+    "production_queue_share_of_all_days": 0.3388,
+    "production_queue_mean_days": 94.0,
+    "global_top20_share": 0.3404,
+    "youngest_first_share": 0.1482,
+    "oldest_first_share": 0.2463,
+    "random_expected_share": 0.2,
+    "queue_vs_youngest_days_ratio": 2.29
+  },
+  "food_cost_translation": {
+    "assumption": "RM20 food/week (FurFund demo tier), food only",
+    "production_queue_food_rm_lower_bound": 647076,
+    "youngest_first_food_rm_lower_bound": 312549,
+    "note": "Historical 14,993-listing cohort, not a forecast; boarding/vet excluded, censored band floored at 100d."
+  }
+}
