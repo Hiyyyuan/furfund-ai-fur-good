@@ -85,6 +85,8 @@ notebook/urgent_lane.py     Price the urgent-need bypass lane on OOF scores
 model/urgent_lane_v5.json   Urgent bypass simulation numbers
 notebook/queue_budget.py    Price queue size (5-40%) under guardrail + bypass
 model/queue_budget_v5.json  Queue-size sensitivity numbers
+notebook/shelter_days.py    Shelter-days burden covered by the queue
+model/shelter_days_v5.json  Shelter-days numbers (lower bound)
 docs/WRITEUP.md             Kaggle writeup draft (<=1,500 words)
 docs/DEMO_VIDEO.md          <=3-minute demo video script + shot list
 ```
