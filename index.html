@@ -38,6 +38,8 @@ input,select{width:100%;padding:13px 16px;border:1px solid #e5e5ea;border-radius
 <p class="muted" style="margin-top:10px"><b style="color:inherit">Queue size follows the budget:</b> the fund-first queue defaults to the top 20% by lag-risk (79.9% precision with guardrail + bypass), but it is a knob, not a constant — a tight top-10% queue is 85.7% precise, and widening to 30% still adds 64.9 truly-lagging pets per 100 extra slots (random would add 49.7). Shelters set the size their budget supports; serious-injury coverage stays 100% at every size.</p>
 <p class="muted" style="margin-top:10px"><b style="color:inherit">Fix the listing before funding it:</b> some waiting is presentation a rescuer can fix on day one. Standardised for species and age mix, listings scoring 0–1 on a 4-point checklist (≥1 photo, ≥100-character description, a name, known vaccination/deworming/neutering status) lagged at 71.0% versus 48.3% at 4/4; no-photo listings lag at 72.4%. In the fund-first queue itself, 7.2% have no photo, 24.7% leave care status unsure and 22.7% have a near-empty description — so the shelter form checks these before a pet enters the queue. Association, not a causal promise (docs/IMPACT.md).</p>
 <p class="muted" style="margin-top:10px"><b style="color:inherit">Counted in shelter-days:</b> converting realised waits to days (band midpoints, 100+-day pets floored at 100 — a lower bound), the top-20% fund-first queue holds 32.1% of all shelter-days in the 14,993-listing cohort (mean wait 75.5 days vs 47.1 overall) — 2.07× the waiting burden youngest-first ordering reaches with the same slots. At our RM20/week food tier that queue is ≈RM647k of food alone, before boarding or vet bills.</p>
+<p class="muted" style="margin-top:10px"><b style="color:inherit">Size the ask to the wait:</b> pricing the queue at our own tiers, 59.2% of fund-first listings have no confirmed vaccination/deworming or neutering gap — they are older, already-cared-for animals whose bill is the wait itself. Per 100 queue listings (163 animals; 23.1% are litters), confirmed care is ≈RM21.5k while food over the realised wait is ≈RM35.6k (62% of the total, lower bound). So FurFund leads with food/boarding tiers for the queue, and the shelter form scales the target by animals in the listing (docs/IMPACT.md).</p>
+
 </section>
 
 <section id="how"><h2>How the money moves</h2><div class="stats">
@@ -50,8 +52,10 @@ input,select{width:100%;padding:13px 16px;border:1px solid #e5e5ea;border-radius
 <section id="shelter"><h2>Shelter dashboard <span class="tag">preview</span></h2>
 <div class="card"><div class="row"><div><b>List a pet &amp; its need</b><p class="muted">Placeholder flow — production version adds shelter verification, receipt upload and payout tracking.</p></div></div>
 <label>Pet name<input id="sName" placeholder="e.g. Milo"></label>
-<label>Need<select id="sNeed"><option>Food for 1 month</option><option>Vaccination</option><option>Neutering</option><option>Vet treatment</option><option>Boarding</option></select></label>
-<label>Target (RM)<input id="sAmt" type="number" value="150"></label>
+<label>Need<select id="sNeed" onchange="suggestTarget()"><option>Food for 1 month</option><option>Vaccination</option><option>Neutering</option><option>Vet treatment</option><option>Boarding</option></select></label>
+<label>Animals in this listing<input id="sQty" type="number" min="1" max="20" value="1" onchange="suggestTarget()"></label>
+<label>Target (RM)<input id="sAmt" type="number" value="50"></label>
+<p class="muted" id="sTargetHint" style="margin:0 0 14px"></p>
 <label>Photos ready<select id="sPhotos" onchange="checkListing()"><option value="0">None yet</option><option value="1">1 photo</option><option value="3" selected>3+ photos</option></select></label>
 <label>Description<textarea id="sDesc" rows="3" oninput="checkListing()" placeholder="Two or three specific lines: temperament, story, who this pet suits…"></textarea></label>
 <label style="display:flex;gap:10px;align-items:flex-start;margin:4px 0 14px"><input id="sCare" type="checkbox" checked onchange="checkListing()" style="width:auto;margin-top:3px"><span>Vaccination / deworming / neutering status is known (not "not sure")</span></label>
@@ -86,14 +90,18 @@ function render(){const f=document.getElementById('filter').value;
  document.getElementById('grid').innerHTML=list.map((p,i)=>`<article class="card">
  ${p.img?`<img src="${p.img}" alt="${p.name}">`:`<div style="height:190px;border-radius:20px;background:linear-gradient(135deg,#ececf0,#dcdce2);display:grid;place-items:center;font-size:54px">${p.type==1?'🐶':'🐱'}</div>`}
  <div class="row" style="margin-top:14px"><b style="font-size:20px">${p.name}</b><span>${p.urgent?'<span class="tag hot">Urgent · bypass</span> ':''}<span class="tag ${p.risk>=.6?'hot':''}">lag-risk ${Math.round(p.risk*100)}%</span></span></div>
- <p class="muted">${p.type==1?'Dog':'Cat'} · ${p.age} mo${p.breed?' · '+p.breed:''}${p.state?' · '+p.state:''}<br>${p.need}</p>
+ <p class="muted">${p.type==1?'Dog':'Cat'} · ${p.age} mo${p.qty>1?' · '+p.qty+' animals':''}${p.breed?' · '+p.breed:''}${p.state?' · '+p.state:''}<br>${p.need}</p>
  <div class="bar"><i style="width:${p.raisedPct}%"></i></div>
  <div class="row"><span class="muted">RM ${p.raised} of RM ${p.goal}</span><span><button class="btn ghost" onclick="openStory(${PETS.indexOf(p)})">✨ AI story</button> <button class="btn" onclick="openDonate(${PETS.indexOf(p)})">Fund</button></span></div></article>`).join('')||'<p class="muted">No pets in demo pool yet.</p>';}
 function openDonate(i){cur=PETS[i];dTitle.textContent='Fund '+cur.name;dSub.textContent=cur.need+' · lag-risk '+Math.round(cur.risk*100)+'% · demo only, no real payment.';
  tiersEl();payMsg.textContent='';dlg.showModal();}
 function tiersEl(){document.getElementById('tiers').innerHTML=tiers.map(t=>`<button class="tier ${selTier===t[0]?'sel':''}" onclick="selTier=${t[0]};tiersEl()"><b>RM ${t[0]}</b><br><span class="muted">${t[1]}</span></button>`).join('');}
 function pay(){payMsg.textContent='✓ Demo: RM '+selTier+' pledged to '+cur.name+'. In production this settles to the verified shelter with receipt tracking.';cur.raised+=selTier;cur.raisedPct=Math.min(100,Math.round(cur.raised/cur.goal*100));render();}
-function addPet(){const n=sName.value.trim()||'Unnamed';const u=document.getElementById('sUrgent').checked;PETS.unshift({name:n,type:1,age:6,risk:.55,need:sNeed.value,goal:+sAmt.value||150,raised:0,raisedPct:0,img:'',urgent:u});sMsg.textContent=u?'Urgent preview pinned via the bypass lane — ranking skipped.':'Preview added to the top of the pet grid.';render();document.getElementById('pets').scrollIntoView({behavior:'smooth'});}
+const TIER_RM={'Food for 1 month':50,'Vaccination':120,'Neutering':250};
+function suggestTarget(){const q=Math.max(1,+document.getElementById('sQty').value||1);const base=TIER_RM[sNeed.value];const hint=document.getElementById('sTargetHint');
+ if(base){sAmt.value=base*q;hint.textContent='Suggested target: RM '+base+' × '+q+' animal'+(q>1?'s':'')+' = RM '+(base*q)+' (FurFund tier, editable — litters scale per animal).';}
+ else{hint.textContent='No fixed tier for this need — set the target from the shelter\'s quote, per animal.';}}
+function addPet(){const n=sName.value.trim()||'Unnamed';const u=document.getElementById('sUrgent').checked;PETS.unshift({name:n,type:1,age:6,risk:.55,need:sNeed.value,goal:+sAmt.value||150,raised:0,raisedPct:0,img:'',urgent:u,qty:Math.max(1,+document.getElementById('sQty').value||1)});sMsg.textContent=u?'Urgent preview pinned via the bypass lane — ranking skipped.':'Preview added to the top of the pet grid.';render();document.getElementById('pets').scrollIntoView({behavior:'smooth'});}
 let storyPet=null,lang='en',variant=0;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function ageEn(m){return m<12?m+'-month-old':(m%12==0?(m/12)+'-year-old':Math.floor(m/12)+'y '+(m%12)+'m old');}
@@ -148,6 +156,6 @@ function shelterStory(){const n=sName.value.trim()||'Milo';
  variant=0;copyMsg.textContent='';stTitle.textContent='✨ '+n;showStory();sdlg.showModal();}
 
 function checkListing(){const items=[[sName.value.trim().length>0,'give the pet a name'],[+sPhotos.value>=1,'add at least one photo — no-photo listings lag at 72.4%'],[sDesc.value.trim().length>=100,'write 100+ characters of description ('+sDesc.value.trim().length+' so far) — or tap AI story'],[sCare.checked,'confirm vaccination / deworming / neutering status']];const done=items.filter(i=>i[0]).length;const todo=items.filter(i=>!i[0]).map(i=>i[1]);sCheck.textContent='Listing checklist '+done+'/4'+(todo.length?' — before fundraising: '+todo.join('; ')+'.':' — ready for the fund-first queue. Listings at 4/4 lagged at 48.3% vs 71.0% at 0–1 (species/age-standardised).');}
-sName.addEventListener('input',checkListing);checkListing();
+sName.addEventListener('input',checkListing);checkListing();suggestTarget();
 render();
 </script></body></html>

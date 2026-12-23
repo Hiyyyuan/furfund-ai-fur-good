@@ -89,6 +89,8 @@ notebook/shelter_days.py    Shelter-days burden covered by the queue
 model/shelter_days_v5.json  Shelter-days numbers (lower bound)
 notebook/listing_quality.py  Listing-quality checklist analysis (fixable gaps)
 model/listing_quality_v5.json  Checklist lag rates + queue gap shares
+notebook/need_sizing.py     Price queue needs at FurFund tiers (care vs food)
+model/need_sizing_v5.json   Need-sizing numbers per 100 listings
 docs/WRITEUP.md             Kaggle writeup draft (<=1,500 words)
 docs/DEMO_VIDEO.md          <=3-minute demo video script + shot list
 ```
