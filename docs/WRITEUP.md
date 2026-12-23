@@ -9,8 +9,8 @@
 
 Every shelter knows the pattern: kittens and puppies are adopted in days,
 while older, mixed-breed animals wait months, draining the budget that
-keeps the shelter open. Donors, meanwhile, give to whoever tells the best
-story, not to whoever needs it most. FurFund closes that gap. A model
+keeps the shelter open. Donors give to the best story, not the greatest need. FurFund closes
+that gap. A model
 trained on 14,993 real PetFinder.my listings predicts which animals are
 likely to wait 31+ days for adoption, and our web app surfaces those pets
 first, turning each one's concrete needs — food, vaccination, neutering,
@@ -27,9 +27,8 @@ adopted the same day, while 49.7% wait 31 days or more (21.7% take 31–90
 days; 28.0% are still waiting after 100 days). The wait is not random.
 Pets listed without a photo lag at 72.4%, versus 49.2% with a photo. Dogs
 lag more than cats (53.7% vs 45.1%). Age is the single strongest signal.
-In other words, the animals most likely to be scrolled past are
-identifiable on the day they are listed — early enough for fundraising to
-help, rather than after months of boarding costs have accumulated.
+The animals most likely to be scrolled past are identifiable on
+listing day — early enough for fundraising to help.
 
 ## What we built
 
@@ -65,9 +64,8 @@ Donors pay by card/FPX/GrabPay through a Malaysian payment provider
 (Stripe Malaysia pricing used in our costing). In production, funds are
 held against the pet's itemised need and released to the verified
 shelter/rescuer against receipts (vet invoice, food purchase), with the
-update shown to donors. This "fund a need, verify the receipt" loop is
-the trust mechanism for a first-time donor. Shelters pay nothing to list; the platform's
-only variable cost is payment processing.
+update shown to donors. This "fund a need, verify the receipt" loop is the trust mechanism.
+Shelters pay nothing to list; the only variable cost is payment processing.
 
 ## The model, honestly validated
 
@@ -138,11 +136,10 @@ budget knob, not a constant: with guardrail + bypass applied at every
 size, a tight top-10% queue is 85.7% precise, the default top-20%
 captures 44.0% of 100+-day pets at 79.9% precision, and widening
 30% → 40% still adds 58.8 truly-lagging pets per 100 extra slots
-versus 49.7 at random — so shelters widen the queue as budget allows. Counted in shelter-days (realised waits at band midpoints, 100+-day pets floored at 100 — a lower bound), that top-20% queue holds 32.1% of all waiting days in the cohort (mean 75.5 vs 47.1 days overall), 2.07× the burden youngest-first ordering reaches with the same slots; at our RM20/week food tier alone that is ≈RM647k of food pointed at the longest waits first.
+versus 49.7 at random — so shelters widen the queue as budget allows. Counted in shelter-days (realised waits at band midpoints, 100+-day pets floored at 100 — a lower bound), that top-20% queue holds 32.1% of all waiting days in the cohort (mean 75.5 vs 47.1 days overall), 2.07× the burden youngest-first ordering reaches with the same slots; at our RM20/week food tier alone that is ≈RM647k of food pointed at the longest waits first. Pricing the queue at our tiers confirms the shape of the ask: 59.2% of queue listings have no confirmed vaccination/neutering gap (older, already-cared-for animals), and per 100 listings (163 animals — 23.1% are litters) food over the realised wait is ≈RM35.6k versus ≈RM21.5k confirmed care, so tiers lead with food/boarding and targets scale per animal.
 
-Crucially, the score never hides an animal. It only orders fundraising
-exposure; every pet remains adoptable and listed, and shelters confirm
-every need. The model directs money toward waiting, not away from worth.
+Crucially, the score never hides an animal — it only orders fundraising
+exposure; every pet stays listed, shelters confirm every need.
 
 ## Cost per 1,000 active users
 
@@ -167,7 +164,5 @@ give again. The system is cheap enough for a single shelter to run and
 simple enough to white-label for PetFinder.my's rescuer network.
 
 Next: real shelter verification and receipt upload; recurring monthly
-giving (the tiers are shaped for it). We would
-rather ship a small, honest, working loop — triage, fund, verify — than a
-larger promise. The pets waiting longest should not also have to wait for
-the technology.
+giving (the tiers are shaped for it). We would rather ship a small, honest, working loop — triage, fund,
+verify — than a larger promise.

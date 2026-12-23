@@ -94,3 +94,36 @@ overall. So the shelter form runs this checklist live before a pet
 enters the queue — the cheapest intervention in the system is fixing
 the listing, then funding what remains. Reproduce:
 `python3 notebook/listing_quality.py` → `model/listing_quality_v5.json`.
+
+## Size the ask to the wait (need sizing)
+
+Triage also changes *what* the money is for. Pricing the production
+top-20% queue at FurFund's own tiers (vaccination+deworming bundle
+RM120 if either is a confirmed "no" at listing time, neutering RM250
+if sterilised is a confirmed "no"; "not sure" excluded from confirmed
+need, upper bound alongside; food RM20/week over the realised wait,
+100+-day band floored at 100 so a lower bound):
+
+| Per 100 listings, quantity-weighted | Fund-first queue | Non-queue |
+|---|---|---|
+| Animals (23.1% of queue listings are litters) | 163 | 156 |
+| Confirmed vaccination/deworming need | 27.7% of listings | 54.7% |
+| Confirmed neutering need | 31.1% | 76.2% |
+| Neither confirmed care gap | **59.2%** | 19.7% |
+| Confirmed care (RM; upper bound incl. "not sure") | 21,492 (34,892) | 42,706 (48,967) |
+| Food over realised wait (RM, lower bound) | **35,611** | 18,867 |
+| Care + food (RM) | 57,103 | 61,572 |
+| Food share of care + food | **62.4%** | 30.6% |
+
+Queue pets are older and mostly already vaccinated/neutered, so their
+bill is the wait itself, not the vet visit — the opposite of the
+young, unneutered non-queue. Triage does not raise the total ask
+(RM57.1k vs RM61.6k per 100 listings); it redirects it from one-off
+procedures to keeping long-waiting animals fed. Two product
+consequences, both live in the demo: donation tiers lead with
+food/boarding for queue pets, and the shelter form scales the target
+by animals in the listing (a litter of four at the RM250 neutering
+tier is a RM1,000 ask, not RM250). Retrospective burden sizing, not a
+prospective ask — in production the shelter confirms the need and
+weeks of food. Reproduce: `python3 notebook/need_sizing.py` →
+`model/need_sizing_v5.json`.
