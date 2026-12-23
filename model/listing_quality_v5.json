@@ -1,0 +1,161 @@
+{
+  "n": 14993,
+  "base_lag_rate": 0.4973,
+  "note": "lag=AdoptionSpeed>=3; std=direct standardisation over species x age band (<3,3-11,12+ months); association, not causal effect",
+  "factors": {
+    "photos_0": {
+      "n": 341,
+      "share": 0.0227,
+      "lag_rate": 0.7243,
+      "lag_rate_std_species_age": 0.7236
+    },
+    "photos_1": {
+      "n": 3075,
+      "share": 0.2051,
+      "lag_rate": 0.521,
+      "lag_rate_std_species_age": 0.5137
+    },
+    "photos_2": {
+      "n": 2518,
+      "share": 0.1679,
+      "lag_rate": 0.4952,
+      "lag_rate_std_species_age": 0.4756
+    },
+    "photos_3plus": {
+      "n": 9059,
+      "share": 0.6042,
+      "lag_rate": 0.4813,
+      "lag_rate_std_species_age": 0.4905
+    },
+    "desc_0_chars": {
+      "n": 13,
+      "share": 0.0009,
+      "lag_rate": 0.4615,
+      "lag_rate_std_species_age": 0.4615
+    },
+    "desc_1_99": {
+      "n": 3136,
+      "share": 0.2092,
+      "lag_rate": 0.5195,
+      "lag_rate_std_species_age": 0.5214
+    },
+    "desc_100_299": {
+      "n": 5777,
+      "share": 0.3853,
+      "lag_rate": 0.4921,
+      "lag_rate_std_species_age": 0.4962
+    },
+    "desc_300plus": {
+      "n": 6067,
+      "share": 0.4047,
+      "lag_rate": 0.4909,
+      "lag_rate_std_species_age": 0.4849
+    },
+    "name_missing": {
+      "n": 1257,
+      "share": 0.0838,
+      "lag_rate": 0.5155,
+      "lag_rate_std_species_age": 0.5335
+    },
+    "name_present": {
+      "n": 13736,
+      "share": 0.9162,
+      "lag_rate": 0.4956,
+      "lag_rate_std_species_age": 0.4924
+    },
+    "care_status_any_unsure": {
+      "n": 2716,
+      "share": 0.1812,
+      "lag_rate": 0.5541,
+      "lag_rate_std_species_age": 0.5399
+    },
+    "care_status_all_known": {
+      "n": 12277,
+      "share": 0.8188,
+      "lag_rate": 0.4847,
+      "lag_rate_std_species_age": 0.4917
+    },
+    "video_none": {
+      "n": 14419,
+      "share": 0.9617,
+      "lag_rate": 0.498,
+      "lag_rate_std_species_age": 0.4975
+    },
+    "video_1plus": {
+      "n": 574,
+      "share": 0.0383,
+      "lag_rate": 0.4808,
+      "lag_rate_std_species_age": 0.5002
+    }
+  },
+  "checklist": {
+    "items": [
+      "photo_at_least_1",
+      "desc_100plus",
+      "name_present",
+      "care_status_all_known"
+    ],
+    "by_score": {
+      "0": {
+        "n": 8,
+        "share": 0.0005,
+        "lag_rate": 0.5,
+        "lag_rate_std_species_age": 0.5
+      },
+      "1": {
+        "n": 120,
+        "share": 0.008,
+        "lag_rate": 0.7333,
+        "lag_rate_std_species_age": 0.7309
+      },
+      "2": {
+        "n": 1198,
+        "share": 0.0799,
+        "lag_rate": 0.5876,
+        "lag_rate_std_species_age": 0.5864
+      },
+      "3": {
+        "n": 4675,
+        "share": 0.3118,
+        "lag_rate": 0.502,
+        "lag_rate_std_species_age": 0.4996
+      },
+      "4": {
+        "n": 8992,
+        "share": 0.5997,
+        "lag_rate": 0.4796,
+        "lag_rate_std_species_age": 0.4825
+      }
+    },
+    "score_0_1": {
+      "n": 128,
+      "share": 0.0085,
+      "lag_rate": 0.7188,
+      "lag_rate_std_species_age": 0.7101
+    },
+    "score_4": {
+      "n": 8992,
+      "share": 0.5997,
+      "lag_rate": 0.4796,
+      "lag_rate_std_species_age": 0.4825
+    }
+  },
+  "production_queue": {
+    "size": 2999,
+    "fail_share": {
+      "photo_at_least_1": 0.072,
+      "desc_100plus": 0.2274,
+      "name_present": 0.0767,
+      "care_status_all_known": 0.2471
+    },
+    "fail_share_all_listings": {
+      "photo_at_least_1": 0.0227,
+      "desc_100plus": 0.21,
+      "name_present": 0.0838,
+      "care_status_all_known": 0.1812
+    },
+    "mean_checklist_score": 3.38,
+    "mean_checklist_score_all": 3.5,
+    "share_scoring_0_1": 0.021
+  }
+}
