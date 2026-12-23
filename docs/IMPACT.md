@@ -65,3 +65,32 @@ youngest-first — boarding and vet excluded. Sensitivity: flooring the
 censored band at 130 days instead raises the queue share to 33.9%
 (2.29× youngest-first). Reproduce: `python3 notebook/shelter_days.py`
 → `model/shelter_days_v5.json`.
+
+## Fix the listing before funding it (listing-quality checklist)
+
+Triage finds pets likely to wait; part of that wait tracks listing
+fields the rescuer controls on day one. Lag rate (AdoptionSpeed ≥3) by
+factor, directly standardised over species × age band (<3 / 3–11 / 12+
+months) so pet mix does not drive the comparison — association, not a
+causal effect:
+
+| Factor | Lag rate (standardised) |
+|---|---|
+| No photo (n=341) | 72.4% (raw; 72.4% std) |
+| 1 photo / 2 photos / 3+ photos | 51.4% / 47.6% / 49.1% |
+| Description <100 chars / 100–299 / 300+ | 52.1% / 49.6% / 48.5% |
+| No name / named | 53.4% / 49.2% |
+| Care status any "not sure" / all known | 54.0% / 49.2% |
+| Video present vs none | 50.0% vs 49.8% (no signal — not prompted) |
+
+A 4-point checklist (≥1 photo, description ≥100 chars, name present,
+vaccination/deworming/neutering status known) grades monotonically:
+score 0–1 (n=128) 71.0% standardised lag, 2 → 58.6%, 3 → 50.0%,
+4/4 (60.0% of listings) → 48.3%. Inside the production fund-first
+queue the fixable gaps are common: 7.2% have no photo (vs 2.3% of all
+listings), 24.7% leave care status unsure, 22.7% have a <100-character
+description, 7.7% are unnamed; mean checklist score 3.38 vs 3.50
+overall. So the shelter form runs this checklist live before a pet
+enters the queue — the cheapest intervention in the system is fixing
+the listing, then funding what remains. Reproduce:
+`python3 notebook/listing_quality.py` → `model/listing_quality_v5.json`.

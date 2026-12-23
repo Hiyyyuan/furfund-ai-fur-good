@@ -8,8 +8,7 @@
 # FurFund — the pets waiting longest, funded first
 
 Every shelter knows the pattern: kittens and puppies are adopted in days,
-while older, mixed-breed, unphotogenic animals wait months — eating,
-needing vaccinations and neutering, and quietly draining the budget that
+while older, mixed-breed animals wait months, draining the budget that
 keeps the shelter open. Donors, meanwhile, give to whoever tells the best
 story, not to whoever needs it most. FurFund closes that gap. A model
 trained on 14,993 real PetFinder.my listings predicts which animals are
@@ -47,14 +46,18 @@ help, rather than after months of boarding costs have accumulated.
    中文, three variants, one-tap copy) from the pet's real listing fields.
    The demo runs a rule-based version in the browser — no API key exposed;
    production swaps in a server-side LLM call with the same fields.
-4. **Shelter dashboard.** Rescuers list a pet and its need in under a
-   minute; the model scores it immediately and the story assistant drafts
-   its page.
+4. **Shelter dashboard + listing checklist.** Rescuers list a pet and
+   its need in under a minute; the model scores it immediately, the
+   story assistant drafts its page, and a live 4-point checklist
+   (photo, 100+ character description, name, known care status) prompts
+   fixable gaps before fundraising — listings scoring 0–1 lagged at
+   71.0% versus 48.3% at 4/4, standardised for species and age mix.
+   Inside the fund-first queue, 7.2% have no photo and 24.7% leave
+   care status unsure, so fixing the listing comes before funding it.
 
-The demo pool is 16 real pets from the competition test set with real
-photos and model scores; needs are inferred from their vaccination,
-deworming and neutering status, and fundraising progress figures are
-illustrative. Checkout is a demo flow — no real payment is taken.
+The demo pool is 16 real test-set pets with real photos and scores;
+needs are inferred from care status, progress figures illustrative,
+checkout a demo flow.
 
 ## Who pays, and how money reaches shelters
 
@@ -63,8 +66,7 @@ Donors pay by card/FPX/GrabPay through a Malaysian payment provider
 held against the pet's itemised need and released to the verified
 shelter/rescuer against receipts (vet invoice, food purchase), with the
 update shown to donors. This "fund a need, verify the receipt" loop is
-the trust mechanism: it is what lets a first-time donor give RM 50 to an
-animal they will never meet. Shelters pay nothing to list; the platform's
+the trust mechanism for a first-time donor. Shelters pay nothing to list; the platform's
 only variable cost is payment processing.
 
 ## The model, honestly validated
@@ -164,8 +166,8 @@ copy still get a story that converts; and donors see a receipt, so they
 give again. The system is cheap enough for a single shelter to run and
 simple enough to white-label for PetFinder.my's rescuer network.
 
-Next steps, in order: a no-photo uplift and photo prompt; real shelter verification and receipt upload; recurring
-monthly giving (the demo tiers are already shaped for it). We would
+Next: real shelter verification and receipt upload; recurring monthly
+giving (the tiers are shaped for it). We would
 rather ship a small, honest, working loop — triage, fund, verify — than a
 larger promise. The pets waiting longest should not also have to wait for
 the technology.
