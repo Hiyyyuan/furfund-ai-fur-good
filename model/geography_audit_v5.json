@@ -1,0 +1,220 @@
+{
+  "policy": "production top-20% queue: 60/40 dog/cat guardrail + urgent-need bypass, v5 OOF scores",
+  "note": "States with n<100 are pooled into regions in the writeup; per-state figures here carry their listing count. East Malaysia n=38: calibration gap is indicative only.",
+  "production_queue": {
+    "precision": 0.7986,
+    "truly_lagging": 2395,
+    "capture_100plus": 0.4398,
+    "klang_valley_share": 0.7559
+  },
+  "state_proportional_quota_queue": {
+    "precision": 0.7936,
+    "truly_lagging": 2380,
+    "capture_100plus": 0.4303,
+    "klang_valley_share": 0.8336
+  },
+  "regions": {
+    "Klang Valley (Kuala Lumpur + Selangor)": {
+      "listings": 12559,
+      "listing_share": 0.8377,
+      "lag_rate": 0.484,
+      "mean_prediction": 0.4837,
+      "queue_slots": 2267,
+      "queue_share": 0.7559,
+      "lagging_coverage": 0.2958,
+      "queue_precision": 0.7931
+    },
+    "North (Pulau Pinang, Kedah, Perlis)": {
+      "listings": 953,
+      "listing_share": 0.0636,
+      "lag_rate": 0.5834,
+      "mean_prediction": 0.5485,
+      "queue_slots": 281,
+      "queue_share": 0.0937,
+      "lagging_coverage": 0.4371,
+      "queue_precision": 0.8648
+    },
+    "Perak": {
+      "listings": 420,
+      "listing_share": 0.028,
+      "lag_rate": 0.6143,
+      "mean_prediction": 0.6102,
+      "queue_slots": 143,
+      "queue_share": 0.0477,
+      "lagging_coverage": 0.4186,
+      "queue_precision": 0.7552
+    },
+    "South (Johor, Melaka, Negeri Sembilan)": {
+      "listings": 897,
+      "listing_share": 0.0598,
+      "lag_rate": 0.5318,
+      "mean_prediction": 0.5562,
+      "queue_slots": 279,
+      "queue_share": 0.093,
+      "lagging_coverage": 0.4675,
+      "queue_precision": 0.7993
+    },
+    "East coast (Pahang, Terengganu, Kelantan)": {
+      "listings": 126,
+      "listing_share": 0.0084,
+      "lag_rate": 0.4841,
+      "mean_prediction": 0.4704,
+      "queue_slots": 19,
+      "queue_share": 0.0063,
+      "lagging_coverage": 0.2787,
+      "queue_precision": 0.8947
+    },
+    "East Malaysia (Sabah, Sarawak, Labuan)": {
+      "listings": 38,
+      "listing_share": 0.0025,
+      "lag_rate": 0.6579,
+      "mean_prediction": 0.5227,
+      "queue_slots": 10,
+      "queue_share": 0.0033,
+      "lagging_coverage": 0.24,
+      "queue_precision": 0.6
+    }
+  },
+  "states": {
+    "Selangor": {
+      "listings": 8714,
+      "listing_share": 0.5812,
+      "lag_rate": 0.4769,
+      "mean_prediction": 0.4788,
+      "queue_slots": 1453,
+      "queue_share": 0.4845,
+      "lagging_coverage": 0.2798,
+      "queue_precision": 0.8004
+    },
+    "Kuala Lumpur": {
+      "listings": 3845,
+      "listing_share": 0.2565,
+      "lag_rate": 0.5001,
+      "mean_prediction": 0.4949,
+      "queue_slots": 814,
+      "queue_share": 0.2714,
+      "lagging_coverage": 0.3302,
+      "queue_precision": 0.7801
+    },
+    "Pulau Pinang": {
+      "listings": 843,
+      "listing_share": 0.0562,
+      "lag_rate": 0.5896,
+      "mean_prediction": 0.5525,
+      "queue_slots": 260,
+      "queue_share": 0.0867,
+      "lagging_coverage": 0.4527,
+      "queue_precision": 0.8654
+    },
+    "Johor": {
+      "listings": 507,
+      "listing_share": 0.0338,
+      "lag_rate": 0.4635,
+      "mean_prediction": 0.5079,
+      "queue_slots": 113,
+      "queue_share": 0.0377,
+      "lagging_coverage": 0.3702,
+      "queue_precision": 0.7699
+    },
+    "Perak": {
+      "listings": 420,
+      "listing_share": 0.028,
+      "lag_rate": 0.6143,
+      "mean_prediction": 0.6102,
+      "queue_slots": 143,
+      "queue_share": 0.0477,
+      "lagging_coverage": 0.4186,
+      "queue_precision": 0.7552
+    },
+    "Negeri Sembilan": {
+      "listings": 253,
+      "listing_share": 0.0169,
+      "lag_rate": 0.5929,
+      "mean_prediction": 0.5898,
+      "queue_slots": 89,
+      "queue_share": 0.0297,
+      "lagging_coverage": 0.4667,
+      "queue_precision": 0.7865
+    },
+    "Melaka": {
+      "listings": 137,
+      "listing_share": 0.0091,
+      "lag_rate": 0.6715,
+      "mean_prediction": 0.6727,
+      "queue_slots": 77,
+      "queue_share": 0.0257,
+      "lagging_coverage": 0.7174,
+      "queue_precision": 0.8571
+    },
+    "Kedah": {
+      "listings": 110,
+      "listing_share": 0.0073,
+      "lag_rate": 0.5364,
+      "mean_prediction": 0.518,
+      "queue_slots": 21,
+      "queue_share": 0.007,
+      "lagging_coverage": 0.3051,
+      "queue_precision": 0.8571
+    },
+    "Pahang": {
+      "listings": 85,
+      "listing_share": 0.0057,
+      "lag_rate": 0.4588,
+      "mean_prediction": 0.4418,
+      "queue_slots": 10,
+      "queue_share": 0.0033,
+      "lagging_coverage": 0.2308,
+      "queue_precision": 0.9
+    },
+    "Terengganu": {
+      "listings": 26,
+      "listing_share": 0.0017,
+      "lag_rate": 0.5769,
+      "mean_prediction": 0.5137,
+      "queue_slots": 6,
+      "queue_share": 0.002,
+      "lagging_coverage": 0.4,
+      "queue_precision": 1.0
+    },
+    "Sabah": {
+      "listings": 22,
+      "listing_share": 0.0015,
+      "lag_rate": 0.5455,
+      "mean_prediction": 0.5176,
+      "queue_slots": 7,
+      "queue_share": 0.0023,
+      "lagging_coverage": 0.25,
+      "queue_precision": 0.4286
+    },
+    "Kelantan": {
+      "listings": 15,
+      "listing_share": 0.001,
+      "lag_rate": 0.4667,
+      "mean_prediction": 0.5577,
+      "queue_slots": 3,
+      "queue_share": 0.001,
+      "lagging_coverage": 0.2857,
+      "queue_precision": 0.6667
+    },
+    "Sarawak": {
+      "listings": 13,
+      "listing_share": 0.0009,
+      "lag_rate": 0.8462,
+      "mean_prediction": 0.527,
+      "queue_slots": 2,
+      "queue_share": 0.0007,
+      "lagging_coverage": 0.1818,
+      "queue_precision": 1.0
+    },
+    "Labuan": {
+      "listings": 3,
+      "listing_share": 0.0002,
+      "lag_rate": 0.6667,
+      "mean_prediction": 0.5411,
+      "queue_slots": 1,
+      "queue_share": 0.0003,
+      "lagging_coverage": 0.5,
+      "queue_precision": 1.0
+    }
+  }
+}
