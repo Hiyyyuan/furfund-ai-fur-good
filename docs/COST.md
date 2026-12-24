@@ -89,14 +89,44 @@ RM 50 → RM 237.50; RM 120 → RM 577. The model is far more sensitive to
 conversion and gift size than to any infrastructure line — which is the
 point of spending on triage + stories rather than servers.
 
+## Recurring giving: sizing the monthly donor base
+
+Need sizing (`docs/IMPACT.md`) showed the fund-first queue's bill is mostly
+food over the wait, so the honest unit is a monthly run-rate, not a
+one-off target. Reproducible in `notebook/recurring_giving.py`
+(`model/recurring_giving_v5.json`), same production queue (top-20%,
+60/40 guardrail + urgent bypass, v5 OOF scores):
+
+- **Food burn:** 100 queue listings = 162.8 animals (litters counted per
+  animal); at RM 20/week that is **≈ RM 14,111/month** while they wait
+  (mean wait ≥ 76.5 days per animal, 100+-day band floored — lower bound).
+  The full 2,999-listing queue burns ≈ RM 423,193/month if every animal
+  waited at once — a run-rate ceiling, not a forecast.
+- **Donors to cover it:** RM 50/month nets RM 47.50 after Stripe fees
+  (RM 47.15 with Billing's +0.7% **[S4]**), so food for 100 queue listings
+  needs **298 monthly donors** (300 with Billing); RM 20/month needs 767,
+  RM 120/month needs 123. The same listings' confirmed one-off vet care
+  (≈ RM 21,492) needs 453 one-off RM 50 gifts — surgery is a one-off
+  campaign, the wait is a subscription.
+- **Honest scale check:** the Base scenario above (0.5% of 1,000 MAU
+  giving RM 50) nets RM 237.50/month = food for ≈ 2.7 animals, 1.7% of
+  the 100-listing burn. Covering 100 queue listings at that conversion
+  needs ≈ 59,600 MAU (18,625 at the 1.6% High scenario; 149,000 at Low).
+  Triage makes each ringgit land on the longest waits; it does not
+  conjure the donor base — audience is the binding constraint.
+- **Lifetime value [A]:** a RM 50/month donor retained 6/12/24 months
+  nets RM 285 / 570 / 1,140 after fees. Retention is assumed, not
+  measured; M+R reports monthly gifts ≈ 27% of online revenue **[S7]**,
+  which is why the donation dialog defaults to offering monthly.
+
 ## Excluded / not yet costed (say so in writeup)
 
 - People time: shelter verification, receipt checking, support (volunteer-run
   at launch **[A]**; the honest scaling cost).
 - Donor acquisition/marketing: assumed organic via PetFinder.my audience **[A]**.
 - Domain name, taxes, accounting, chargebacks: small/excluded, quote at launch.
-- Recurring giving: M+R reports monthly gifts ≈ 27% of online revenue **[S7]**;
-  upside not modelled. Stripe Billing would add 0.7% **[S4]** if used.
+- Donor retention/churn: lifetime figures above are labelled assumptions
+  **[A]**, not measured; no FurFund donor data exists yet.
 
 ## Sources (checked 2026-12-16)
 

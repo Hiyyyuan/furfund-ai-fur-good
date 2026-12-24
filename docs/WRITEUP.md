@@ -7,10 +7,9 @@
 
 # FurFund — the pets waiting longest, funded first
 
-Every shelter knows the pattern: kittens and puppies are adopted in days,
-while older, mixed-breed animals wait months, draining the budget that
-keeps the shelter open. Donors give to the best story, not the greatest need. FurFund closes
-that gap. A model
+Kittens and puppies are adopted in days; older, mixed-breed animals wait
+months, draining the shelter budget. Donors give to the best story, not
+the greatest need. FurFund closes that gap. A model
 trained on 14,993 real PetFinder.my listings predicts which animals are
 likely to wait 31+ days for adoption, and our web app surfaces those pets
 first, turning each one's concrete needs — food, vaccination, neutering,
@@ -40,11 +39,10 @@ listing day — early enough for fundraising to help.
    pet (RM 20 food/week, RM 50 food/month, RM 120 vaccination + deworming,
    RM 250 neutering/vet). Donors fund a named need for a named animal, not
    a general pool.
-3. **AI story assistant.** Many rescuers write two flat lines and lose the
-   donor. Our generator drafts a warm, specific adoption story (English and
-   中文, three variants, one-tap copy) from the pet's real listing fields.
-   The demo runs a rule-based version in the browser — no API key exposed;
-   production swaps in a server-side LLM call with the same fields.
+3. **AI story assistant.** Our generator drafts a warm, specific adoption
+   story (English and 中文, three variants, one-tap copy) from the pet's
+   real fields. The demo is rule-based in the browser — no API key
+   exposed; production swaps in a server-side LLM call.
 4. **Shelter dashboard + listing checklist.** Rescuers list a pet and
    its need in under a minute; the model scores it immediately, the
    story assistant drafts its page, and a live 4-point checklist
@@ -60,12 +58,10 @@ checkout a demo flow.
 
 ## Who pays, and how money reaches shelters
 
-Donors pay by card/FPX/GrabPay through a Malaysian payment provider
-(Stripe Malaysia pricing used in our costing). In production, funds are
-held against the pet's itemised need and released to the verified
-shelter/rescuer against receipts (vet invoice, food purchase), with the
-update shown to donors. This "fund a need, verify the receipt" loop is the trust mechanism.
-Shelters pay nothing to list; the only variable cost is payment processing.
+Donors pay by card/FPX/GrabPay (Stripe Malaysia pricing in our costing).
+Funds are held against the pet's itemised need and released to the
+verified shelter/rescuer against receipts, with the update shown to
+donors — the trust mechanism. Shelters pay nothing to list.
 
 ## The model, honestly validated
 
@@ -136,8 +132,7 @@ the default top-20% captures 44.0% of 100+-day pets at 79.9%, and
 widening 30% → 40% still adds 58.8 truly-lagging pets per 100 slots
 versus 49.7 at random. Counted in shelter-days (band midpoints, 100+-day pets floored at 100 — a lower bound), that queue holds 32.1% of all waiting days (mean 75.5 vs 47.1 days), 2.07× the burden youngest-first ordering reaches; at our RM20/week food tier that is ≈RM647k of food pointed at the longest waits first. Pricing the queue at our tiers: 59.2% of queue listings have no confirmed vaccination/neutering gap, and per 100 listings (163 animals; 23.1% litters) food over the realised wait is ≈RM35.6k versus ≈RM21.5k confirmed care, so tiers lead with food/boarding and targets scale per animal. Nor is the queue captured by large shelters: its 2,999 slots spread across 1,655 rescuers, 78.0% holding one slot; single-listing rescuers take 29.1% of slots at 82.3% precision, and a 10-slot per-rescuer cap would cost 51 truly-lagging pets — so verification stays lightweight for one-pet payees instead of capping exposure.
 
-Crucially, the score never hides an animal — it only orders fundraising
-exposure; every pet stays listed, shelters confirm every need.
+The score only orders fundraising exposure; every pet stays listed.
 
 ## Cost per 1,000 active users
 
@@ -155,12 +150,14 @@ per 1,000 users. Full itemised model, sources and assumptions:
 
 ## Impact and what happens next
 
-If FurFund works, three things change: long-waiting pets get funded
-*before* boarding debt accumulates; rescuers who cannot write marketing
-copy still get a story that converts; and donors see a receipt, so they
-give again. The system is cheap enough for a single shelter to run and
-simple enough to white-label for PetFinder.my's rescuer network.
+If FurFund works, long-waiting pets get funded *before* boarding debt
+accumulates, rescuers who cannot write marketing copy still get a story
+that converts, and donors see a receipt, so they give again.
 
-Next: real shelter verification and receipt upload; recurring monthly
-giving (the tiers are shaped for it). We would rather ship a small, honest, working loop — triage, fund,
-verify — than a larger promise.
+Next: real shelter verification and receipt upload. Monthly giving is
+already in the demo dialog, sized honestly: food for 100 queue listings
+burns ≈RM14.1k/month — 298 donors at RM50/month after fees — while our
+base scenario nets RM237.50 per 1,000 users, so audience, not
+infrastructure, is the binding constraint (`docs/COST.md`). We would
+rather ship a small, honest, working loop — triage, fund, verify — than
+a larger promise.
