@@ -1,0 +1,123 @@
+{
+  "n": 14993,
+  "policy": "production top-20% queue: 60/40 dog/cat guardrail + urgent-need bypass, v5 OOF scores",
+  "queue_size": 2999,
+  "queue_precision": 0.7986,
+  "rescuers_total": 5595,
+  "rescuers_in_queue": 1655,
+  "queue_rescuers_with_one_slot": 1291,
+  "queue_rescuers_with_one_slot_share": 0.7801,
+  "slots_per_queue_rescuer_mean": 1.81,
+  "max_slots_one_rescuer": 77,
+  "concentration": {
+    "top_1_rescuers": {
+      "queue_slot_share": 0.0257,
+      "listing_share": 0.0306
+    },
+    "top_5_rescuers": {
+      "queue_slot_share": 0.0877,
+      "listing_share": 0.0926
+    },
+    "top_10_rescuers": {
+      "queue_slot_share": 0.1324,
+      "listing_share": 0.1272
+    },
+    "top_20_rescuers": {
+      "queue_slot_share": 0.1921,
+      "listing_share": 0.1689
+    },
+    "top_50_rescuers": {
+      "queue_slot_share": 0.2824,
+      "listing_share": 0.2446
+    },
+    "top_100_rescuers": {
+      "queue_slot_share": 0.3631,
+      "listing_share": 0.3167
+    }
+  },
+  "by_rescuer_size": {
+    "rescuer_1_listing": {
+      "listings": 3783,
+      "listing_share": 0.2523,
+      "actual_lag_rate": 0.5863,
+      "mean_prediction": 0.5194,
+      "in_queue_rate": 0.2305,
+      "queue_slot_share": 0.2908,
+      "queue_precision": 0.8234,
+      "lag_recall_within_bucket": 0.3237
+    },
+    "rescuer_2_5_listings": {
+      "listings": 3836,
+      "listing_share": 0.2559,
+      "actual_lag_rate": 0.4891,
+      "mean_prediction": 0.4956,
+      "in_queue_rate": 0.2039,
+      "queue_slot_share": 0.2608,
+      "queue_precision": 0.7903,
+      "lag_recall_within_bucket": 0.3294
+    },
+    "rescuer_6_20_listings": {
+      "listings": 3015,
+      "listing_share": 0.2011,
+      "actual_lag_rate": 0.4289,
+      "mean_prediction": 0.4684,
+      "in_queue_rate": 0.1655,
+      "queue_slot_share": 0.1664,
+      "queue_precision": 0.7635,
+      "lag_recall_within_bucket": 0.2947
+    },
+    "rescuer_21_50_listings": {
+      "listings": 1877,
+      "listing_share": 0.1252,
+      "actual_lag_rate": 0.472,
+      "mean_prediction": 0.5062,
+      "in_queue_rate": 0.2355,
+      "queue_slot_share": 0.1474,
+      "queue_precision": 0.819,
+      "lag_recall_within_bucket": 0.4086
+    },
+    "rescuer_51plus_listings": {
+      "listings": 2482,
+      "listing_share": 0.1655,
+      "actual_lag_rate": 0.4766,
+      "mean_prediction": 0.4849,
+      "in_queue_rate": 0.1628,
+      "queue_slot_share": 0.1347,
+      "queue_precision": 0.7822,
+      "lag_recall_within_bucket": 0.2671
+    }
+  },
+  "per_rescuer_cap_simulation": {
+    "cap_3_slots_per_rescuer": {
+      "queue_precision": 0.7729,
+      "truly_lagging_reached": 2318,
+      "share_of_100plus_day_pets": 0.4258,
+      "distinct_rescuers": 2233
+    },
+    "cap_5_slots_per_rescuer": {
+      "queue_precision": 0.7773,
+      "truly_lagging_reached": 2331,
+      "share_of_100plus_day_pets": 0.4289,
+      "distinct_rescuers": 2056
+    },
+    "cap_10_slots_per_rescuer": {
+      "queue_precision": 0.7816,
+      "truly_lagging_reached": 2344,
+      "share_of_100plus_day_pets": 0.4348,
+      "distinct_rescuers": 1889
+    },
+    "cap_20_slots_per_rescuer": {
+      "queue_precision": 0.7933,
+      "truly_lagging_reached": 2379,
+      "share_of_100plus_day_pets": 0.4372,
+      "distinct_rescuers": 1751
+    },
+    "cap_50_slots_per_rescuer": {
+      "queue_precision": 0.7996,
+      "truly_lagging_reached": 2398,
+      "share_of_100plus_day_pets": 0.4406,
+      "distinct_rescuers": 1676
+    }
+  },
+  "note": "RescuerID is an audit unit only, never a model feature (train/test rescuers do not overlap). Cap simulation is greedy by score under the 60/40 quotas; the urgent bypass is applied afterwards and may exceed the cap by design."
+}
