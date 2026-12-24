@@ -97,6 +97,8 @@ notebook/recurring_giving.py  Monthly food burn + donor-base scale bridge
 model/recurring_giving_v5.json  Recurring-giving numbers (donors/MAU needed)
 notebook/geography_audit.py   Geography allocation audit + state-quota pricing
 model/geography_audit_v5.json Geography audit numbers (region/state slices)
+notebook/no_photo_uplift.py   Price the no-photo score uplift on OOF scores
+model/no_photo_uplift_v5.json No-photo uplift simulation numbers
 docs/WRITEUP.md             Kaggle writeup draft (<=1,500 words)
 docs/DEMO_VIDEO.md          <=3-minute demo video script + shot list
 ```
