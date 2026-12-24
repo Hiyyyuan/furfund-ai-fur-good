@@ -128,3 +128,44 @@ already dispersed, FurFund sets **no hard cap**; the real consequence
 is operational — most payees are one-pet rescuers, so identity and
 receipt verification must be lightweight enough for a single RM50-scale
 payout, with heavier checks reserved for high-volume accounts.
+
+## Geography: not just a Klang Valley queue, and no state quota
+
+Listings are geographically concentrated — Selangor (58.1%) + Kuala
+Lumpur (25.6%) are **83.8% of the cohort** — so the production queue
+was audited by region (`notebook/geography_audit.py` →
+`model/geography_audit_v5.json`, same OOF scores; states with n<100
+pooled):
+
+| Region | Listings | Lag rate | Mean prediction | Queue share | Lagging coverage | Queue precision |
+|---|---|---|---|---|---|---|
+| Klang Valley (KL + Selangor) | 12,559 (83.8%) | 48.4% | 0.484 | **75.6%** | 29.6% | 79.3% |
+| North (Pulau Pinang, Kedah, Perlis) | 953 | 58.3% | 0.549 | 9.4% | 43.7% | 86.5% |
+| Perak | 420 | 61.4% | 0.610 | 4.8% | 41.9% | 75.5% |
+| South (Johor, Melaka, Negeri Sembilan) | 897 | 53.2% | 0.556 | 9.3% | 46.8% | 79.9% |
+| East coast (Pahang, Terengganu, Kelantan) | 126 | 48.4% | 0.470 | 0.6% | 27.9% | 89.5% |
+| East Malaysia (Sabah, Sarawak, Labuan) | 38 | 65.8% | 0.523 | 0.3% | 24.0% | 60.0% |
+
+The queue is already *less* Klang-Valley-concentrated than the
+listings (75.6% vs 83.8% of slots), because lag rates run higher
+elsewhere — Melaka alone is 0.9% of listings but 2.6% of slots at
+85.7% precision, reaching 71.7% of its lagging pets. Calibration is
+close in the large regions (Klang Valley 0.484 predicted vs 48.4%
+actual; Perak 0.610 vs 61.4%); Pulau Pinang is mildly under-predicted
+(0.553 vs 59.0%) and Johor mildly over-predicted (0.508 vs 46.4%),
+neither enough to distort the queue. The one real flag is East
+Malaysia: only 38 listings, mean prediction 0.523 versus 65.8%
+actually lagging, 24.0% lagging coverage — too small to quota, but
+exactly the slice to monitor and to onboard local partners for,
+rather than let a Klang-Valley-trained score quietly underserve it.
+
+A state-proportional quota was priced anyway (slots by each state's
+listing share, within species, urgent bypass on top): it pushes the
+Klang Valley back up to 83.4% of slots and drops precision
+79.9% → 79.4% (15 fewer truly-lagging pets per 2,999; 100+-day
+capture 44.0% → 43.0%) — a quota in the name of geographic fairness
+would *reduce* exposure for the higher-lag states outside the Klang
+Valley. So FurFund sets **no geographic quota**; the product answer
+is donor-side instead — the demo feed now filters by state, so
+donors who want to fund near home can, without bending the ranking
+for everyone else.
