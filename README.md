@@ -99,6 +99,8 @@ notebook/geography_audit.py   Geography allocation audit + state-quota pricing
 model/geography_audit_v5.json Geography audit numbers (region/state slices)
 notebook/no_photo_uplift.py   Price the no-photo score uplift on OOF scores
 model/no_photo_uplift_v5.json No-photo uplift simulation numbers
+notebook/robustness_stress.py Drift stress test: queue decay under score noise
+model/robustness_v5.json    Robustness numbers (precision vs noise level)
 docs/WRITEUP.md             Kaggle writeup draft (<=1,500 words)
 docs/DEMO_VIDEO.md          <=3-minute demo video script + shot list
 ```
