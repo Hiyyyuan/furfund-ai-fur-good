@@ -127,3 +127,21 @@ tier is a RM1,000 ask, not RM250). Retrospective burden sizing, not a
 prospective ask — in production the shelter confirms the need and
 weeks of food. Reproduce: `python3 notebook/need_sizing.py` →
 `model/need_sizing_v5.json`.
+
+## The no-photo uplift, priced (and found negligible)
+
+The model under-predicts no-photo pets (mean OOF prediction 0.712 vs
+72.4% actually lagging, n=341), so the obvious production fix — add
+an uplift to no-photo scores — was simulated on the production queue
+(`notebook/no_photo_uplift.py` → `model/no_photo_uplift_v5.json`).
+At the principled delta, the calibration gap itself (+0.0128, not
+tuned on queue outcomes), 12 of 2,999 slots change, no-photo queue
+members rise 216 → 228, and truly-lagging pets reached move
+2,395 → 2,396 (precision 79.86% → 79.89%; 100+-day capture
+44.0% → 44.0%). Larger uplifts turn negative (+0.05: 2,388). The
+delta is estimated on the same OOF scores it is applied to, so even
+the +1 reads as "no material change": most no-photo pets already
+reach the queue on their other signals. FurFund therefore keeps the
+uplift only as a calibration correction and puts the effort where it
+counts — the listing checklist prompting rescuers to add a photo,
+the cheapest intervention in the system.
