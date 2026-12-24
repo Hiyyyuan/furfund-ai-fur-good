@@ -131,12 +131,10 @@ unchanged (44.1%), and lagging-cat coverage rises to 29.0%
 under-predicted (0.60 mean score vs 73.5% lagging, n=34), so
 shelter-verified urgent medical needs bypass the ranking entirely —
 simulated on the same scores that costs 0.1 points of queue precision
-(80.0% → 79.9%) for 100% serious-injury coverage. Queue size is likewise a
-budget knob, not a constant: with guardrail + bypass applied at every
-size, a tight top-10% queue is 85.7% precise, the default top-20%
-captures 44.0% of 100+-day pets at 79.9% precision, and widening
-30% → 40% still adds 58.8 truly-lagging pets per 100 extra slots
-versus 49.7 at random — so shelters widen the queue as budget allows. Counted in shelter-days (realised waits at band midpoints, 100+-day pets floored at 100 — a lower bound), that top-20% queue holds 32.1% of all waiting days in the cohort (mean 75.5 vs 47.1 days overall), 2.07× the burden youngest-first ordering reaches with the same slots; at our RM20/week food tier alone that is ≈RM647k of food pointed at the longest waits first. Pricing the queue at our tiers confirms the shape of the ask: 59.2% of queue listings have no confirmed vaccination/neutering gap (older, already-cared-for animals), and per 100 listings (163 animals — 23.1% are litters) food over the realised wait is ≈RM35.6k versus ≈RM21.5k confirmed care, so tiers lead with food/boarding and targets scale per animal.
+(80.0% → 79.9%) for 100% serious-injury coverage. Queue size is a budget knob: a tight top-10% queue is 85.7% precise,
+the default top-20% captures 44.0% of 100+-day pets at 79.9%, and
+widening 30% → 40% still adds 58.8 truly-lagging pets per 100 slots
+versus 49.7 at random. Counted in shelter-days (band midpoints, 100+-day pets floored at 100 — a lower bound), that queue holds 32.1% of all waiting days (mean 75.5 vs 47.1 days), 2.07× the burden youngest-first ordering reaches; at our RM20/week food tier that is ≈RM647k of food pointed at the longest waits first. Pricing the queue at our tiers: 59.2% of queue listings have no confirmed vaccination/neutering gap, and per 100 listings (163 animals; 23.1% litters) food over the realised wait is ≈RM35.6k versus ≈RM21.5k confirmed care, so tiers lead with food/boarding and targets scale per animal. Nor is the queue captured by large shelters: its 2,999 slots spread across 1,655 rescuers, 78.0% holding one slot; single-listing rescuers take 29.1% of slots at 82.3% precision, and a 10-slot per-rescuer cap would cost 51 truly-lagging pets — so verification stays lightweight for one-pet payees instead of capping exposure.
 
 Crucially, the score never hides an animal — it only orders fundraising
 exposure; every pet stays listed, shelters confirm every need.

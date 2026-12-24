@@ -102,3 +102,29 @@ little precision: a top-10% queue is 85.7% precise. The default 20%
 is a starting setting that captures 44.0% of 100+-day pets at 79.9%
 precision, and shelters can move it with their budget. Serious-injury
 coverage stays 100% at every size via the bypass.
+
+## Rescuer concentration: no large-shelter capture, no cap needed
+
+Payouts go to rescuers, so the queue was also audited by RescuerID
+(audit unit only — never a model feature, since train/test rescuers do
+not overlap; `notebook/rescuer_concentration.py` →
+`model/rescuer_concentration_v5.json`, production top-20% queue, same
+OOF scores). The 2,999 slots spread across **1,655 distinct rescuers**
+(of 5,595 in the cohort); **78.0% of them hold exactly one slot**
+(mean 1.81). Concentration tracks listing share rather than exceeding
+it: the top 10 rescuers hold 13.2% of queue slots versus 12.7% of all
+listings, the top 100 hold 36.3% versus 31.7%. Small rescuers are not
+crowded out — single-listing rescuers are 25.2% of listings but take
+**29.1% of queue slots at 82.3% precision**, the highest of any size
+bucket (their pets lag most: 58.6%); rescuers with 51+ listings take
+13.5% of slots from 16.6% of listings at 78.2% precision.
+
+A per-rescuer cap was priced anyway (greedy by score under the 60/40
+quotas, urgent bypass applied on top): capping at 10 slots per rescuer
+spreads the queue to 1,889 rescuers but drops precision 79.9% → 78.2%
+(51 fewer truly-lagging pets per 2,999; 100+-day capture 44.0% →
+43.5%), and tighter caps cost more (cap 5: 77.7%). Since exposure is
+already dispersed, FurFund sets **no hard cap**; the real consequence
+is operational — most payees are one-pet rescuers, so identity and
+receipt verification must be lightweight enough for a single RM50-scale
+payout, with heavier checks reserved for high-volume accounts.
