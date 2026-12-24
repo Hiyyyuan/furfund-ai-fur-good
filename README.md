@@ -91,6 +91,8 @@ notebook/listing_quality.py  Listing-quality checklist analysis (fixable gaps)
 model/listing_quality_v5.json  Checklist lag rates + queue gap shares
 notebook/need_sizing.py     Price queue needs at FurFund tiers (care vs food)
 model/need_sizing_v5.json   Need-sizing numbers per 100 listings
+notebook/rescuer_concentration.py  Rescuer concentration + per-rescuer cap pricing
+model/rescuer_concentration_v5.json  Queue spread across rescuers, cap simulation
 docs/WRITEUP.md             Kaggle writeup draft (<=1,500 words)
 docs/DEMO_VIDEO.md          <=3-minute demo video script + shot list
 ```
