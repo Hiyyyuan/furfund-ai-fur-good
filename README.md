@@ -95,6 +95,8 @@ notebook/rescuer_concentration.py  Rescuer concentration + per-rescuer cap prici
 model/rescuer_concentration_v5.json  Queue spread across rescuers, cap simulation
 notebook/recurring_giving.py  Monthly food burn + donor-base scale bridge
 model/recurring_giving_v5.json  Recurring-giving numbers (donors/MAU needed)
+notebook/geography_audit.py   Geography allocation audit + state-quota pricing
+model/geography_audit_v5.json Geography audit numbers (region/state slices)
 docs/WRITEUP.md             Kaggle writeup draft (<=1,500 words)
 docs/DEMO_VIDEO.md          <=3-minute demo video script + shot list
 ```
