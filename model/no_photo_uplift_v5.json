@@ -1,0 +1,57 @@
+{
+  "no_photo_listings": 341,
+  "no_photo_lag_rate": 0.7243,
+  "no_photo_mean_prediction": 0.7115,
+  "calibration_gap_principled_delta": 0.0128,
+  "note": "Delta estimated on the same OOF scores it is applied to; read queue changes as no-material-change, not a gain.",
+  "production_queue_no_uplift": {
+    "precision": 0.7986,
+    "truly_lagging": 2395,
+    "capture_100plus": 0.4398,
+    "no_photo_in_queue": 216
+  },
+  "uplift_sensitivity": {
+    "+0.0050": {
+      "precision": 0.7989,
+      "truly_lagging": 2396,
+      "capture_100plus": 0.4403,
+      "no_photo_in_queue": 222,
+      "slots_changed_vs_no_uplift": 6
+    },
+    "+0.0100": {
+      "precision": 0.7989,
+      "truly_lagging": 2396,
+      "capture_100plus": 0.4403,
+      "no_photo_in_queue": 227,
+      "slots_changed_vs_no_uplift": 11
+    },
+    "+0.0128": {
+      "precision": 0.7989,
+      "truly_lagging": 2396,
+      "capture_100plus": 0.4403,
+      "no_photo_in_queue": 228,
+      "slots_changed_vs_no_uplift": 12
+    },
+    "+0.0200": {
+      "precision": 0.7993,
+      "truly_lagging": 2397,
+      "capture_100plus": 0.441,
+      "no_photo_in_queue": 233,
+      "slots_changed_vs_no_uplift": 17
+    },
+    "+0.0300": {
+      "precision": 0.7983,
+      "truly_lagging": 2394,
+      "capture_100plus": 0.4406,
+      "no_photo_in_queue": 243,
+      "slots_changed_vs_no_uplift": 27
+    },
+    "+0.0500": {
+      "precision": 0.7963,
+      "truly_lagging": 2388,
+      "capture_100plus": 0.4403,
+      "no_photo_in_queue": 263,
+      "slots_changed_vs_no_uplift": 47
+    }
+  }
+}
