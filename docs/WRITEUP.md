@@ -8,12 +8,12 @@
 # FurFund — the pets waiting longest, funded first
 
 Kittens and puppies are adopted in days; older, mixed-breed animals wait
-months, draining the shelter budget. Donors give to the best story, not
-the greatest need. FurFund closes that gap. A model
-trained on 14,993 real PetFinder.my listings predicts which animals are
-likely to wait 31+ days for adoption, and our web app surfaces those pets
-first, turning each one's concrete needs — food, vaccination, neutering,
-boarding — into small, itemised donations.
+months, draining shelter budgets, while donors give to the best story,
+not the greatest need. FurFund closes that gap: a model trained on
+14,993 real PetFinder.my listings predicts which animals will wait 31+
+days, our web app surfaces those pets first, and each one's concrete
+needs — food, vaccination, neutering, boarding — become small,
+itemised donations.
 
 **Live demo:** https://hiyyyuan.github.io/furfund-ai-fur-good/ ·
 **Code:** https://github.com/Hiyyyuan/furfund-ai-fur-good ·
@@ -26,8 +26,7 @@ adopted the same day, while 49.7% wait 31 days or more (21.7% take 31–90
 days; 28.0% are still waiting after 100 days). The wait is not random.
 Pets listed without a photo lag at 72.4%, versus 49.2% with a photo. Dogs
 lag more than cats (53.7% vs 45.1%). Age is the single strongest signal.
-The animals most likely to be scrolled past are identifiable on
-listing day — early enough for fundraising to help.
+The animals most likely to be scrolled past are identifiable on listing day.
 
 ## What we built
 
@@ -49,10 +48,9 @@ listing day — early enough for fundraising to help.
    (photo, 100+ character description, name, known care status) prompts
    fixable gaps before fundraising — listings scoring 0–1 lagged at
    71.0% versus 48.3% at 4/4, standardised for species and age mix.
-   Inside the fund-first queue, 7.2% have no photo and 24.7% leave
-   care status unsure, so fixing the listing comes before funding it.
+   Inside the queue, 7.2% have no photo and 24.7% leave care status unsure.
 
-The demo pool is 16 real test-set pets with real photos and scores; needs are inferred, progress illustrative, checkout a demo.
+Demo pool: 16 real test-set pets, real photos/scores; needs inferred, progress illustrative, checkout a demo.
 
 ## Who pays, and how money reaches shelters
 
@@ -130,7 +128,7 @@ simulated on the same scores that costs 0.1 points of queue precision
 (80.0% → 79.9%) for 100% serious-injury coverage. Queue size is a budget knob: a tight top-10% queue is 85.7% precise,
 the default top-20% captures 44.0% of 100+-day pets at 79.9%, and
 widening 30% → 40% still adds 58.8 truly-lagging pets per 100 slots
-versus 49.7 at random. Counted in shelter-days (band midpoints, 100+-day pets floored at 100 — a lower bound), that queue holds 32.1% of all waiting days (mean 75.5 vs 47.1 days), 2.07× the burden youngest-first ordering reaches; at our RM20/week food tier that is ≈RM647k of food pointed at the longest waits first. Pricing the queue at our tiers: 59.2% of queue listings have no confirmed vaccination/neutering gap, and per 100 listings (163 animals; 23.1% litters) food over the realised wait is ≈RM35.6k versus ≈RM21.5k confirmed care, so tiers lead with food/boarding and targets scale per animal. Nor is the queue captured by large shelters: its 2,999 slots spread across 1,655 rescuers, 78.0% holding one slot; single-listing rescuers take 29.1% of slots at 82.3% precision, and a 10-slot per-rescuer cap would cost 51 truly-lagging pets — so verification stays lightweight for one-pet payees instead of capping exposure. Geography agrees: Selangor + Kuala Lumpur are 83.8% of listings but 75.6% of queue slots, and a state-proportional quota would cost 15 truly-lagging pets — so donors filter by state instead; tiny, under-predicted East Malaysia (38 listings) is flagged for monitoring.
+versus 49.7 at random. Counted in shelter-days (band midpoints, 100+-day pets floored at 100 — a lower bound), that queue holds 32.1% of all waiting days (mean 75.5 vs 47.1 days), 2.07× the burden youngest-first ordering reaches; at our RM20/week food tier that is ≈RM647k of food pointed at the longest waits first. Pricing the queue at our tiers: 59.2% of queue listings have no confirmed vaccination/neutering gap, and per 100 listings (163 animals; 23.1% litters) food over the realised wait is ≈RM35.6k versus ≈RM21.5k confirmed care, so tiers lead with food/boarding and targets scale per animal. Nor is the queue captured by large shelters: its 2,999 slots spread across 1,655 rescuers, 78.0% holding one slot; single-listing rescuers take 29.1% of slots at 82.3% precision, and a 10-slot per-rescuer cap would cost 51 truly-lagging pets — so verification stays lightweight for one-pet payees instead of capping exposure. Geography agrees: Selangor + Kuala Lumpur are 83.8% of listings but 75.6% of queue slots, and a state-proportional quota would cost 15 truly-lagging pets — so donors filter by state instead. Drift stress test: heavy noise added to the scores (AUC 0.746 → 0.720) drops queue precision only 79.9% → 76.9%, and at AUC 0.67 it is still 71.0% versus 49.7% at random — no cliff; we monitor ranking quality, retraining around AUC 0.72.
 
 The score only orders fundraising exposure; every pet stays listed.
 

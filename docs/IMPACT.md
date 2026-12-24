@@ -145,3 +145,32 @@ reach the queue on their other signals. FurFund therefore keeps the
 uplift only as a calibration correction and puts the effort where it
 counts — the listing checklist prompting rescuers to add a photo,
 the cheapest intervention in the system.
+
+## Drift stress test: the queue degrades gracefully, no cliff
+
+The OOF AUC is measured on the historical cohort; production drift
+(different listing mix, photo quality, rescuer behaviour) arrives as
+rank noise in the score. That decay was priced in advance
+(`notebook/robustness_stress.py` → `model/robustness_v5.json`): Gaussian
+noise added to the v5 OOF scores (score SD 0.19), production queue
+rebuilt from the noisy scores, 200 repetitions per noise level.
+
+| score noise σ | AUC | queue precision | 100+-day capture | overlap with clean queue |
+|---|---|---|---|---|
+| 0 (clean) | 0.746 | 79.9% | 44.0% | 100% |
+| 0.05 | 0.738 | 79.2% | 43.2% | 86.4% |
+| 0.10 | 0.720 | 76.9% | 40.9% | 74.2% |
+| 0.15 | 0.696 | 73.9% | 38.3% | 64.3% |
+| 0.20 | 0.671 | 71.0% | 35.7% | 56.7% |
+| 0.30 | 0.633 | 66.4% | 31.9% | 46.6% |
+
+(Means across repetitions; SDs ≤0.7 points. Random ordering is 49.7%
+precision.) Even heavy noise — σ=0.10 already cuts AUC to 0.720 — costs
+only ~3 points of queue precision, and the queue stays far above random
+at every level tested: degradation is smooth, with no cliff where triage
+suddenly stops working. The analytic companion point is verified in the
+same script: any strictly monotone transform of the score (systematic
+miscalibration, shrinkage toward the mean) leaves the queue
+byte-identical, so production monitoring should watch ranking quality
+(rolling AUC / queue precision on resolved listings, retrain trigger
+around AUC 0.72) rather than calibration drift alone.
