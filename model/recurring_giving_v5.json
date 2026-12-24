@@ -1,0 +1,67 @@
+{
+  "policy": "production top-20% queue: 60/40 dog/cat guardrail + urgent-need bypass, v5 OOF scores",
+  "note": "Food burn assumes every queue animal is waiting at once at the RM20/week tier -- a run-rate, not a forecast. Waits floored at 100 days, so durations are lower bounds. Fees: Stripe MY 3% + RM1, Billing +0.7% (COST.md). Conversion and donor lifetime are labelled assumptions, not measured FurFund data.",
+  "queue": {
+    "listings": 2999,
+    "animals_quantity_weighted": 4883,
+    "animals_per_100_listings": 162.8,
+    "mean_wait_days_per_animal_lower_bound": 76.5,
+    "food_rm_per_animal_month": 86.67,
+    "food_burn_rm_per_month_per_100_listings": 14111,
+    "food_burn_rm_per_month_full_queue": 423193
+  },
+  "monthly_tiers": {
+    "rm20_monthly": {
+      "net_per_donor_rm": 18.4,
+      "net_per_donor_with_billing_rm": 18.26,
+      "donors_to_cover_food_100_listings": 767,
+      "donors_with_billing": 773,
+      "donors_to_cover_full_queue_food": 23000
+    },
+    "rm50_monthly": {
+      "net_per_donor_rm": 47.5,
+      "net_per_donor_with_billing_rm": 47.15,
+      "donors_to_cover_food_100_listings": 298,
+      "donors_with_billing": 300,
+      "donors_to_cover_full_queue_food": 8910
+    },
+    "rm120_monthly": {
+      "net_per_donor_rm": 115.4,
+      "net_per_donor_with_billing_rm": 114.56,
+      "donors_to_cover_food_100_listings": 123,
+      "donors_with_billing": 124,
+      "donors_to_cover_full_queue_food": 3668
+    }
+  },
+  "one_off_care_per_100_listings": {
+    "confirmed_care_rm": 21492,
+    "rm50_gifts_net_of_fees": 453
+  },
+  "mau_scenarios_rm50_monthly": {
+    "low_0.2pct": {
+      "conversion": 0.002,
+      "net_per_1000_mau_rm": 95.0,
+      "mau_to_cover_food_100_listings": 149000
+    },
+    "base_0.5pct": {
+      "conversion": 0.005,
+      "net_per_1000_mau_rm": 237.5,
+      "mau_to_cover_food_100_listings": 59600
+    },
+    "high_1.6pct": {
+      "conversion": 0.016,
+      "net_per_1000_mau_rm": 760.0,
+      "mau_to_cover_food_100_listings": 18625
+    }
+  },
+  "base_scenario_coverage": {
+    "net_rm_per_1000_mau_month": 237.5,
+    "share_of_food_burn_100_listings": 0.0168,
+    "animals_food_covered_per_month": 2.74
+  },
+  "donor_lifetime_value_rm50_monthly_assumption": {
+    "6_months_net_rm": 285.0,
+    "12_months_net_rm": 570.0,
+    "24_months_net_rm": 1140.0
+  }
+}
