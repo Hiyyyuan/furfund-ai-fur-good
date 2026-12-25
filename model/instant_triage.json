@@ -1,0 +1,117 @@
+{
+  "model": "logistic regression on shelter-form fields only (distilled preview)",
+  "n_train": 14993,
+  "target": "AdoptionSpeed>=3 (waits 31+ days)",
+  "cv_5fold_seed42": {
+    "auc": 0.6527,
+    "ap": 0.6275,
+    "logloss": 0.6585,
+    "top20_precision_if_used_alone": 0.6832,
+    "capture_100plus_day_if_used_alone": 0.3429,
+    "mean_oof_score": 0.4972,
+    "base_rate": 0.4973
+  },
+  "reference": {
+    "v1_baseline_auc": 0.702,
+    "v5_ensemble_auc": 0.7458
+  },
+  "intercept": -0.010478,
+  "features": [
+    {
+      "name": "is_cat",
+      "coef": -0.301834,
+      "mean": 0.457614,
+      "scale": 0.4982
+    },
+    {
+      "name": "log_age",
+      "coef": 1.042787,
+      "mean": 1.784975,
+      "scale": 1.020076
+    },
+    {
+      "name": "log_age_sq",
+      "coef": -0.875724,
+      "mean": 4.226692,
+      "scale": 4.768062
+    },
+    {
+      "name": "female",
+      "coef": 0.123492,
+      "mean": 0.48536,
+      "scale": 0.499786
+    },
+    {
+      "name": "mixed_sex",
+      "coef": 0.084058,
+      "mean": 0.145401,
+      "scale": 0.352505
+    },
+    {
+      "name": "neutered_yes",
+      "coef": 0.213694,
+      "mean": 0.20683,
+      "scale": 0.405032
+    },
+    {
+      "name": "neutered_unsure",
+      "coef": 0.116441,
+      "mean": 0.121056,
+      "scale": 0.326193
+    },
+    {
+      "name": "vaccinated_yes",
+      "coef": 0.037765,
+      "mean": 0.393384,
+      "scale": 0.488501
+    },
+    {
+      "name": "vaccinated_unsure",
+      "coef": -0.005447,
+      "mean": 0.124591,
+      "scale": 0.330255
+    },
+    {
+      "name": "log_qty",
+      "coef": 0.189224,
+      "mean": 0.862091,
+      "scale": 0.355822
+    },
+    {
+      "name": "no_photo",
+      "coef": 0.123712,
+      "mean": 0.022744,
+      "scale": 0.149086
+    },
+    {
+      "name": "photo_bucket",
+      "coef": -0.049607,
+      "mean": 2.353632,
+      "scale": 0.880472
+    },
+    {
+      "name": "log_desc_len",
+      "coef": 0.006385,
+      "mean": 5.343873,
+      "scale": 1.077359
+    },
+    {
+      "name": "short_desc",
+      "coef": 0.065559,
+      "mean": 0.209965,
+      "scale": 0.407283
+    },
+    {
+      "name": "has_name",
+      "coef": -0.029873,
+      "mean": 0.915627,
+      "scale": 0.277946
+    },
+    {
+      "name": "cat_x_log_age",
+      "coef": 0.155882,
+      "mean": 0.763092,
+      "scale": 1.014998
+    }
+  ]
+}
