@@ -222,3 +222,26 @@ the actions are operating policy — no claim is made that an action moves
 a pet between bands. The instant bands are deliberately less sharp than
 v5's (top band 68.9% vs 78.8% realised lag), which is exactly why the
 preview score gives feedback while v5 ranks the queue.
+
+## Pooled remainder: fund the pet, pool what is left
+
+A named-pet gift can outlive the wait it was meant to cover
+(`notebook/pooled_fund.py` → `model/pooled_fund_v5.json`, production
+queue, food at the site's RM20/week/animal × Quantity over realised
+wait, 100+-day floored at 100 so stranded shares are upper bounds).
+Even in the fund-first queue, 20.1% of listings were adopted within
+30 days; mean realised food need is RM356 per listing (median RM286).
+A fixed earmarked food grant therefore strands part of its spend on
+listings that went home early: RM50 strands 4.3% of spend, RM120
+strands 11.4% (grant exceeds need on 18.6% of listings), RM250 strands
+20.1% (34.9% of listings) — an earmarked RM250 delivers only about
+RM40 of food per RM50 given. Pooling the same grants across the queue
+and reallocating remainders to listings still waiting strands 0% at
+all three sizes (the pool covers only 14–70% of total queue food need,
+so nothing is left over), and monthly RM50 that stops at adoption
+strands nothing by construction (mean total paid RM159 per listing,
+receipt-capped). Checkout therefore defaults to "pool any remainder
+to the next fund-first pet" (donor can untick; the named pet is funded
+first either way), which keeps the named-pet story donors give to
+without paying for food nobody eats. Retrospective simulation on
+historical waits, not a forecast of donor behaviour.

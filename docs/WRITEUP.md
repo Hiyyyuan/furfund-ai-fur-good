@@ -54,7 +54,7 @@ Demo pool: 16 real test-set pets; needs inferred, progress illustrative.
 Donors pay by card/FPX/GrabPay (Stripe Malaysia pricing in our costing).
 Funds are held against the pet's itemised need and released to the
 verified shelter/rescuer against receipts, with the update shown to
-donors — the trust mechanism. Shelters pay nothing to list.
+donors — the trust mechanism. Checkout defaults to pooling any remainder on early adoption: an earmarked RM250 food grant historically strands 20.1% of spend, pooling 0%; monthly gifts stop at adoption. Shelters pay nothing to list.
 
 ## The model, honestly validated
 
@@ -128,8 +128,8 @@ The score only orders fundraising exposure; every pet stays listed.
 
 ## Cost per 1,000 active users
 
-FurFund is a static site with batch-scored listings, so infrastructure is
-effectively free at launch scale: **≈ RM 0–21 per 1,000 monthly active
+A static site with batch-scored listings makes infrastructure
+effectively free at launch: **≈ RM 0–21 per 1,000 monthly active
 users** (hosting, images and story generation fit published free tiers;
 RM 21 is an optional paid server tier, per account — so per-user cost
 falls as we grow). The real cost is payment processing: Stripe Malaysia
@@ -142,8 +142,8 @@ per 1,000 users. Full itemised model, sources and assumptions:
 
 ## Impact and what happens next
 
-If FurFund works, long-waiting pets get funded *before* boarding debt
-accumulates and donors see a receipt, so they give again.
+Long-waiting pets get funded *before* boarding debt accumulates;
+donors see a receipt and give again.
 
 Next: real shelter verification and receipt upload. Monthly giving is
 already in the demo dialog, sized honestly: food for 100 queue listings
