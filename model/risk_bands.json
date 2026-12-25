@@ -1,0 +1,122 @@
+{
+  "n_listings": 14993,
+  "base_lag_rate": 0.4973,
+  "wait_convention": "band midpoints 0/4/19/60.5, 100+-day floored at 100 (lower bound)",
+  "instant_score_bands": [
+    {
+      "band": "Standard",
+      "score_range": [
+        0.0,
+        0.35
+      ],
+      "action": "Complete the listing checklist and list normally; re-check if still waiting at day 14.",
+      "n": 2071,
+      "share_of_listings": 0.1381,
+      "mean_score": 0.2935,
+      "realised_lag_rate": 0.2863,
+      "share_waiting_100plus_days": 0.0961,
+      "mean_wait_days_lower_bound": 28.7
+    },
+    {
+      "band": "Watch",
+      "score_range": [
+        0.35,
+        0.5
+      ],
+      "action": "Fix every checklist gap now (photos, description, name, care status) and refresh the story/photo at day 14 if unadopted.",
+      "n": 5875,
+      "share_of_listings": 0.3918,
+      "mean_score": 0.4289,
+      "realised_lag_rate": 0.4279,
+      "share_waiting_100plus_days": 0.1903,
+      "mean_wait_days_lower_bound": 40.4
+    },
+    {
+      "band": "Fund-first candidate",
+      "score_range": [
+        0.5,
+        0.65
+      ],
+      "action": "Lead with a food/monthly tier and push the AI story; expect a long wait and budget for it from day one.",
+      "n": 4755,
+      "share_of_listings": 0.3171,
+      "mean_score": 0.5722,
+      "realised_lag_rate": 0.5823,
+      "share_waiting_100plus_days": 0.3634,
+      "mean_wait_days_lower_bound": 54.6
+    },
+    {
+      "band": "Long-wait plan",
+      "score_range": [
+        0.65,
+        1.0
+      ],
+      "action": "Monthly food + boarding tier, foster/fee-waiver conversation with the shelter, and a story refresh cadence -- plan for 100+ days, do not wait to discover it.",
+      "n": 2292,
+      "share_of_listings": 0.1529,
+      "mean_score": 0.7009,
+      "realised_lag_rate": 0.6894,
+      "share_waiting_100plus_days": 0.5026,
+      "mean_wait_days_lower_bound": 65.3
+    }
+  ],
+  "v5_ensemble_bands": [
+    {
+      "band": "Standard",
+      "score_range": [
+        0.0,
+        0.35
+      ],
+      "action": "Complete the listing checklist and list normally; re-check if still waiting at day 14.",
+      "n": 4003,
+      "share_of_listings": 0.267,
+      "mean_score": 0.2615,
+      "realised_lag_rate": 0.2363,
+      "share_waiting_100plus_days": 0.0692,
+      "mean_wait_days_lower_bound": 25.0
+    },
+    {
+      "band": "Watch",
+      "score_range": [
+        0.35,
+        0.5
+      ],
+      "action": "Fix every checklist gap now (photos, description, name, care status) and refresh the story/photo at day 14 if unadopted.",
+      "n": 3892,
+      "share_of_listings": 0.2596,
+      "mean_score": 0.4234,
+      "realised_lag_rate": 0.4186,
+      "share_waiting_100plus_days": 0.1675,
+      "mean_wait_days_lower_bound": 38.8
+    },
+    {
+      "band": "Fund-first candidate",
+      "score_range": [
+        0.5,
+        0.65
+      ],
+      "action": "Lead with a food/monthly tier and push the AI story; expect a long wait and budget for it from day one.",
+      "n": 3472,
+      "share_of_listings": 0.2316,
+      "mean_score": 0.5737,
+      "realised_lag_rate": 0.5827,
+      "share_waiting_100plus_days": 0.3312,
+      "mean_wait_days_lower_bound": 53.9
+    },
+    {
+      "band": "Long-wait plan",
+      "score_range": [
+        0.65,
+        1.0
+      ],
+      "action": "Monthly food + boarding tier, foster/fee-waiver conversation with the shelter, and a story refresh cadence -- plan for 100+ days, do not wait to discover it.",
+      "n": 3626,
+      "share_of_listings": 0.2418,
+      "mean_score": 0.7572,
+      "realised_lag_rate": 0.7882,
+      "share_waiting_100plus_days": 0.5841,
+      "mean_wait_days_lower_bound": 73.8
+    }
+  ],
+  "note": "Band outcomes are historical out-of-fold associations; actions are operating policy, not measured effects."
+}
