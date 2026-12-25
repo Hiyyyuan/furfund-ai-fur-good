@@ -7,9 +7,9 @@
 
 # FurFund — the pets waiting longest, funded first
 
-Kittens and puppies are adopted in days; older, mixed-breed animals wait
-months, draining shelter budgets, while donors give to the best story,
-not the greatest need. FurFund closes that gap: a model trained on
+Kittens and puppies are adopted in days; older animals wait months,
+draining shelter budgets, while donors give to the best story, not
+the greatest need. FurFund closes that gap: a model trained on
 14,993 real PetFinder.my listings predicts which animals will wait 31+
 days, our web app surfaces those pets first, and each one's concrete
 needs — food, vaccination, neutering, boarding — become small,
@@ -21,9 +21,8 @@ itemised donations.
 
 ## The problem in the data
 
-AdoptionSpeed in the training data is sobering: only 2.7% of pets are
-adopted the same day, while 49.7% wait 31 days or more (21.7% take 31–90
-days; 28.0% are still waiting after 100 days). The wait is not random.
+Only 2.7% of pets are adopted the same day; 49.7% wait 31+ days
+(28.0% still waiting after 100 days). The wait is not random.
 Pets listed without a photo lag at 72.4%, versus 49.2% with a photo. Dogs
 lag more than cats (53.7% vs 45.1%). Age is the single strongest signal.
 The animals most likely to be scrolled past are identifiable on listing day.
@@ -31,19 +30,17 @@ The animals most likely to be scrolled past are identifiable on listing day.
 ## What we built
 
 1. **Lag-risk triage.** Each listing gets a calibrated probability of
-   waiting 31+ days. The donor feed is ranked by this score, so attention
-   flows to the longest-waiting animals first instead of the cutest
-   thumbnails.
+   waiting 31+ days. The donor feed ranks by this score, so attention flows to the
+   longest-waiting animals first.
 2. **Concrete donation tiers.** Shelters confirm a real, itemised need per
    pet (RM 20 food/week, RM 50 food/month, RM 120 vaccination + deworming,
    RM 250 neutering/vet). Donors fund a named need for a named animal, not
    a general pool.
-3. **AI story assistant.** Our generator drafts a warm, specific adoption
-   story (English and 中文, three variants, one-tap copy) from the pet's
-   real fields. The demo is rule-based in the browser — no API key
-   exposed; production swaps in a server-side LLM call.
+3. **AI story assistant.** Our generator drafts a warm adoption story (English and 中文, three
+   variants, one-tap copy) from the pet's real fields — rule-based in
+   the browser, no API key exposed; production uses a server-side LLM.
 4. **Shelter dashboard + listing checklist.** Rescuers list a pet and
-   its need in under a minute; the model scores it immediately, the
+   its need in under a minute; a distilled in-browser model scores it immediately (form fields only, CV AUC 0.653 — day-one feedback with reasons, while v5 ranks the queue), the
    story assistant drafts its page, and a live 4-point checklist
    (photo, 100+ character description, name, known care status) prompts
    fixable gaps before fundraising — listings scoring 0–1 lagged at
@@ -62,15 +59,13 @@ donors — the trust mechanism. Shelters pay nothing to list.
 ## The model, honestly validated
 
 Target: binary lag risk, AdoptionSpeed ≥ 3 (31+ days or not adopted;
-positive rate 49.7%). We deliberately do not predict the 5-class label —
-the fundraising decision only needs "will this pet wait?", and a
-calibrated probability ranks a feed better than a class.
+positive rate 49.7%). We do not predict the 5-class label — fundraising only needs "will
+this pet wait?", and a calibrated probability ranks a feed better.
 
 Leakage controls: `PetID` is dropped; `RescuerID` is dropped (5,595
 rescuers in train, zero overlap with test — target-encoding it would leak
-and could not generalise); only fields known at listing time are used;
-every encoder, TF-IDF vocabulary and SVD is fitted inside each CV fold;
-early stopping uses an inner split, never the outer validation fold.
+and could not generalise); only listing-time fields are used; every encoder/TF-IDF/SVD is fitted
+inside each CV fold; early stopping uses an inner split.
 
 The model is an ensemble of LightGBM, CatBoost, XGBoost and
 HistGradientBoosting (each averaged over three seeds), plus TF-IDF
@@ -94,8 +89,7 @@ Ablation on a single LightGBM (same folds): tabular+text 0.728 →
 +photo-quality stats 0.733 → +photo embedding 0.737; multi-photo
 pooling lifts the embedding-only head to 0.673 and the full ensemble
 to 0.746 (simple-mean 0.746, reported alongside the weighted ensemble
-for honesty). The photo alone carries real signal, which matches the
-product story: how a pet is presented changes how long it waits.
+for honesty). Presentation itself carries signal.
 Slice AUCs (v5): dogs 0.757, cats 0.724. We also report a weakness:
 pets without photos are still under-predicted (mean prediction 0.712
 vs actual lag rate 0.724),
@@ -149,8 +143,8 @@ per 1,000 users. Full itemised model, sources and assumptions:
 ## Impact and what happens next
 
 If FurFund works, long-waiting pets get funded *before* boarding debt
-accumulates, rescuers who cannot write marketing copy still get a story
-that converts, and donors see a receipt, so they give again.
+accumulates, rescuers get a story that converts, and donors see a
+receipt, so they give again.
 
 Next: real shelter verification and receipt upload. Monthly giving is
 already in the demo dialog, sized honestly: food for 100 queue listings

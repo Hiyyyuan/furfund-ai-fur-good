@@ -174,3 +174,26 @@ miscalibration, shrinkage toward the mean) leaves the queue
 byte-identical, so production monitoring should watch ranking quality
 (rolling AUC / queue precision on resolved listings, retrain trigger
 around AUC 0.72) rather than calibration drift alone.
+
+## Instant first score: a distilled model in the shelter form
+
+The shelter form previously previewed every new listing at a hard-coded
+55%. It now runs a distilled logistic regression in the browser on form
+fields only (species, age, sex, neutered, vaccinated, animals in listing,
+photos ready, description length, has a name) — no server, no API key
+(`notebook/instant_triage.py` → `model/instant_triage.json`; the exact
+coefficients are embedded in `app/index.html` and browser scores were
+verified against the Python model to 4 decimal places). Same 5-fold CV
+(seed 42): **AUC 0.653, AP 0.628, log loss 0.659**, mean score 0.497 vs
+base rate 0.497. That is deliberately weaker than v5 (0.746): used alone
+its top-20% would be 68.3% precise and capture 34.3% of 100+-day pets,
+versus 79.9% / 44.0% for the production queue. Its job is day-one
+feedback with plain-language drivers (age, photos, description, litter
+size), not ranking — the v5 ensemble re-scores with photos, text and
+breed/state before queue placement. Driver text is associational, and
+care-status coefficients are excluded from the driver list on purpose:
+neutered pets score higher in historical data (older, already-cared-for
+animals wait longest), and the UI must never read as a reason not to
+neuter or vaccinate. Sanity checks: a 2-month puppy with a good listing
+scores 39%, a 24-month dog with no photo and a 20-character description
+scores 88%, a 3-month kitten 32%.
