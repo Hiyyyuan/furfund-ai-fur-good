@@ -1,0 +1,74 @@
+{
+  "policy": "production queue top20% (60/40 dog/cat + urgent bypass), food RM20/week/animal x Quantity over realised wait",
+  "wait_100plus_floored_100d": {
+    "queue_listings": 2999,
+    "queue_precision": 0.7986,
+    "mean_food_need_rm_per_listing": 356.1,
+    "median_food_need_rm_per_listing": 285.7,
+    "share_queue_adopted_within_30d": 0.2014,
+    "grants": {
+      "rm50": {
+        "earmarked_stranded_share_of_spend": 0.0427,
+        "earmarked_listings_grant_exceeds_need_share": 0.0567,
+        "earmarked_effective_rm_per_rm50": 47.9,
+        "pooled_stranded_share_of_spend": 0.0,
+        "pooled_food_need_coverage_share": 0.1404
+      },
+      "rm120": {
+        "earmarked_stranded_share_of_spend": 0.1136,
+        "earmarked_listings_grant_exceeds_need_share": 0.1861,
+        "earmarked_effective_rm_per_rm50": 44.3,
+        "pooled_stranded_share_of_spend": 0.0,
+        "pooled_food_need_coverage_share": 0.337
+      },
+      "rm250": {
+        "earmarked_stranded_share_of_spend": 0.201,
+        "earmarked_listings_grant_exceeds_need_share": 0.3491,
+        "earmarked_effective_rm_per_rm50": 40.0,
+        "pooled_stranded_share_of_spend": 0.0,
+        "pooled_food_need_coverage_share": 0.702
+      }
+    },
+    "monthly_rm50_stops_at_adoption": {
+      "mean_total_paid_rm_per_listing": 158.5,
+      "stranded_share_of_spend": 0.0,
+      "note": "receipt-capped, so no stranded remainder by construction; the cost is donor commitment, not leakage"
+    }
+  },
+  "sensitivity_wait_100plus_130d": {
+    "queue_listings": 2999,
+    "queue_precision": 0.7986,
+    "mean_food_need_rm_per_listing": 446.0,
+    "median_food_need_rm_per_listing": 371.4,
+    "share_queue_adopted_within_30d": 0.2014,
+    "grants": {
+      "rm50": {
+        "earmarked_stranded_share_of_spend": 0.0427,
+        "earmarked_listings_grant_exceeds_need_share": 0.0567,
+        "earmarked_effective_rm_per_rm50": 47.9,
+        "pooled_stranded_share_of_spend": 0.0,
+        "pooled_food_need_coverage_share": 0.1121
+      },
+      "rm120": {
+        "earmarked_stranded_share_of_spend": 0.1136,
+        "earmarked_listings_grant_exceeds_need_share": 0.1861,
+        "earmarked_effective_rm_per_rm50": 44.3,
+        "pooled_stranded_share_of_spend": 0.0,
+        "pooled_food_need_coverage_share": 0.269
+      },
+      "rm250": {
+        "earmarked_stranded_share_of_spend": 0.201,
+        "earmarked_listings_grant_exceeds_need_share": 0.3491,
+        "earmarked_effective_rm_per_rm50": 40.0,
+        "pooled_stranded_share_of_spend": 0.0,
+        "pooled_food_need_coverage_share": 0.5605
+      }
+    },
+    "monthly_rm50_stops_at_adoption": {
+      "mean_total_paid_rm_per_listing": 189.3,
+      "stranded_share_of_spend": 0.0,
+      "note": "receipt-capped, so no stranded remainder by construction; the cost is donor commitment, not leakage"
+    }
+  },
+  "note": "Retrospective OOF simulation. Waits are lower bounds (100+-day floored), so earmarked stranded shares are upper bounds. Pooled = donor opts in at checkout to reallocate any remainder to the next fund-first listing; the named pet is funded first either way."
+}
