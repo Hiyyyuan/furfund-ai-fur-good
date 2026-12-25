@@ -40,14 +40,14 @@ The animals most likely to be scrolled past are identifiable on listing day.
    variants, one-tap copy) from the pet's real fields — rule-based in
    the browser, no API key exposed; production uses a server-side LLM.
 4. **Shelter dashboard + listing checklist.** Rescuers list a pet and
-   its need in under a minute; a distilled in-browser model scores it immediately (form fields only, CV AUC 0.653 — day-one feedback with reasons, while v5 ranks the queue), the
+   its need in under a minute; a distilled in-browser model scores it immediately (form fields only, CV AUC 0.653 — day-one feedback with reasons and a risk band with a next action — its 65%+ band really lagged 68.9% (50.3% waited 100+ days) versus 28.6% under 35%, while v5 ranks the queue), the
    story assistant drafts its page, and a live 4-point checklist
    (photo, 100+ character description, name, known care status) prompts
    fixable gaps before fundraising — listings scoring 0–1 lagged at
    71.0% versus 48.3% at 4/4, standardised for species and age mix.
    Inside the queue, 7.2% have no photo and 24.7% leave care status unsure.
 
-Demo pool: 16 real test-set pets, real photos/scores; needs inferred, progress illustrative, checkout a demo.
+Demo pool: 16 real test-set pets; needs inferred, progress illustrative.
 
 ## Who pays, and how money reaches shelters
 
@@ -143,11 +143,10 @@ per 1,000 users. Full itemised model, sources and assumptions:
 ## Impact and what happens next
 
 If FurFund works, long-waiting pets get funded *before* boarding debt
-accumulates, rescuers get a story that converts, and donors see a
-receipt, so they give again.
+accumulates and donors see a receipt, so they give again.
 
 Next: real shelter verification and receipt upload. Monthly giving is
 already in the demo dialog, sized honestly: food for 100 queue listings
 burns ≈RM14.1k/month — 298 donors at RM50/month after fees — while our
 base scenario nets RM237.50 per 1,000 users, so audience, not
-infrastructure, is the binding constraint (`docs/COST.md`). We would rather ship a small, honest loop — triage, fund, verify — than a larger promise.
+infrastructure, is the binding constraint (`docs/COST.md`). Small, honest loop first: triage, fund, verify.

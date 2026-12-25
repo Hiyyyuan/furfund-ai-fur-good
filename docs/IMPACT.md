@@ -197,3 +197,28 @@ animals wait longest), and the UI must never read as a reason not to
 neuter or vaccinate. Sanity checks: a 2-month puppy with a good listing
 scores 39%, a 24-month dog with no photo and a 20-character description
 scores 88%, a 3-month kitten 32%.
+
+## Risk bands: a score with a next step
+
+A probability alone does not tell a rescuer what to do on listing day, so
+both scores map to four fixed operating bands (`notebook/risk_bands.py` →
+`model/risk_bands.json`, same out-of-fold predictions, wait = band
+midpoints with 100+-day floored at 100, a lower bound):
+
+| Band | Instant score: share / lag / 100+d / mean wait | v5 ensemble: share / lag / 100+d / mean wait |
+|---|---|---|
+| Standard (<35%) | 13.8% / 28.6% / 9.6% / ≥28.7d | 26.7% / 23.6% / 6.9% / ≥25.0d |
+| Watch (35–50%) | 39.2% / 42.8% / 19.0% / ≥40.4d | 26.0% / 41.9% / 16.8% / ≥38.8d |
+| Fund-first candidate (50–65%) | 31.7% / 58.2% / 36.3% / ≥54.6d | 23.2% / 58.3% / 33.1% / ≥53.9d |
+| Long-wait plan (65%+) | 15.3% / 68.9% / 50.3% / ≥65.3d | 24.2% / 78.8% / 58.4% / ≥73.8d |
+
+The shelter form shows the instant score's band, its historical outcomes
+and the next action: standard listing with a day-14 re-check; fix every
+checklist gap and refresh photo/story at day 14; lead with a food/monthly
+tier and push the story from day one; or a long-wait plan (monthly food +
+boarding, foster/fee-waiver conversation) made immediately rather than
+after months of waiting. Band outcomes are historical associations and
+the actions are operating policy — no claim is made that an action moves
+a pet between bands. The instant bands are deliberately less sharp than
+v5's (top band 68.9% vs 78.8% realised lag), which is exactly why the
+preview score gives feedback while v5 ranks the queue.
