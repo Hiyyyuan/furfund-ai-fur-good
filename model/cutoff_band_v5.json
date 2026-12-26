@@ -1,0 +1,218 @@
+{
+  "policy": "production queue top20% (60/40 dog/cat, pre-bypass species cutoffs), v5 OOF; soft-edge rotation pool within +/-0.02 of the species cutoff",
+  "queue_size": 2999,
+  "cutoffs": {
+    "dog": 0.7207,
+    "cat": 0.635
+  },
+  "bands": {
+    "+/-0.01": {
+      "pool_size": 456,
+      "pool_vs_queue_size": 0.1521,
+      "just_inside": {
+        "n": 244,
+        "lag_rate": 0.7049,
+        "wait_100plus_rate": 0.4918,
+        "mean_wait_days_lower_bound": 66.5
+      },
+      "just_outside": {
+        "n": 212,
+        "lag_rate": 0.7547,
+        "wait_100plus_rate": 0.4811,
+        "mean_wait_days_lower_bound": 68.0
+      },
+      "by_species": {
+        "dog": {
+          "just_inside": {
+            "n": 111,
+            "lag_rate": 0.7658,
+            "wait_100plus_rate": 0.5315,
+            "mean_wait_days_lower_bound": 71.0
+          },
+          "just_outside": {
+            "n": 109,
+            "lag_rate": 0.7798,
+            "wait_100plus_rate": 0.4862,
+            "mean_wait_days_lower_bound": 69.5
+          }
+        },
+        "cat": {
+          "just_inside": {
+            "n": 133,
+            "lag_rate": 0.6541,
+            "wait_100plus_rate": 0.4586,
+            "mean_wait_days_lower_bound": 62.8
+          },
+          "just_outside": {
+            "n": 103,
+            "lag_rate": 0.7282,
+            "wait_100plus_rate": 0.4757,
+            "mean_wait_days_lower_bound": 66.5
+          }
+        }
+      }
+    },
+    "+/-0.02": {
+      "pool_size": 841,
+      "pool_vs_queue_size": 0.2804,
+      "just_inside": {
+        "n": 431,
+        "lag_rate": 0.7077,
+        "wait_100plus_rate": 0.4942,
+        "mean_wait_days_lower_bound": 66.8
+      },
+      "just_outside": {
+        "n": 410,
+        "lag_rate": 0.7341,
+        "wait_100plus_rate": 0.4659,
+        "mean_wait_days_lower_bound": 66.3
+      },
+      "by_species": {
+        "dog": {
+          "just_inside": {
+            "n": 211,
+            "lag_rate": 0.7583,
+            "wait_100plus_rate": 0.5261,
+            "mean_wait_days_lower_bound": 70.5
+          },
+          "just_outside": {
+            "n": 217,
+            "lag_rate": 0.7373,
+            "wait_100plus_rate": 0.4562,
+            "mean_wait_days_lower_bound": 66.3
+          }
+        },
+        "cat": {
+          "just_inside": {
+            "n": 220,
+            "lag_rate": 0.6591,
+            "wait_100plus_rate": 0.4636,
+            "mean_wait_days_lower_bound": 63.2
+          },
+          "just_outside": {
+            "n": 193,
+            "lag_rate": 0.7306,
+            "wait_100plus_rate": 0.4767,
+            "mean_wait_days_lower_bound": 66.3
+          }
+        }
+      }
+    },
+    "+/-0.03": {
+      "pool_size": 1260,
+      "pool_vs_queue_size": 0.4201,
+      "just_inside": {
+        "n": 611,
+        "lag_rate": 0.7152,
+        "wait_100plus_rate": 0.4975,
+        "mean_wait_days_lower_bound": 67.2
+      },
+      "just_outside": {
+        "n": 649,
+        "lag_rate": 0.7119,
+        "wait_100plus_rate": 0.4715,
+        "mean_wait_days_lower_bound": 65.5
+      },
+      "by_species": {
+        "dog": {
+          "just_inside": {
+            "n": 309,
+            "lag_rate": 0.754,
+            "wait_100plus_rate": 0.534,
+            "mean_wait_days_lower_bound": 70.6
+          },
+          "just_outside": {
+            "n": 336,
+            "lag_rate": 0.7262,
+            "wait_100plus_rate": 0.4792,
+            "mean_wait_days_lower_bound": 66.8
+          }
+        },
+        "cat": {
+          "just_inside": {
+            "n": 302,
+            "lag_rate": 0.6755,
+            "wait_100plus_rate": 0.4603,
+            "mean_wait_days_lower_bound": 63.8
+          },
+          "just_outside": {
+            "n": 313,
+            "lag_rate": 0.6965,
+            "wait_100plus_rate": 0.4633,
+            "mean_wait_days_lower_bound": 64.2
+          }
+        }
+      }
+    },
+    "+/-0.05": {
+      "pool_size": 2114,
+      "pool_vs_queue_size": 0.7049,
+      "just_inside": {
+        "n": 1018,
+        "lag_rate": 0.72,
+        "wait_100plus_rate": 0.5108,
+        "mean_wait_days_lower_bound": 67.7
+      },
+      "just_outside": {
+        "n": 1096,
+        "lag_rate": 0.6834,
+        "wait_100plus_rate": 0.4425,
+        "mean_wait_days_lower_bound": 63.3
+      },
+      "by_species": {
+        "dog": {
+          "just_inside": {
+            "n": 530,
+            "lag_rate": 0.7509,
+            "wait_100plus_rate": 0.534,
+            "mean_wait_days_lower_bound": 70.2
+          },
+          "just_outside": {
+            "n": 570,
+            "lag_rate": 0.7088,
+            "wait_100plus_rate": 0.4404,
+            "mean_wait_days_lower_bound": 64.6
+          }
+        },
+        "cat": {
+          "just_inside": {
+            "n": 488,
+            "lag_rate": 0.6865,
+            "wait_100plus_rate": 0.4857,
+            "mean_wait_days_lower_bound": 65.1
+          },
+          "just_outside": {
+            "n": 526,
+            "lag_rate": 0.6559,
+            "wait_100plus_rate": 0.4449,
+            "mean_wait_days_lower_bound": 61.8
+          }
+        }
+      }
+    }
+  },
+  "swap_bottom_of_queue_with_next_outside": {
+    "bottom_5pct": {
+      "slots_swapped": 150,
+      "true_lag_in_slots_before": 110,
+      "true_lag_in_slots_after": 108,
+      "wait_100plus_in_slots_before": 74,
+      "wait_100plus_in_slots_after": 72
+    },
+    "bottom_10pct": {
+      "slots_swapped": 300,
+      "true_lag_in_slots_before": 215,
+      "true_lag_in_slots_after": 224,
+      "wait_100plus_in_slots_before": 149,
+      "wait_100plus_in_slots_after": 136
+    },
+    "bottom_20pct": {
+      "slots_swapped": 600,
+      "true_lag_in_slots_before": 429,
+      "true_lag_in_slots_after": 433,
+      "wait_100plus_in_slots_before": 302,
+      "wait_100plus_in_slots_after": 284
+    }
+  },
+  "note": "Just-inside vs just-outside rates are historical associations on out-of-fold scores. Within the band the score does not separate outcomes, so tie-breaking by donor choice, shelter need, or days already waiting costs no measured precision; the hard line only matters well above the band. No claim that rotation shortens a wait."
+}
