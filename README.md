@@ -109,6 +109,8 @@ notebook/pooled_fund.py     Earmarked vs pooled giving (stranded remainder)
 model/pooled_fund_v5.json   Stranded shares by grant size, pooled = 0
 notebook/second_look.py     Day-30 second look for non-queue listings
 model/second_look_v5.json   Conditional rates + promotion tiers
+notebook/cutoff_band.py     Soft-cutoff rotation pool at queue edge
+model/cutoff_band_v5.json   Just-in vs just-out rates by score band
 docs/WRITEUP.md             Kaggle writeup draft (<=1,500 words)
 docs/DEMO_VIDEO.md          <=3-minute demo video script + shot list
 ```
