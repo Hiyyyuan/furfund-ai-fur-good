@@ -265,3 +265,24 @@ listing still waiting at day 30 — refresh photo/story, switch on the
 monthly food tier, push the story — instead of treating the day-one
 ranking as final. Conditional rates are historical associations;
 promotion is operating policy, not a claim that it shortens waits.
+
+## The cutoff is soft: a rotation pool at the queue edge
+
+A hard top-20% line pretends the last pet in and the first pet out
+differ. On the same out-of-fold scores they do not
+(`notebook/cutoff_band.py` → `model/cutoff_band_v5.json`; species
+cutoffs 0.721 dogs / 0.635 cats, pre-bypass): within ±0.02 of the
+cutoff — a pool of 841 listings, 28.0% of the queue's size — the
+just-inside group (n=431) lagged 70.8% of the time and waited 100+
+days 49.4%, while the just-outside group (n=410) lagged 73.4% and
+waited 100+ days 46.6%, with near-identical mean waits (≥66.8 vs
+≥66.3 days). Even at ±0.05 the gap is small (72.0% vs 68.3% lag).
+Swapping the bottom 10% of queue slots for the next listings outside
+changes true-lag capture 215 → 224 (100+-day capture 149 → 136) —
+noise, not a cliff. FurFund therefore treats the ±0.02 band as a
+rotation pool: inside it, donor choice, shelter need, and days
+already waiting break ties, and band members rotate through
+fund-first exposure, instead of a 0.001 score gap deciding who eats.
+The score still rules well above the band; it just does not get to
+fake precision at the edge. Historical associations on out-of-fold
+scores; rotation is operating policy, not a claim it shortens waits.
