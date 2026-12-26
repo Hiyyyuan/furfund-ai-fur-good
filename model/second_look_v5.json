@@ -1,0 +1,67 @@
+{
+  "policy": "production queue top20% (60/40 dog/cat + urgent bypass), v5 OOF; day-30 second look promotes highest-scored non-queue listings still waiting at day 30",
+  "queue_capture_of_100plus": 0.4398,
+  "missed_100plus_outside_queue_share": 0.5602,
+  "still_waiting": {
+    "day7_all": {
+      "n": 11493,
+      "share_of_group": 0.7666,
+      "p_wait_100plus_given_still_waiting": 0.3652
+    },
+    "day30_queue": {
+      "n": 2395,
+      "share_of_group": 0.7986,
+      "p_wait_100plus_given_still_waiting": 0.7708
+    },
+    "day30_non_queue": {
+      "n": 5061,
+      "share_of_group": 0.422,
+      "p_wait_100plus_given_still_waiting": 0.4645
+    }
+  },
+  "day30_non_queue_by_score_band": {
+    "<35%": {
+      "n": 944,
+      "p_wait_100plus": 0.2913
+    },
+    "35-50%": {
+      "n": 1626,
+      "p_wait_100plus": 0.3998
+    },
+    "50-65%": {
+      "n": 1923,
+      "p_wait_100plus": 0.5621
+    },
+    "65%+": {
+      "n": 568,
+      "p_wait_100plus": 0.6074
+    }
+  },
+  "promotion_tiers": {
+    "top_10pct_of_still_waiting": {
+      "promoted": 506,
+      "promoted_per_100_listings": 3.4,
+      "p_wait_100plus_precision": 0.6087,
+      "capture_of_missed_100plus": 0.131
+    },
+    "top_25pct_of_still_waiting": {
+      "promoted": 1265,
+      "promoted_per_100_listings": 8.4,
+      "p_wait_100plus_precision": 0.6016,
+      "capture_of_missed_100plus": 0.3237
+    },
+    "top_50pct_of_still_waiting": {
+      "promoted": 2530,
+      "promoted_per_100_listings": 16.9,
+      "p_wait_100plus_precision": 0.57,
+      "capture_of_missed_100plus": 0.6134
+    },
+    "top_100pct_of_still_waiting": {
+      "promoted": 5061,
+      "promoted_per_100_listings": 33.8,
+      "p_wait_100plus_precision": 0.4645,
+      "capture_of_missed_100plus": 1.0
+    }
+  },
+  "note": "Historical conditional rates on out-of-fold scores. The second look is scheduled re-review (refresh listing, monthly food tier, story push), not a claim that promotion shortens waits. Workload is stated per 100 original listings so shelters can staff it."
+}
