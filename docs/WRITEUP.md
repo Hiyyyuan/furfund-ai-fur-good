@@ -29,24 +29,24 @@ The most-scrolled-past animals are identifiable on listing day.
 ## What we built
 
 1. **Lag-risk triage.** Each listing gets a calibrated probability of
-   waiting 31+ days. The donor feed ranks by this score, so attention flows to the
-   longest-waiting animals first.
+   waiting 31+ days; the donor feed ranks by it, longest-waiting first.
 2. **Concrete donation tiers.** Shelters confirm a real, itemised need per
    pet (RM 20 food/week, RM 50 food/month, RM 120 vaccination + deworming,
-   RM 250 neutering/vet). Donors fund a named need for a named animal, not
-   a general pool.
-3. **AI story assistant.** Our generator drafts a warm adoption story (English and 中文, three
-   variants, one-tap copy) from the pet's real fields — rule-based in
-   the browser, no API key exposed; production uses a server-side LLM.
-4. **Shelter dashboard + listing checklist.** Rescuers list a pet and
-   its need in under a minute; a distilled in-browser model scores it immediately (form fields only, CV AUC 0.653 — day-one feedback with reasons and a risk band with a next action — its 65%+ band really lagged 68.9% (50.3% waited 100+ days) versus 28.6% under 35%, while v5 ranks the queue), the
+   RM 250 neutering/vet). Donors fund a named need, not a general pool.
+3. **AI story assistant.** Drafts a warm adoption story (English/中文, three variants, one-tap
+   copy) from real fields — rule-based in-browser, no API key exposed;
+   production uses a server-side LLM.
+4. **Shelter dashboard + listing checklist.** Rescuers list a pet in under a minute; a distilled in-browser model scores it immediately (form fields only, CV AUC 0.653 — day-one feedback with reasons and a risk band with a next action — its 65%+ band really lagged 68.9% (50.3% waited 100+ days) versus 28.6% under 35%, while v5 ranks the queue), the
    story assistant drafts its page, and a live 4-point checklist
    (photo, 100+ character description, name, known care status) prompts
    fixable gaps before fundraising — listings scoring 0–1 lagged at
    71.0% versus 48.3% at 4/4, standardised for species and age mix.
    Inside the queue, 7.2% have no photo and 24.7% leave care status unsure.
 
-Demo: 16 real test pets; needs inferred, progress illustrative.
+Demo: 16 test pets; needs inferred, progress illustrative. It is keyboard-
+and screen-reader-friendly (skip link, labelled dialogs/progress bars,
+pressed-state toggles, live counts, WCAG-AA contrast, reduced-motion
+support) and lazy-loads photos.
 
 ## Who pays, and how money reaches shelters
 
