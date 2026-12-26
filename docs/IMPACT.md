@@ -245,3 +245,23 @@ to the next fund-first pet" (donor can untick; the named pet is funded
 first either way), which keeps the named-pet story donors give to
 without paying for food nobody eats. Retrospective simulation on
 historical waits, not a forecast of donor behaviour.
+
+## Day-30 second look: the queue is a first pass, not a verdict
+
+The fund-first queue captures 44.0% of pets that wait 100+ days, so
+56.0% of the longest waits start outside it (`notebook/second_look.py`
+→ `model/second_look_v5.json`, same out-of-fold scores). The signal a
+listing-day score cannot see arrives for free: still being there. Of
+non-queue listings, 42.2% are still waiting at day 30, and 46.5% of
+those go on to wait 100+ days — versus a 28.0% base rate. The original
+score still stratifies them (100+-day rate 29.1% in the under-35% band
+rising to 60.7% at 65%+), so a scheduled second look can be rationed:
+promoting the highest-scored quarter of day-30 non-queue listings
+(1,265 pets, 8.4 per 100 original listings — a staffable review load)
+is 60.2% precise for a 100+-day wait and recovers 32.4% of the
+long-wait pets the first pass missed; promoting half recovers 61.3%
+at 57.0% precision. FurFund therefore re-reviews every non-queue
+listing still waiting at day 30 — refresh photo/story, switch on the
+monthly food tier, push the story — instead of treating the day-one
+ranking as final. Conditional rates are historical associations;
+promotion is operating policy, not a claim that it shortens waits.

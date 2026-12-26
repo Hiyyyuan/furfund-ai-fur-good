@@ -25,7 +25,7 @@ Only 2.7% of pets are adopted the same day; 49.7% wait 31+ days
 (28.0% still waiting after 100 days). The wait is not random.
 Pets listed without a photo lag at 72.4%, versus 49.2% with a photo. Dogs
 lag more than cats (53.7% vs 45.1%). Age is the single strongest signal.
-The animals most likely to be scrolled past are identifiable on listing day.
+The most-scrolled-past animals are identifiable on listing day.
 
 ## What we built
 
@@ -54,7 +54,7 @@ Demo pool: 16 real test-set pets; needs inferred, progress illustrative.
 Donors pay by card/FPX/GrabPay (Stripe Malaysia pricing in our costing).
 Funds are held against the pet's itemised need and released to the
 verified shelter/rescuer against receipts, with the update shown to
-donors — the trust mechanism. Checkout defaults to pooling any remainder on early adoption: an earmarked RM250 food grant historically strands 20.1% of spend, pooling 0%; monthly gifts stop at adoption. Shelters pay nothing to list.
+donors — the trust mechanism. Checkout defaults to pooling any remainder on early adoption: an earmarked RM250 food grant historically strands 20.1% of spend, pooling 0%; monthly gifts stop at adoption. 56.0% of 100+-day pets start outside the queue, so non-queue listings still waiting at day 30 get a second look: promoting the highest-scored quarter (8.4 per 100 listings) is 60.2% precise and recovers 32.4% of missed long-wait pets. Shelters pay nothing to list.
 
 ## The model, honestly validated
 
@@ -89,8 +89,7 @@ Ablation on a single LightGBM (same folds): tabular+text 0.728 →
 +photo-quality stats 0.733 → +photo embedding 0.737; multi-photo
 pooling lifts the embedding-only head to 0.673 and the full ensemble
 to 0.746 (simple-mean 0.746, reported alongside the weighted ensemble
-for honesty). Presentation itself carries signal.
-Slice AUCs (v5): dogs 0.757, cats 0.724. We also report a weakness:
+for honesty). Slice AUCs (v5): dogs 0.757, cats 0.724. We also report a weakness:
 pets without photos are still under-predicted (mean prediction 0.712
 vs actual lag rate 0.724),
 so we simulated the obvious fix: a no-photo uplift equal to the
