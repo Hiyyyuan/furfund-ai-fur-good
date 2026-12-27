@@ -28,7 +28,8 @@ input,select,textarea{width:100%;padding:13px 16px;border:1px solid #e5e5ea;bord
 <section id="pets"><div class="row"><h2>Needs funding now</h2>
 <span style="display:flex;gap:8px;flex-wrap:wrap"><select id="filter" aria-label="Filter pets" style="width:auto" onchange="render()"><option value="all">All pets</option><option value="1">Dogs</option><option value="2">Cats</option><option value="hot">Highest lag-risk</option></select><select id="stateFilter" aria-label="Filter by state" style="width:auto" onchange="render()"><option value="all">All states</option></select></span></div>
 <p class="muted">Demo pool scored by our v5 ensemble (5-fold CV AUC 0.746; see public notebook). Risk = predicted chance of waiting 31+ days.</p>
-<p class="muted" id="resultCount" aria-live="polite" style="margin:6px 0 0"></p><div class="grid" id="grid"></div></section>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><input id="search" type="search" aria-label="Search pets by name, breed, state or need" placeholder="Search name, breed, state or need…" style="flex:2;min-width:200px;width:auto;margin:0" oninput="render()"><select id="sort" aria-label="Sort pets" style="flex:1;min-width:170px;width:auto;margin:0" onchange="render()"><option value="risk">Sort: fund-first (lag-risk)</option><option value="close">Sort: closest to goal</option><option value="gap">Sort: smallest amount left</option><option value="name">Sort: name A–Z</option></select></div>
+<p class="muted" id="resultCount" aria-live="polite" style="margin:10px 0 0"></p><p class="muted" id="shareMsg" aria-live="polite" style="margin:2px 0 0"></p><div class="grid" id="grid"></div></section>
 
 <section id="impact"><h2>Why triage works</h2><div class="stats">
 <div class="stat"><b>80.7%</b><p class="muted">of the top-20% highest-risk pets really waited 31+ days (base rate 49.7%) — out-of-fold, 14,993 listings.</p></div>
@@ -57,6 +58,15 @@ input,select,textarea{width:100%;padding:13px 16px;border:1px solid #e5e5ea;bord
 <div class="stat"><b>1 · Triage</b><p class="muted">Model ranks listings by lag-risk. Shelters confirm a real, itemised need.</p></div>
 <div class="stat"><b>2 · Fund</b><p class="muted">Donors pick a concrete tier — food, vaccination, neutering, boarding.</p></div>
 <div class="stat"><b>3 · Verify</b><p class="muted">Funds release to the shelter/rescuer against receipts; donors see the update.</p></div>
+</div>
+<p class="muted" style="margin-top:14px"><b style="color:inherit">What a donor sees (illustrative ledger):</b> every gift gets a line-by-line trail, not a thank-you email and silence.</p>
+<div class="stats">
+<div class="stat"><b>Day 0 · RM 50 in</b><p class="muted">Your monthly food gift for a fund-first pet is held against her itemised need — not paid out yet.</p></div>
+<div class="stat"><b>Day 6 · receipt RM 48</b><p class="muted">The shelter uploads the food receipt; RM 48 releases to the verified rescuer, RM 2 stays held.</p></div>
+<div class="stat"><b>Day 23 · adopted 🎉</b><p class="muted">She goes home early. The monthly gift stops automatically — nothing more is charged.</p></div>
+<div class="stat"><b>Remainder pooled</b><p class="muted">The unspent RM 2 moves to the next fund-first pet, and your ledger shows exactly where it went.</p></div>
+</div>
+<div class="stats" style="margin-top:14px">
 <div class="stat"><b id="costStat">≈ RM 0–25 / 1,000 users·mo</b><p class="muted">Static hosting + images + story generation are ~RM 0 at this scale on free tiers; the real cost is payment fees (≈5% of donations via Stripe MY). Itemised in COST.md.</p></div>
 </div></section>
 
@@ -107,17 +117,22 @@ const tiersOnce=[[20,"Food · 1 week"],[50,"Food · 1 month"],[120,"Vaccination 
 const tiersMonthly=[[20,"Food · part of a month"],[50,"Food · most of an animal-month"],[120,"Food · a litter, fed"],[250,"Food + boarding · long wait"]];
 function setFreq(f){freq=f;document.getElementById('freqOnce').classList.toggle('on',f==='once');document.getElementById('freqMonthly').classList.toggle('on',f==='monthly');document.getElementById('freqOnce').setAttribute('aria-pressed',f==='once');document.getElementById('freqMonthly').setAttribute('aria-pressed',f==='monthly');tiersEl();}
 [...new Set(PETS.map(p=>p.state).filter(Boolean))].sort().forEach(st=>{const o=document.createElement('option');o.value=st;o.textContent=st;document.getElementById('stateFilter').appendChild(o)});
-function render(){const f=document.getElementById('filter').value;const sf=document.getElementById('stateFilter').value;
- let list=PETS.filter(p=>(f==='all'||f==='hot'||p.type==f)&&(sf==='all'||p.state===sf));
+function render(){const f=document.getElementById('filter').value;const sf=document.getElementById('stateFilter').value;const q=(document.getElementById('search').value||'').trim().toLowerCase();const so=document.getElementById('sort').value;
+ let list=PETS.filter(p=>(f==='all'||f==='hot'||p.type==f)&&(sf==='all'||p.state===sf)&&(!q||(p.name+' '+(p.breed||'')+' '+(p.state||'')+' '+p.need).toLowerCase().includes(q)));
  if(f==='hot')list=[...list].sort((a,b)=>b.risk-a.risk).slice(0,8);
+ else if(so==='risk')list=[...list].sort((a,b)=>((b.urgent?1:0)-(a.urgent?1:0))||b.risk-a.risk);
+ else if(so==='close')list=[...list].sort((a,b)=>b.raisedPct-a.raisedPct||b.risk-a.risk);
+ else if(so==='gap')list=[...list].sort((a,b)=>(a.goal-a.raised)-(b.goal-b.raised)||b.risk-a.risk);
+ else if(so==='name')list=[...list].sort((a,b)=>a.name.localeCompare(b.name));
  document.getElementById('resultCount').textContent=list.length+' pet'+(list.length===1?'':'s')+' shown';
  document.getElementById('grid').innerHTML=list.map((p,i)=>`<article class="card">
  ${p.img?`<img src="${p.img}" alt="Photo of ${esc(p.name)}" loading="lazy" decoding="async">`:`<div style="height:190px;border-radius:20px;background:linear-gradient(135deg,#ececf0,#dcdce2);display:grid;place-items:center;font-size:54px">${p.type==1?'🐶':'🐱'}</div>`}
  <div class="row" style="margin-top:14px"><b style="font-size:20px">${esc(p.name)}</b><span>${p.urgent?'<span class="tag hot">Urgent · bypass</span> ':''}<span class="tag ${p.risk>=.6?'hot':''}">lag-risk ${Math.round(p.risk*100)}%</span></span></div>
  <p class="muted">${p.type==1?'Dog':'Cat'} · ${p.age} mo${p.qty>1?' · '+p.qty+' animals':''}${p.breed?' · '+esc(p.breed):''}${p.state?' · '+esc(p.state):''}<br>${esc(p.need)}</p>
  <div class="bar" role="progressbar" aria-label="Fundraising progress for ${esc(p.name)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${p.raisedPct}"><i style="width:${p.raisedPct}%"></i></div>
- <div class="row"><span class="muted">RM ${p.raised} of RM ${p.goal}</span><span><button class="btn ghost" onclick="openStory(${PETS.indexOf(p)})">✨ AI story</button> <button class="btn" onclick="openDonate(${PETS.indexOf(p)})">Fund</button></span></div></article>`).join('')||'<p class="muted">No pets match these filters. <button type="button" class="btn ghost" onclick="resetFilters()">Show all pets</button></p>';}
-function resetFilters(){document.getElementById('filter').value='all';document.getElementById('stateFilter').value='all';render();}
+ <div class="row"><span class="muted">RM ${p.raised} of RM ${p.goal}</span><span><button class="btn ghost" onclick="openStory(${PETS.indexOf(p)})">✨ AI story</button> <button class="btn ghost" onclick="sharePet(${PETS.indexOf(p)})">Share</button> <button class="btn" onclick="openDonate(${PETS.indexOf(p)})">Fund</button></span></div></article>`).join('')||'<p class="muted">No pets match these filters. <button type="button" class="btn ghost" onclick="resetFilters()">Show all pets</button></p>';}
+function resetFilters(){document.getElementById('filter').value='all';document.getElementById('stateFilter').value='all';document.getElementById('search').value='';document.getElementById('sort').value='risk';render();}
+function sharePet(i){const p=PETS[i];const url=location.origin+location.pathname+'?pet='+encodeURIComponent(p.name)+'#pets';const done=function(){document.getElementById('shareMsg').textContent='✓ Link to '+p.name+' copied — anyone opening it lands on this pet.';};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(done,function(){document.getElementById('shareMsg').textContent=url;});}else{document.getElementById('shareMsg').textContent=url;}}
 function openDonate(i){cur=PETS[i];dTitle.textContent='Fund '+cur.name;dSub.textContent=cur.need+' · lag-risk '+Math.round(cur.risk*100)+'% · demo only, no real payment.';
  setFreq('once');payMsg.textContent='';dlg.showModal();}
 function tiersEl(){const tiers=freq==='monthly'?tiersMonthly:tiersOnce;document.getElementById('tiers').innerHTML=tiers.map(t=>`<button type="button" aria-pressed="${selTier===t[0]}" class="tier ${selTier===t[0]?'sel':''}" onclick="selTier=${t[0]};tiersEl()"><b>RM ${t[0]}${freq==='monthly'?'/month':''}</b><br><span class="muted">${t[1]}</span></button>`).join('');}
@@ -192,5 +207,6 @@ function shelterStory(){const n=sName.value.trim()||'Milo';
 
 function checkListing(){const items=[[sName.value.trim().length>0,'give the pet a name'],[+sPhotos.value>=1,'add at least one photo — no-photo listings lag at 72.4%'],[sDesc.value.trim().length>=100,'write 100+ characters of description ('+sDesc.value.trim().length+' so far) — or tap AI story'],[+sVacc.value!=3&&+sSter.value!=3,'confirm vaccination and neutering status (not "not sure")']];const done=items.filter(i=>i[0]).length;const todo=items.filter(i=>!i[0]).map(i=>i[1]);sCheck.textContent='Listing checklist '+done+'/4'+(todo.length?' — before fundraising: '+todo.join('; ')+'.':' — ready for the fund-first queue. Listings at 4/4 lagged at 48.3% vs 71.0% at 0–1 (species/age-standardised).');}
 sName.addEventListener('input',function(){checkListing();instantScore();});checkListing();suggestTarget();instantScore();
+(function(){const pet=new URLSearchParams(location.search).get('pet');if(pet&&PETS.some(function(p){return p.name===pet;})){document.getElementById('search').value=pet;}})();
 render();
 </script></body></html>
