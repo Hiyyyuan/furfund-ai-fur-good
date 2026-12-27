@@ -196,3 +196,37 @@ shelter dashboard now previews the whole packet — payee type,
 cumulative amount, tier requirements, receipt file validation
 (image/PDF, ≤10 MB) and the release/remainder split — with nothing
 uploaded and no ID or bank numbers collected in-browser.
+
+## Traits donors skim past: black coats, mixed breeds, Malay descriptions
+
+`notebook/subgroup_audit.py` → `model/subgroup_audit_v5.json` re-runs the
+production queue (60/40 + urgent bypass, same OOF scores) over the visible
+traits the first audit did not cover. Headlines:
+
+| Group | Listings | Actual lag | Mean score | Queue slots | Lagging reached |
+|---|---|---|---|---|---|
+| Black primary coat | 49.5% | 50.1% | 0.498 | 47.2% | 30.3% |
+| Non-black | 50.5% | 49.4% | 0.494 | 52.8% | 33.9% |
+| Mixed / domestic breed | 76.4% | 51.9% | 0.514 | 88.4% | 35.9% |
+| Named breed | 23.6% | 42.8% | 0.436 | 11.6% | 17.3% |
+| Malay-leaning description | 2.5% | 44.5% | 0.450 | 1.7% | 24.1% |
+| English-leaning description | 85.6% | 50.2% | 0.498 | 86.2% | 32.1% |
+
+Black-coated pets lag only slightly more than non-black in this data
+(within cats 47.1% vs 43.0%; within dogs slightly less), and the score is
+calibrated for them within 0.3 points — the smaller share of lagging black
+pets reached (30.3% vs 33.9%) tracks score spread (within-group AUC 0.737
+vs 0.754), not systematic under-prediction, so **no coat quota**: a quota
+would spend slots correcting a calibration error that is not there. Size,
+sex, fur length and fee groups are likewise calibrated within ~2 points
+(extra-large dogs, n=33, are over-predicted and tiny; long fur lags far
+less, 35.6%, and correctly takes few slots). Mixed/domestic breeds already
+dominate the queue at 80.4% precision — triage reaches exactly the pets
+breed prestige skips.
+
+Description language (keyword heuristic, not a classifier) is calibrated
+for Malay-leaning listings too (mean score 0.450 vs 44.5% lagging); they
+take fewer slots because they lag less in-sample, on a small base
+(n=373). The product gap this exposed was ours, not the model's: the demo
+AI story wrote only in English and Chinese in a Malaysian product. It now
+writes in Bahasa Melayu as well, from the same listing fields.

@@ -24,7 +24,6 @@ Only 2.7% of pets are adopted the same day; 49.7% wait 31+ days
 (28.0% still waiting after 100 days). The wait is not random.
 Pets listed without a photo lag at 72.4%, versus 49.2% with a photo. Dogs
 lag more than cats (53.7% vs 45.1%). Age is the strongest signal.
-The most-scrolled-past animals are identifiable on listing day.
 
 ## What we built
 
@@ -33,7 +32,7 @@ The most-scrolled-past animals are identifiable on listing day.
 2. **Concrete donation tiers.** Shelters confirm a real, itemised need per
    pet (RM 20 food/week, RM 50 food/month, RM 120 vaccination + deworming,
    RM 250 neutering/vet). Donors fund a named need, not a general pool.
-3. **AI story assistant.** Drafts a warm adoption story (English/中文, three variants, one-tap
+3. **AI story assistant.** Drafts a warm adoption story (English/Bahasa Melayu/中文, three variants, one-tap
    copy) from real fields — rule-based in-browser, no API key exposed;
    production uses a server-side LLM.
 4. **Shelter dashboard + listing checklist.** Rescuers list a pet in under a minute; a distilled in-browser model scores it immediately (form fields only, CV AUC 0.653 — day-one feedback with reasons and a risk band with a next action — its 65%+ band really lagged 68.9% (50.3% waited 100+ days) versus 28.6% under 35%, while v5 ranks the queue), the
@@ -41,12 +40,10 @@ The most-scrolled-past animals are identifiable on listing day.
    (photo, 100+ character description, name, known care status) prompts
    fixable gaps before fundraising — listings scoring 0–1 lagged at
    71.0% versus 48.3% at 4/4, standardised for species and age mix.
-   Inside the queue, 7.2% have no photo and 24.7% leave care status unsure.
-
+   
 Demo: 16 test pets; needs inferred, progress illustrative. Donors can
-search, sort, share a link to one pet, and see an illustrative
-receipt-by-receipt ledger; it is keyboard/screen-reader-friendly
-(WCAG-AA contrast, labelled dialogs, reduced-motion support).
+search, sort, share one pet, and see an illustrative receipt ledger;
+WCAG-AA contrast, labelled dialogs, reduced-motion support.
 
 ## Who pays, and how money reaches shelters
 
@@ -116,7 +113,7 @@ simulated on the same scores that costs 0.1 points of queue precision
 (80.0% → 79.9%) for 100% serious-injury coverage. Queue size is a budget knob: a tight top-10% queue is 85.7% precise,
 the default top-20% captures 44.0% of 100+-day pets at 79.9%, and
 widening 30% → 40% still adds 58.8 truly-lagging pets per 100 slots
-versus 49.7 at random. Counted in shelter-days (band midpoints, 100+-day pets floored at 100 — a lower bound), that queue holds 32.1% of all waiting days (mean 75.5 vs 47.1 days), 2.07× the burden youngest-first ordering reaches; at our RM20/week food tier that is ≈RM647k of food pointed at the longest waits first. Pricing the queue at our tiers: 59.2% of queue listings have no confirmed vaccination/neutering gap, and per 100 listings (163 animals; 23.1% litters) food over the realised wait is ≈RM35.6k versus ≈RM21.5k confirmed care, so tiers lead with food/boarding and targets scale per animal. Nor is the queue captured by large shelters: its 2,999 slots spread across 1,655 rescuers, 78.0% holding one slot; single-listing rescuers take 29.1% of slots at 82.3% precision, and a 10-slot per-rescuer cap would cost 51 truly-lagging pets — so verification stays lightweight for one-pet payees instead of capping exposure. Geography agrees: Selangor + Kuala Lumpur are 83.8% of listings but 75.6% of queue slots, and a state-proportional quota would cost 15 truly-lagging pets — so donors filter by state instead. Drift stress test: heavy noise added to the scores (AUC 0.746 → 0.720) drops queue precision only 79.9% → 76.9%, and at AUC 0.67 it is still 71.0% versus 49.7% at random — no cliff; we monitor ranking quality, retraining around AUC 0.72.
+versus 49.7 at random. Counted in shelter-days (band midpoints, 100+-day pets floored at 100 — a lower bound), that queue holds 32.1% of all waiting days (mean 75.5 vs 47.1 days), 2.07× the burden youngest-first ordering reaches; at our RM20/week food tier that is ≈RM647k of food pointed at the longest waits first. Pricing the queue at our tiers: 59.2% of queue listings have no confirmed vaccination/neutering gap, and per 100 listings (163 animals; 23.1% litters) food over the realised wait is ≈RM35.6k versus ≈RM21.5k confirmed care, so tiers lead with food/boarding and targets scale per animal. Nor is the queue captured by large shelters: its 2,999 slots spread across 1,655 rescuers, 78.0% holding one slot; single-listing rescuers take 29.1% of slots at 82.3% precision, and a 10-slot per-rescuer cap would cost 51 truly-lagging pets — so verification stays lightweight for one-pet payees instead of capping exposure. Geography agrees: Selangor + Kuala Lumpur are 83.8% of listings but 75.6% of queue slots, and a state-proportional quota would cost 15 truly-lagging pets — so donors filter by state instead. A second subgroup audit (black coats, mixed breeds, description language) found calibration within ~0.3 points for black-coated pets (47.2% of slots, no coat quota warranted) and mixed/domestic breeds taking 88.4% of slots at 80.4% precision; Malay-leaning descriptions are calibrated too, so the story assistant now also writes in Bahasa Melayu. Drift stress test: heavy score noise (AUC 0.746 → 0.720) drops queue precision only 79.9% → 76.9% — no cliff; we monitor ranking quality, retraining around AUC 0.72.
 
 The score only orders exposure; every pet stays listed.
 
