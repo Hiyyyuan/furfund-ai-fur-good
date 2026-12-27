@@ -1,0 +1,65 @@
+{
+ "policy": "production top-20% queue: 60/40 dog/cat guardrail + urgent-need bypass, v5 OOF scores",
+ "queue_size": 2999,
+ "rescuers_in_queue": 1655,
+ "slots_per_rescuer": {
+  "one_slot_share": 0.7801,
+  "median": 1.0,
+  "p90": 3.0,
+  "max": 77
+ },
+ "tier_caps_cumulative_rm": {
+  "light": 250,
+  "standard": 1000,
+  "enhanced": ">1000"
+ },
+ "scenarios": {
+  "rm150_per_slot": {
+   "light": {
+    "rescuers": 1291,
+    "rescuer_share": 0.7801,
+    "queue_slots": 1291,
+    "slot_share": 0.4305,
+    "payout_rm_proxy": 193650
+   },
+   "standard": {
+    "rescuers": 315,
+    "rescuer_share": 0.1903,
+    "queue_slots": 867,
+    "slot_share": 0.2891,
+    "payout_rm_proxy": 130050
+   },
+   "enhanced": {
+    "rescuers": 49,
+    "rescuer_share": 0.0296,
+    "queue_slots": 841,
+    "slot_share": 0.2804,
+    "payout_rm_proxy": 126150
+   }
+  },
+  "rm250_per_slot": {
+   "light": {
+    "rescuers": 1291,
+    "rescuer_share": 0.7801,
+    "queue_slots": 1291,
+    "slot_share": 0.4305,
+    "payout_rm_proxy": 322750
+   },
+   "standard": {
+    "rescuers": 283,
+    "rescuer_share": 0.171,
+    "queue_slots": 695,
+    "slot_share": 0.2317,
+    "payout_rm_proxy": 173750
+   },
+   "enhanced": {
+    "rescuers": 81,
+    "rescuer_share": 0.0489,
+    "queue_slots": 1013,
+    "slot_share": 0.3378,
+    "payout_rm_proxy": 253250
+   }
+  }
+ },
+ "note": "Per-slot amounts are demo tier scenarios, not observed payouts; tier shares size the verification workload, receipt checks apply at every tier."
+}
