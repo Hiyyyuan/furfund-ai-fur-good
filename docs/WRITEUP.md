@@ -43,10 +43,11 @@ The most-scrolled-past animals are identifiable on listing day.
    71.0% versus 48.3% at 4/4, standardised for species and age mix.
    Inside the queue, 7.2% have no photo and 24.7% leave care status unsure.
 
-Demo: 16 test pets; needs inferred, progress illustrative. It is keyboard-
-and screen-reader-friendly (skip link, labelled dialogs/progress bars,
-pressed-state toggles, live counts, WCAG-AA contrast, reduced-motion
-support) and lazy-loads photos.
+Demo: 16 test pets; needs inferred, progress illustrative. Donors can
+search, sort (fund-first, closest to goal, smallest amount left), share a
+link straight to one pet, and see an illustrative receipt-by-receipt donor
+ledger. It is keyboard- and screen-reader-friendly (WCAG-AA contrast,
+labelled dialogs, live counts, reduced-motion support).
 
 ## Who pays, and how money reaches shelters
 
@@ -129,13 +130,12 @@ The score only orders exposure; every pet stays listed.
 A static site with batch-scored listings makes infrastructure
 effectively free at launch: **≈ RM 0–21 per 1,000 monthly active
 users** (hosting, images and story generation fit published free tiers;
-RM 21 is an optional paid server tier, per account — so per-user cost
-falls as we grow). The real cost is payment processing: Stripe Malaysia
-charges 3% + RM 1.00, i.e. RM 2.50 (5.0%) on a RM 50 gift. Under a
-deliberately conservative assumption — 0.5% of monthly users donate
-RM 50 — 1,000 users raise RM 250 gross, RM 237.50 after fees, covering
-infrastructure more than ten times over. Break-even: under one donor per 1,000 users. Full itemised model, sources and assumptions:
-`docs/COST.md` in the repo.
+RM 21 is an optional paid tier). The real cost is payment processing:
+Stripe Malaysia charges 3% + RM 1.00, i.e. RM 2.50 (5.0%) on a RM 50
+gift. Conservatively assuming 0.5% of monthly users donate RM 50,
+1,000 users raise RM 250 gross, RM 237.50 after fees — covering
+infrastructure ten times over. Break-even: under one donor per 1,000
+users. Full model: `docs/COST.md`.
 
 ## Impact and what happens next
 
