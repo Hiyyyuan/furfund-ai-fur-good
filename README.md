@@ -113,6 +113,8 @@ notebook/cutoff_band.py     Soft-cutoff rotation pool at queue edge
 model/cutoff_band_v5.json   Just-in vs just-out rates by score band
 notebook/verification_tiers.py  Payout-tier verification sizing by payee
 model/verification_tiers_v5.json  Tier shares of payees/slots (scenarios)
+notebook/subgroup_audit.py   Coat/breed/language subgroup allocation audit
+model/subgroup_audit_v5.json Subgroup calibration + queue reach numbers
 docs/WRITEUP.md             Kaggle writeup draft (<=1,500 words)
 docs/DEMO_VIDEO.md          <=3-minute demo video script + shot list
 ```
