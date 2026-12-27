@@ -67,11 +67,14 @@ input,select,textarea{width:100%;padding:13px 16px;border:1px solid #e5e5ea;bord
 <div class="stat"><b>Remainder pooled</b><p class="muted">The unspent RM 2 moves to the next fund-first pet, and your ledger shows exactly where it went.</p></div>
 </div>
 <div class="stats" style="margin-top:14px">
+<div class="stat"><b>Verification scales with payout</b><p class="muted">78.0% of fund-first payees hold a single queue slot, so the first RM250 needs only phone + bank-name match + receipt; ID checks start above RM250 and org documents / site visit above RM1,000 — heavy checks land on the 3–5% of payees who hold 28–34% of queue slots (notebook/verification_tiers.py). Receipts are checked at every tier before money moves.</p></div>
+</div>
+<div class="stats" style="margin-top:14px">
 <div class="stat"><b id="costStat">≈ RM 0–25 / 1,000 users·mo</b><p class="muted">Static hosting + images + story generation are ~RM 0 at this scale on free tiers; the real cost is payment fees (≈5% of donations via Stripe MY). Itemised in COST.md.</p></div>
 </div></section>
 
 <section id="shelter"><h2>Shelter dashboard <span class="tag">preview</span></h2>
-<div class="card"><div class="row"><div><b>List a pet &amp; its need</b><p class="muted">Instant first score below runs in your browser (distilled model, form fields only); production adds shelter verification, receipt upload and payout tracking, and the full v5 ensemble scores the queue.</p></div></div>
+<div class="card"><div class="row"><div><b>List a pet &amp; its need</b><p class="muted">Instant first score below runs in your browser (distilled model, form fields only); verification and receipt payout are previewed below, and the full v5 ensemble scores the queue.</p></div></div>
 <label>Pet name<input id="sName" placeholder="e.g. Milo"></label>
 <label>Species<select id="sType" onchange="instantScore()"><option value="1">Dog</option><option value="2">Cat</option></select></label>
 <label>Age (months)<input id="sAge" type="number" min="0" max="240" value="6" oninput="instantScore()"></label>
@@ -87,7 +90,20 @@ input,select,textarea{width:100%;padding:13px 16px;border:1px solid #e5e5ea;bord
 <p class="muted" id="sCheck" style="margin:0 0 14px"></p>
 <p class="muted" id="sScore" style="margin:0 0 14px"></p>
 <label style="display:flex;gap:10px;align-items:flex-start;margin:4px 0 14px"><input id="sUrgent" type="checkbox" style="width:auto;margin-top:3px"><span>Urgent medical need — bypasses the lag-risk ranking (shelter-verified, receipt-checked payout)</span></label>
-<button class="btn" onclick="addPet()">Preview listing</button> <button class="btn ghost" onclick="shelterStory()">✨ AI story for this pet</button> <span class="muted" id="sMsg" aria-live="polite"></span></div></section>
+<button class="btn" onclick="addPet()">Preview listing</button> <button class="btn ghost" onclick="shelterStory()">✨ AI story for this pet</button> <span class="muted" id="sMsg" aria-live="polite"></span></div>
+<div class="card" style="margin-top:16px"><div class="row"><div><b>Get verified &amp; paid</b>
+<p class="muted">Demo only: nothing is uploaded and no ID or bank numbers are asked for — in production the checks below run server-side and the receipt is stored against the pet's ledger. Money releases only against a receipt, never on listing alone.</p></div></div>
+<label>Payee type<select id="vType" onchange="verifyTier()"><option value="individual">Individual rescuer</option><option value="shelter">Registered shelter / NGO</option></select></label>
+<label>Cumulative payout so far + this claim (RM)<input id="vAmt" type="number" min="0" value="250" oninput="verifyTier()"></label>
+<p class="muted" id="vTier" style="margin:0 0 14px" aria-live="polite"></p>
+<label style="display:flex;gap:10px;align-items:flex-start;margin:4px 0 10px"><input id="vPhone" type="checkbox" style="width:auto;margin-top:3px" onchange="verifyTier()"><span>Phone number verified</span></label>
+<label style="display:flex;gap:10px;align-items:flex-start;margin:4px 0 10px"><input id="vBank" type="checkbox" style="width:auto;margin-top:3px" onchange="verifyTier()"><span>Bank account name matches the payee name</span></label>
+<label id="vIdRow" style="display:flex;gap:10px;align-items:flex-start;margin:4px 0 10px"><input id="vId" type="checkbox" style="width:auto;margin-top:3px" onchange="verifyTier()"><span>Government ID checked (Standard tier and above)</span></label>
+<label id="vOrgRow" style="display:flex;gap:10px;align-items:flex-start;margin:4px 0 14px"><input id="vOrg" type="checkbox" style="width:auto;margin-top:3px" onchange="verifyTier()"><span>Organisation registration checked, or site visit done (Enhanced tier / registered shelters)</span></label>
+<label>Receipt for this claim (photo or PDF, max 10 MB)<input id="rFile" type="file" accept="image/*,.pdf" onchange="verifyTier()"></label>
+<label>Receipt amount (RM)<input id="rAmt" type="number" min="0" value="48" oninput="verifyTier()"></label>
+<button class="btn" onclick="checkPayout()">Check payout packet</button> <span class="muted" id="vMsg" aria-live="polite"></span>
+<p class="muted" id="vSummary" style="margin:12px 0 0"></p></div></section>
 </div>
 
 <dialog id="sdlg" aria-labelledby="stTitle"><div class="row"><h2 id="stTitle" style="margin:0">AI pet story</h2><span class="tag">demo generator</span></div>
@@ -206,7 +222,29 @@ function shelterStory(){const n=sName.value.trim()||'Milo';
  variant=0;copyMsg.textContent='';stTitle.textContent='✨ '+n;showStory();sdlg.showModal();}
 
 function checkListing(){const items=[[sName.value.trim().length>0,'give the pet a name'],[+sPhotos.value>=1,'add at least one photo — no-photo listings lag at 72.4%'],[sDesc.value.trim().length>=100,'write 100+ characters of description ('+sDesc.value.trim().length+' so far) — or tap AI story'],[+sVacc.value!=3&&+sSter.value!=3,'confirm vaccination and neutering status (not "not sure")']];const done=items.filter(i=>i[0]).length;const todo=items.filter(i=>!i[0]).map(i=>i[1]);sCheck.textContent='Listing checklist '+done+'/4'+(todo.length?' — before fundraising: '+todo.join('; ')+'.':' — ready for the fund-first queue. Listings at 4/4 lagged at 48.3% vs 71.0% at 0–1 (species/age-standardised).');}
-sName.addEventListener('input',function(){checkListing();instantScore();});checkListing();suggestTarget();instantScore();
+
+function verifyTier(){const amt=Math.max(0,+vAmt.value||0);const tier=amt<=250?'Light':amt<=1000?'Standard':'Enhanced';
+ const needId=tier!=='Light',needOrg=tier==='Enhanced'||vType.value==='shelter';
+ vIdRow.style.display=needId?'flex':'none';vOrgRow.style.display=needOrg?'flex':'none';
+ vTier.textContent=tier+' verification (cumulative RM '+amt.toLocaleString()+'): '+(tier==='Light'?'phone + bank-name match + receipt — the tier 78.0% of fund-first payees stay in.':tier==='Standard'?'adds a government ID check and second receipt review.':'adds organisation documents or a site visit, and dual approval — only 3–5% of payees, holding 28–34% of queue slots.');
+ return{tier:tier,amt:amt,needId:needId,needOrg:needOrg};}
+function checkPayout(){const v=verifyTier();const missing=[];
+ if(v.amt<=0)missing.push('a claim amount above RM0');
+ if(!vPhone.checked)missing.push('phone verification');
+ if(!vBank.checked)missing.push('bank-name match');
+ if(v.needId&&!vId.checked)missing.push('government ID check');
+ if(v.needOrg&&!vOrg.checked)missing.push('organisation registration / site visit');
+ const f=rFile.files&&rFile.files[0];const r=Math.max(0,+rAmt.value||0);
+ if(!f)missing.push('a receipt photo or PDF');
+ else if(!(/^(image\/|application\/pdf$)/.test(f.type)||/\.pdf$/i.test(f.name)))missing.push('a receipt that is an image or PDF');
+ else if(f.size>10*1024*1024)missing.push('a receipt under 10 MB');
+ if(r<=0)missing.push('a receipt amount above RM0');
+ if(missing.length){vMsg.textContent='Not ready yet — still needed: '+missing.join('; ')+'.';vSummary.textContent='No money moves until the packet is complete; the gift stays held against the pet\'s itemised need.';return;}
+ const release=Math.min(r,v.amt),rest=v.amt-release;
+ vMsg.textContent='✓ Payout packet ready for review ('+v.tier+' tier).';
+ vSummary.textContent='Receipt "'+f.name+'" ('+Math.max(1,Math.round(f.size/1024))+' KB, stays in your browser in this demo) supports releasing RM '+release.toLocaleString()+' of RM '+v.amt.toLocaleString()+' held'+(rest>0?'; RM '+rest.toLocaleString()+' stays held for the next receipt, or pools to the next fund-first pet if this pet is adopted early.':'.')+' The donor ledger gets the same line-by-line trail shown above.';}
+
+sName.addEventListener('input',function(){checkListing();instantScore();});checkListing();suggestTarget();instantScore();verifyTier();
 (function(){const pet=new URLSearchParams(location.search).get('pet');if(pet&&PETS.some(function(p){return p.name===pet;})){document.getElementById('search').value=pet;}})();
 render();
 </script></body></html>
