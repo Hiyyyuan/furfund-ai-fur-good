@@ -169,3 +169,30 @@ Valley. So FurFund sets **no geographic quota**; the product answer
 is donor-side instead — the demo feed now filters by state, so
 donors who want to fund near home can, without bending the ranking
 for everyone else.
+
+## Verification tiers: heavy checks where the money is
+
+The concentration audit above leaves an operations question: how much
+identity checking can FurFund ask of 1,655 queue payees, 78.0% of whom
+hold a single slot? `notebook/verification_tiers.py` →
+`model/verification_tiers_v5.json` sizes a three-tier policy on the
+same production queue, proxying cumulative payout per rescuer as
+queue slots × a per-slot funded-need scenario (RM150 food-and-care
+tier; RM250 top tier — historical listings carry no payout amounts,
+so these shares size the workload, they do not model fraud):
+
+| Tier (cumulative payout) | Checks | Payees (RM150 / RM250 per slot) | Queue slots |
+|---|---|---|---|
+| Light (≤ RM250) | phone + bank-name match + receipt | 78.0% / 78.0% | 43.0% |
+| Standard (≤ RM1,000) | + government ID, second receipt review | 19.0% / 17.1% | 28.9% / 23.2% |
+| Enhanced (> RM1,000) | + org documents or site visit, dual approval | 3.0% / 4.9% | 28.0% / 33.8% |
+
+Heavy verification thus lands on the 3–5% of payees holding 28–34%
+of slots, while the one-pet rescuer the queue exists to reach faces
+three checks and a receipt. Receipts gate every tier: money releases
+only against a receipt (capped at the amount held for that pet), and
+any remainder stays held or pools on early adoption. The demo's
+shelter dashboard now previews the whole packet — payee type,
+cumulative amount, tier requirements, receipt file validation
+(image/PDF, ≤10 MB) and the release/remainder split — with nothing
+uploaded and no ID or bank numbers collected in-browser.

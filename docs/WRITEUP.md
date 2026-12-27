@@ -44,10 +44,9 @@ The most-scrolled-past animals are identifiable on listing day.
    Inside the queue, 7.2% have no photo and 24.7% leave care status unsure.
 
 Demo: 16 test pets; needs inferred, progress illustrative. Donors can
-search, sort (fund-first, closest to goal, smallest amount left), share a
-link straight to one pet, and see an illustrative receipt-by-receipt donor
-ledger. It is keyboard- and screen-reader-friendly (WCAG-AA contrast,
-labelled dialogs, live counts, reduced-motion support).
+search, sort, share a link to one pet, and see an illustrative
+receipt-by-receipt ledger; it is keyboard/screen-reader-friendly
+(WCAG-AA contrast, labelled dialogs, reduced-motion support).
 
 ## Who pays, and how money reaches shelters
 
@@ -71,12 +70,9 @@ The model is an ensemble of LightGBM, CatBoost, XGBoost and
 HistGradientBoosting (each averaged over three seeds), plus TF-IDF
 (1–2 gram) and photo-embedding logistic-regression heads, with
 hand-built text features, smoothed target/frequency encoding, and Platt
-calibration. v3 added the first listing photo: handcrafted
-photo-quality statistics (brightness, sharpness, colourfulness,
-centre-vs-border contrast) and a pretrained ResNet50 embedding
-compressed to 32 PCA components, fitted inside each fold. v5 pools up
-to three listing photos per pet (mean embedding, multi-photo quality
-aggregates, embedding dispersion). Same 5-fold CV (seed 42) throughout:
+calibration. v3 added the first photo (quality statistics + ResNet50
+embedding, 32 PCA, fold-fitted); v5 pools up to three photos per pet.
+Same 5-fold CV (seed 42) throughout:
 
 | Metric | v1 baseline (HGB) | v2 ensemble | v3 (+photo) | v5 (multi-photo) |
 |---|---|---|---|---|
@@ -85,11 +81,10 @@ aggregates, embedding dispersion). Same 5-fold CV (seed 42) throughout:
 | Log loss | 0.628 | 0.606 | 0.598 | **0.596** (0.594 after Platt) |
 | Accuracy @0.5 | 0.647 | 0.669 | 0.679 | **0.680** |
 
-Ablation on a single LightGBM (same folds): tabular+text 0.728 →
-+photo-quality stats 0.733 → +photo embedding 0.737; multi-photo
-pooling lifts the embedding-only head to 0.673 and the full ensemble
-to 0.746 (simple-mean 0.746, reported alongside the weighted ensemble
-for honesty). Slice AUCs (v5): dogs 0.757, cats 0.724. We also report a weakness:
+Single-LightGBM ablation: tabular+text 0.728 → +photo-quality 0.733 →
++photo embedding 0.737; multi-photo pooling lifts the embedding head
+to 0.673 (simple-mean ensemble also 0.746). Slice AUCs: dogs 0.757,
+cats 0.724. We also report a weakness:
 pets without photos are still under-predicted (mean prediction 0.712
 vs actual lag rate 0.724),
 so we simulated the obvious fix: a no-photo uplift equal to the
@@ -141,7 +136,7 @@ users. Full model: `docs/COST.md`.
 
 Long-waiting pets get funded *before* boarding debt accumulates.
 
-Next: shelter verification and receipt upload. Monthly giving is
+Verification now scales with payout in the demo (receipt-gated at every tier): 78.0% of queue payees hold one slot and stay in a light phone + bank-name + receipt tier (≤RM250 cumulative), while ID and org-document checks land on the 3–5% holding 28–34% of slots (`notebook/verification_tiers.py`). Monthly giving is
 already in the demo dialog, sized honestly: food for 100 queue listings
 burns ≈RM14.1k/month — 298 donors at RM50/month after fees — while our
 base scenario nets RM237.50 per 1,000 users, so audience, not
