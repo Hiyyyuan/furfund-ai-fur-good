@@ -1,0 +1,144 @@
+{
+ "policy": "production top-20% queue: 60/40 dog/cat guardrail + urgent-need bypass, v5 OOF scores",
+ "queue_size": 2999,
+ "oof_auc_check": 0.7458,
+ "queue_precision": 0.7986,
+ "fee_by_group": {
+  "all_listings": {
+   "n": 14993,
+   "free_share": 0.8446,
+   "mean_fee_rm": 21.26,
+   "median_fee_paid_rm": 100.0,
+   "mean_fee_paid_rm": 136.8,
+   "share_fee_le_50": 0.9082,
+   "share_fee_le_100": 0.9426,
+   "total_fee_rm_per_100_listings": 2126.0,
+   "lag_rate": 0.4973
+  },
+  "production_queue": {
+   "n": 2999,
+   "free_share": 0.8349,
+   "mean_fee_rm": 18.09,
+   "median_fee_paid_rm": 100.0,
+   "mean_fee_paid_rm": 109.62,
+   "share_fee_le_50": 0.8963,
+   "share_fee_le_100": 0.9527,
+   "total_fee_rm_per_100_listings": 1809.4,
+   "lag_rate": 0.7986
+  },
+  "non_queue": {
+   "n": 11994,
+   "free_share": 0.847,
+   "mean_fee_rm": 22.05,
+   "median_fee_paid_rm": 100.0,
+   "mean_fee_paid_rm": 144.13,
+   "share_fee_le_50": 0.9112,
+   "share_fee_le_100": 0.9401,
+   "total_fee_rm_per_100_listings": 2205.16,
+   "lag_rate": 0.422
+  },
+  "queue_dogs": {
+   "n": 1809,
+   "free_share": 0.8624,
+   "mean_fee_rm": 16.8,
+   "median_fee_paid_rm": 100.0,
+   "mean_fee_paid_rm": 122.08,
+   "share_fee_le_50": 0.9077,
+   "share_fee_le_100": 0.953,
+   "total_fee_rm_per_100_listings": 1680.38,
+   "lag_rate": 0.832
+  },
+  "queue_cats": {
+   "n": 1190,
+   "free_share": 0.7933,
+   "mean_fee_rm": 20.06,
+   "median_fee_paid_rm": 100.0,
+   "mean_fee_paid_rm": 97.02,
+   "share_fee_le_50": 0.879,
+   "share_fee_le_100": 0.9521,
+   "total_fee_rm_per_100_listings": 2005.55,
+   "lag_rate": 0.7479
+  }
+ },
+ "fee_bands": {
+  "free": {
+   "n": 12663,
+   "listing_share": 0.8446,
+   "lag_rate": 0.4947,
+   "lag_rate_standardised_species_age": 0.4978,
+   "wait_100plus_rate": 0.2745,
+   "mean_prediction": 0.4966,
+   "queue_share": 0.8349,
+   "in_queue_rate": 0.1977
+  },
+  "rm1_50": {
+   "n": 954,
+   "listing_share": 0.0636,
+   "lag_rate": 0.4895,
+   "lag_rate_standardised_species_age": 0.5206,
+   "wait_100plus_rate": 0.2893,
+   "mean_prediction": 0.4775,
+   "queue_share": 0.0614,
+   "in_queue_rate": 0.1929
+  },
+  "rm51_100": {
+   "n": 516,
+   "listing_share": 0.0344,
+   "lag_rate": 0.5853,
+   "lag_rate_standardised_species_age": 0.5884,
+   "wait_100plus_rate": 0.3895,
+   "mean_prediction": 0.5388,
+   "queue_share": 0.0564,
+   "in_queue_rate": 0.3275
+  },
+  "rm101_200": {
+   "n": 437,
+   "listing_share": 0.0291,
+   "lag_rate": 0.5103,
+   "lag_rate_standardised_species_age": 0.4795,
+   "wait_100plus_rate": 0.3043,
+   "mean_prediction": 0.5055,
+   "queue_share": 0.0293,
+   "in_queue_rate": 0.2014
+  },
+  "rm201_500": {
+   "n": 379,
+   "listing_share": 0.0253,
+   "lag_rate": 0.4855,
+   "lag_rate_standardised_species_age": 0.4238,
+   "wait_100plus_rate": 0.2718,
+   "mean_prediction": 0.4609,
+   "queue_share": 0.0177,
+   "in_queue_rate": 0.1398
+  },
+  "rm501_plus": {
+   "n": 44,
+   "listing_share": 0.0029,
+   "lag_rate": 0.3409,
+   "lag_rate_standardised_species_age": 0.3145,
+   "wait_100plus_rate": 0.1818,
+   "mean_prediction": 0.3233,
+   "queue_share": 0.0003,
+   "in_queue_rate": 0.0227
+  }
+ },
+ "sponsorship_cost_queue": {
+  "cap_rm50": {
+   "cost_rm_per_100_queue_listings": 724.71,
+   "share_of_queue_fully_covered": 0.8963
+  },
+  "cap_rm100": {
+   "cost_rm_per_100_queue_listings": 1218.61,
+   "share_of_queue_fully_covered": 0.9527
+  },
+  "cap_rm200": {
+   "cost_rm_per_100_queue_listings": 1595.23,
+   "share_of_queue_fully_covered": 0.982
+  },
+  "uncapped": {
+   "cost_rm_per_100_queue_listings": 1809.4,
+   "share_of_queue_fully_covered": 1.0
+  }
+ },
+ "note": "Fee is the rescuer-set adoption fee at listing time (RM). Sponsorship = donor covers the fee, held and released to the rescuer only on adoption (pooled to the next fund-first pet if never adopted). Band lag rates are associations, standardised for species x age mix only; fee tracks breed and care already done, so this does not show waiving a fee shortens waits. Compare food over the realised wait (model/need_sizing_v5.json): RM35,611 per 100 queue listings."
+}
