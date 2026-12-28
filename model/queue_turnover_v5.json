@@ -1,0 +1,38 @@
+{
+  "policy": "production queue top20% (60/40 dog/cat + urgent bypass), v5 OOF; freed slots refill at day 7/30/90 from highest-scored non-queue listings still waiting",
+  "queue_size": 2999,
+  "frozen_queue_capture_of_100plus": 0.4398,
+  "checkpoints": {
+    "day7": {
+      "slots_freed": 178,
+      "slots_freed_share_of_queue": 0.0594,
+      "refills": 178,
+      "refills_per_100_listings": 1.2,
+      "refill_p_wait_100plus": 0.5056,
+      "refill_p_lag": 0.809,
+      "cumulative_unique_ever_in_queue": 3177,
+      "cumulative_capture_of_100plus": 0.4613
+    },
+    "day30": {
+      "slots_freed": 460,
+      "slots_freed_share_of_queue": 0.1534,
+      "refills": 460,
+      "refills_per_100_listings": 3.1,
+      "refill_p_wait_100plus": 0.587,
+      "refill_p_lag": 1.0,
+      "cumulative_unique_ever_in_queue": 3637,
+      "cumulative_capture_of_100plus": 0.5256
+    },
+    "day90": {
+      "slots_freed": 793,
+      "slots_freed_share_of_queue": 0.2644,
+      "refills": 793,
+      "refills_per_100_listings": 5.3,
+      "refill_p_wait_100plus": 1.0,
+      "refill_p_lag": 1.0,
+      "cumulative_unique_ever_in_queue": 4430,
+      "cumulative_capture_of_100plus": 0.7146
+    }
+  },
+  "note": "Historical conditional rates on out-of-fold scores. Refill quality is measured on realised outcomes of the refilled listings; no claim that queue exposure itself shortens waits. Workload per 100 original listings."
+}
