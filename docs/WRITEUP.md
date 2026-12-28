@@ -9,10 +9,9 @@
 
 Kittens and puppies are adopted in days; older animals wait months,
 draining shelter budgets, while donors give to the best story, not
-the greatest need. FurFund closes that gap: a model trained on
-14,993 real listings predicts which animals wait 31+ days, our app
-surfaces them first, and each one's concrete needs become small,
-itemised donations.
+the greatest need. FurFund's model, trained on 14,993 real listings,
+predicts which animals wait 31+ days, surfaces them first, and turns
+their needs into small, itemised donations.
 
 **Live demo:** https://hiyyyuan.github.io/furfund-ai-fur-good/ ·
 **Code:** https://github.com/Hiyyyuan/furfund-ai-fur-good ·
@@ -41,22 +40,21 @@ lag more than cats (53.7% vs 45.1%). Age is the strongest signal.
    fixable gaps before fundraising — listings scoring 0–1 lagged at
    71.0% versus 48.3% at 4/4, standardised for species and age mix.
    
-Demo: 16 test pets; needs inferred, progress illustrative. Donors can
-search, sort, share one pet, and see an illustrative receipt ledger;
-WCAG-AA contrast, labelled dialogs, reduced-motion support.
+Demo: 16 test pets, illustrative progress; donors can search, sort,
+share one pet, and see a receipt ledger. WCAG-AA contrast, labelled
+dialogs, reduced-motion support.
 
 ## Who pays, and how money reaches shelters
 
 Donors pay by card/FPX/GrabPay (Stripe Malaysia pricing in our costing).
 Funds are held against the pet's itemised need and released to the
 verified shelter/rescuer against receipts, with the update shown to
-donors — the trust mechanism. Checkout defaults to pooling any remainder on early adoption: an earmarked RM250 food grant historically strands 20.1% of spend, pooling 0%; monthly gifts stop at adoption. 56.0% of 100+-day pets start outside the queue, so non-queue listings still waiting at day 30 get a second look: promoting the highest-scored quarter (8.4 per 100 listings) is 60.2% precise and recovers 32.4% of missed long-wait pets. At the queue edge the cutoff is soft — within ±0.02 of it, just-inside pets lagged 70.8% vs 73.4% just outside — so that band rotates on donor choice, shelter need, and days waiting. Shelters pay nothing to list.
+donors — the trust mechanism. Checkout defaults to pooling any remainder on early adoption: an earmarked RM250 food grant historically strands 20.1% of spend, pooling 0%; monthly gifts stop at adoption. Fee sponsorship is an opt-in escrow add-on capped at RM100 (released only on adoption): 83.5% of queue listings are already free, and covering every queue fee costs ≈RM1,809 per 100 listings versus ≈RM35.6k of food — cheap, but it only touches the 16.5% charging a fee (`notebook/adoption_fee.py`). 56.0% of 100+-day pets start outside the queue, so non-queue listings still waiting at day 30 get a second look: promoting the highest-scored quarter (8.4 per 100 listings) is 60.2% precise and recovers 32.4% of missed long-wait pets. At the queue edge the cutoff is soft — within ±0.02 of it, just-inside pets lagged 70.8% vs 73.4% just outside — so that band rotates on donor choice, shelter need, and days waiting. Shelters pay nothing to list.
 
 ## The model, honestly validated
 
-Target: binary lag risk, AdoptionSpeed ≥ 3 (31+ days; positive rate
-49.7%). Fundraising only needs "will this pet wait?" — a calibrated
-probability ranks a feed better than the 5-class label.
+Target: binary lag risk, AdoptionSpeed ≥ 3 (31+ days; 49.7% positive).
+A calibrated probability ranks a feed better than the 5-class label.
 
 Leakage controls: `PetID` is dropped; `RescuerID` is dropped (5,595
 rescuers in train, zero overlap with test — target-encoding it would leak
@@ -113,7 +111,8 @@ simulated on the same scores that costs 0.1 points of queue precision
 (80.0% → 79.9%) for 100% serious-injury coverage. Queue size is a budget knob: a tight top-10% queue is 85.7% precise,
 the default top-20% captures 44.0% of 100+-day pets at 79.9%, and
 widening 30% → 40% still adds 58.8 truly-lagging pets per 100 slots
-versus 49.7 at random. Counted in shelter-days (band midpoints, 100+-day pets floored at 100 — a lower bound), that queue holds 32.1% of all waiting days (mean 75.5 vs 47.1 days), 2.07× the burden youngest-first ordering reaches; at our RM20/week food tier that is ≈RM647k of food pointed at the longest waits first. Pricing the queue at our tiers: 59.2% of queue listings have no confirmed vaccination/neutering gap, and per 100 listings (163 animals; 23.1% litters) food over the realised wait is ≈RM35.6k versus ≈RM21.5k confirmed care, so tiers lead with food/boarding and targets scale per animal. Nor is the queue captured by large shelters: its 2,999 slots spread across 1,655 rescuers, 78.0% holding one slot; single-listing rescuers take 29.1% of slots at 82.3% precision, and a 10-slot per-rescuer cap would cost 51 truly-lagging pets — so verification stays lightweight for one-pet payees instead of capping exposure. Geography agrees: Selangor + Kuala Lumpur are 83.8% of listings but 75.6% of queue slots, and a state-proportional quota would cost 15 truly-lagging pets — so donors filter by state instead. A second subgroup audit (black coats, mixed breeds, description language) found calibration within ~0.3 points for black-coated pets (47.2% of slots, no coat quota warranted) and mixed/domestic breeds taking 88.4% of slots at 80.4% precision; Malay-leaning descriptions are calibrated too, so the story assistant now also writes in Bahasa Melayu. Drift stress test: heavy score noise (AUC 0.746 → 0.720) drops queue precision only 79.9% → 76.9% — no cliff; we monitor ranking quality, retraining around AUC 0.72.
+versus 49.7 at random. Counted in shelter-days (100+-day pets floored at 100 — a lower bound), that queue holds 32.1% of all waiting days (mean 75.5 vs 47.1 days), 2.07× the burden youngest-first ordering reaches; at our RM20/week food tier that is ≈RM647k of food pointed at the longest waits first. Pricing the queue at our tiers: 59.2% of queue listings have no confirmed vaccination/neutering gap, and per 100 listings (163 animals; 23.1% litters) food over the realised wait is ≈RM35.6k versus ≈RM21.5k confirmed care, so tiers lead with food/boarding and targets scale per animal. Nor is the queue captured by large shelters: its 2,999 slots spread across 1,655 rescuers, 78.0% holding one slot; single-listing rescuers take 29.1% of slots at 82.3% precision, and a 10-slot per-rescuer cap would cost 51 truly-lagging pets — so verification stays lightweight for one-pet payees instead of capping exposure. Geography agrees: Selangor + Kuala Lumpur are 83.8% of listings but 75.6% of queue slots, and a state-proportional quota would cost 15 truly-lagging pets — so donors filter by state instead. A second subgroup audit found black-coated pets calibrated within ~0.3 points (47.2% of slots, no coat quota) and mixed/domestic breeds taking 88.4% of slots at 80.4% precision; Malay-leaning descriptions are calibrated too, so stories now also come in Bahasa Melayu. Drift stress test: heavy score noise (AUC 0.746 → 0.720) drops queue precision only 79.9% → 76.9% — no cliff; we monitor ranking quality, retraining around AUC 0.72.
+
 
 The score only orders exposure; every pet stays listed.
 
@@ -133,8 +132,7 @@ users. Full model: `docs/COST.md`.
 
 Long-waiting pets get funded *before* boarding debt accumulates.
 
-Verification now scales with payout in the demo (receipt-gated at every tier): 78.0% of queue payees hold one slot and stay in a light phone + bank-name + receipt tier (≤RM250 cumulative), while ID and org-document checks land on the 3–5% holding 28–34% of slots (`notebook/verification_tiers.py`). Monthly giving is
-already in the demo dialog, sized honestly: food for 100 queue listings
+Verification now scales with payout in the demo (receipt-gated at every tier): 78.0% of queue payees hold one slot and stay in a light phone + bank-name + receipt tier (≤RM250 cumulative), while ID and org-document checks land on the 3–5% holding 28–34% of slots (`notebook/verification_tiers.py`). Monthly giving, sized honestly: food for 100 queue listings
 burns ≈RM14.1k/month — 298 donors at RM50/month after fees — while our
 base scenario nets RM237.50 per 1,000 users, so audience, not
 infrastructure, is the binding constraint (`docs/COST.md`). Small honest loop: triage, fund, verify.

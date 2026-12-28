@@ -286,3 +286,25 @@ fund-first exposure, instead of a 0.001 score gap deciding who eats.
 The score still rules well above the band; it just does not get to
 fake precision at the edge. Historical associations on out-of-fold
 scores; rotation is operating policy, not a claim it shortens waits.
+
+## Adoption-fee sponsorship: cheap, but most of the queue is already free
+
+The long-wait playbook mentions a fee-waiver conversation; pricing it
+(`notebook/adoption_fee.py` → `model/adoption_fee_v5.json`, production
+queue, v5 OOF) shows why it is an add-on, not a headline tier. 83.5%
+of queue listings charge no adoption fee at all (dogs 86.2%, cats
+79.3%); where a fee exists the median is RM100 (mean RM109.62 among
+paid listings). Covering every queue fee costs RM1,809 per 100
+listings — about 5% of the RM35,611 food bill over the realised wait
+for the same 100 listings — and a RM100 cap fully covers 95.3% of
+queue listings for RM1,219 per 100 (RM50 cap: 89.6%, RM725). So
+checkout offers fee sponsorship as an opt-in extra, held in escrow
+and released to the rescuer only on adoption (pooled to the next
+fund-first pet if never adopted), while the tiers still lead with
+food. Fee-band lag rates warn against overselling the mechanism:
+free listings lagged 49.5%, the RM51–100 band most (58.5%, 58.8%
+standardised for species/age mix), and RM501+ least (34.1%) — fee
+tracks breed and care already done, so these are associations, not
+evidence that waiving a fee shortens the wait. The honest claim is
+narrower: for the 16.5% of queue listings that charge one, the fee
+is a small, removable price tag on top of a much larger waiting bill.
