@@ -308,3 +308,24 @@ tracks breed and care already done, so these are associations, not
 evidence that waiving a fee shortens the wait. The honest claim is
 narrower: for the 16.5% of queue listings that charge one, the fee
 is a small, removable price tag on top of a much larger waiting bill.
+
+## Queue turnover: slots recycle, so refresh weekly
+
+The fund-first queue is a flow, not a frozen cohort
+(`notebook/queue_turnover.py` → `model/queue_turnover_v5.json`,
+production queue, v5 OOF). As members get adopted, 5.9% of slots free
+up by day 7 (178 of 2,999) and a further 15.3% by day 30 (460).
+Refilling freed slots from the highest-scored non-queue listings
+still waiting is high-quality: day-7 refills really waited 100+ days
+50.6% of the time and day-30 refills 58.7%, versus a 28.0% base rate.
+Cumulative capture of the 100+-day pool rises from 44.0% for a frozen
+queue to 46.1% after the day-7 refill and 52.6% after day 30, at a
+processing workload of 1.2 and 3.1 refills per 100 original listings.
+(The day-90 checkpoint is reported in the JSON but is near-tautological
+— anything still waiting at day 90 is by construction a 100+-day pet —
+so the operating claim rests on days 7 and 30.) Product consequence:
+a weekly queue refresh is part of the cadence, next to the day-30
+second look; a queue computed once at listing time would strand a
+sixth of its slots on pets already adopted within the month.
+Historical associations on out-of-fold scores; refresh is operating
+policy, not a claim that exposure shortens waits.

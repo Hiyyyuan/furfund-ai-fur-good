@@ -46,10 +46,9 @@ dialogs, reduced-motion support.
 
 ## Who pays, and how money reaches shelters
 
-Donors pay by card/FPX/GrabPay (Stripe Malaysia pricing in our costing).
-Funds are held against the pet's itemised need and released to the
-verified shelter/rescuer against receipts, with the update shown to
-donors — the trust mechanism. Checkout defaults to pooling any remainder on early adoption: an earmarked RM250 food grant historically strands 20.1% of spend, pooling 0%; monthly gifts stop at adoption. Fee sponsorship is an opt-in escrow add-on capped at RM100 (released only on adoption): 83.5% of queue listings are already free, and covering every queue fee costs ≈RM1,809 per 100 listings versus ≈RM35.6k of food — cheap, but it only touches the 16.5% charging a fee (`notebook/adoption_fee.py`). 56.0% of 100+-day pets start outside the queue, so non-queue listings still waiting at day 30 get a second look: promoting the highest-scored quarter (8.4 per 100 listings) is 60.2% precise and recovers 32.4% of missed long-wait pets. At the queue edge the cutoff is soft — within ±0.02 of it, just-inside pets lagged 70.8% vs 73.4% just outside — so that band rotates on donor choice, shelter need, and days waiting. Shelters pay nothing to list.
+Donors pay by card/FPX/GrabPay.
+Funds are held against the pet's itemised need and released against
+receipts, with updates shown to donors. Checkout defaults to pooling any remainder on early adoption: an earmarked RM250 food grant historically strands 20.1% of spend, pooling 0%; monthly gifts stop at adoption. Fee sponsorship is an opt-in escrow add-on capped at RM100: 83.5% of queue listings are already free, and covering every queue fee costs ≈RM1,809 per 100 listings versus ≈RM35.6k of food (`notebook/adoption_fee.py`). Slots also recycle — 15.3% free up by day 30 as members are adopted, and refilling from the highest-scored still-waiting listings lifts 100+-day capture 44.0% → 52.6% (refills waited 100+ days 58.7% vs a 28.0% base rate), so the queue refreshes weekly. Non-queue listings still waiting at day 30 get a second look: promoting the highest-scored quarter (8.4 per 100 listings) is 60.2% precise and recovers 32.4% of missed long-wait pets. At the queue edge the cutoff is soft (±0.02 band: 70.8% vs 73.4% lag), so that band rotates on donor choice, shelter need, and days waiting. Shelters pay nothing to list.
 
 ## The model, honestly validated
 
