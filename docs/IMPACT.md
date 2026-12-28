@@ -329,3 +329,26 @@ second look; a queue computed once at listing time would strand a
 sixth of its slots on pets already adopted within the month.
 Historical associations on out-of-fold scores; refresh is operating
 policy, not a claim that exposure shortens waits.
+
+## Ensemble disagreement: a review flag, never a demotion
+
+The v5 score averages four gradient-boosted members; their spread is a
+free uncertainty signal (`notebook/ensemble_disagreement.py` →
+`model/ensemble_disagreement_v5.json`, production queue, v5 OOF).
+Disagreement (SD across HGB/LGB/XGB/Cat; mean 0.026) predicts weaker
+ranking, not miscalibration: across disagreement quintiles AUC falls
+0.770 → 0.766 → 0.744 → 0.734 → 0.709 and Brier worsens
+0.195 → 0.217, while the lag rate tracks the mean prediction in
+every quintile (49–51% both). Inside the queue, the
+most-disagreed fifth (600 listings, SD ≥ 0.032) is still 78.3%
+precise with 55.5% waiting 100+ days, versus 80.2% / 63.1% for the
+rest. Demoting that fifth for the next-best same-species listings
+makes the queue worse, not safer: precision 79.9% → 78.3% and
+100+-day capture 44.0% → 42.6% (refills only 70.5% precise).
+Product consequence: disagreement never re-ranks. The top decile
+(SD ≥ 0.044; 10 per 100 listings, 205 listings = 6.8% of the
+queue) gets a human second look at listing quality — photos,
+description, care status — because that is where the model is
+least sure which pet it is looking at, while the score itself stays
+calibrated enough to keep its place. Historical OOF associations;
+the review is operating policy, not a claim it changes outcomes.
