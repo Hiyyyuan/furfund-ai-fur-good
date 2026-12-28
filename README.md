@@ -117,6 +117,8 @@ notebook/subgroup_audit.py   Coat/breed/language subgroup allocation audit
 model/subgroup_audit_v5.json Subgroup calibration + queue reach numbers
 notebook/adoption_fee.py    Adoption-fee sponsorship pricing for the queue
 model/adoption_fee_v5.json  Fee shares, band lag rates, sponsorship caps
+notebook/queue_turnover.py  Queue slot recycling + refresh cadence
+model/queue_turnover_v5.json  Freed slots, refill quality, capture
 docs/WRITEUP.md             Kaggle writeup draft (<=1,500 words)
 docs/DEMO_VIDEO.md          <=3-minute demo video script + shot list
 ```
