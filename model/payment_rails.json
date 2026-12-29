@@ -1,0 +1,156 @@
+{
+  "rates_checked": "2026-12-29",
+  "sources": {
+    "stripe": "https://stripe.com/en-my/payments/pricing",
+    "billplz": "https://main.billplz.com/pricing"
+  },
+  "tiers_rm": [
+    20,
+    50,
+    120,
+    250
+  ],
+  "fee_rm": {
+    "stripe_card_fpx": {
+      "20": 1.6,
+      "50": 2.5,
+      "120": 4.6,
+      "250": 8.5
+    },
+    "stripe_grabpay": {
+      "20": 0.6,
+      "50": 1.5,
+      "120": 3.6,
+      "250": 7.5
+    },
+    "billplz_fpx": {
+      "20": 1.25,
+      "50": 1.25,
+      "120": 1.25,
+      "250": 1.25
+    },
+    "billplz_card": {
+      "20": 0.36,
+      "50": 0.9,
+      "120": 2.16,
+      "250": 4.5
+    },
+    "billplz_wallet": {
+      "20": 0.3,
+      "50": 0.75,
+      "120": 1.8,
+      "250": 3.75
+    },
+    "paypal_domestic": {
+      "20": 2.78,
+      "50": 3.95,
+      "120": 6.68,
+      "250": 11.75
+    }
+  },
+  "net_rm": {
+    "stripe_card_fpx": {
+      "20": 18.4,
+      "50": 47.5,
+      "120": 115.4,
+      "250": 241.5
+    },
+    "stripe_grabpay": {
+      "20": 19.4,
+      "50": 48.5,
+      "120": 116.4,
+      "250": 242.5
+    },
+    "billplz_fpx": {
+      "20": 18.75,
+      "50": 48.75,
+      "120": 118.75,
+      "250": 248.75
+    },
+    "billplz_card": {
+      "20": 19.64,
+      "50": 49.1,
+      "120": 117.84,
+      "250": 245.5
+    },
+    "billplz_wallet": {
+      "20": 19.7,
+      "50": 49.25,
+      "120": 118.2,
+      "250": 246.25
+    },
+    "paypal_domestic": {
+      "20": 17.22,
+      "50": 46.05,
+      "120": 113.32,
+      "250": 238.25
+    }
+  },
+  "cheapest_rail_by_tier": {
+    "20": "billplz_wallet",
+    "50": "billplz_wallet",
+    "120": "billplz_fpx",
+    "250": "billplz_fpx"
+  },
+  "billplz_fpx_vs_wallet_crossover_rm": 83.33,
+  "billplz_fpx_vs_card_crossover_rm": 69.44,
+  "scenario_100_donors_x_rm50": {
+    "stripe_card_fpx": {
+      "gross_rm": 5000,
+      "fees_rm": 250.0,
+      "net_rm": 4750.0
+    },
+    "stripe_grabpay": {
+      "gross_rm": 5000,
+      "fees_rm": 150.0,
+      "net_rm": 4850.0
+    },
+    "billplz_fpx": {
+      "gross_rm": 5000,
+      "fees_rm": 125.0,
+      "net_rm": 4875.0
+    },
+    "billplz_card": {
+      "gross_rm": 5000,
+      "fees_rm": 90.0,
+      "net_rm": 4910.0
+    },
+    "billplz_wallet": {
+      "gross_rm": 5000,
+      "fees_rm": 75.0,
+      "net_rm": 4925.0
+    },
+    "paypal_domestic": {
+      "gross_rm": 5000,
+      "fees_rm": 395.0,
+      "net_rm": 4605.0
+    }
+  },
+  "base_scenario_per_1000_mau": {
+    "stripe_card_fpx": {
+      "gross_rm": 250,
+      "net_rm": 237.5
+    },
+    "stripe_grabpay": {
+      "gross_rm": 250,
+      "net_rm": 242.5
+    },
+    "billplz_fpx": {
+      "gross_rm": 250,
+      "net_rm": 243.75
+    },
+    "billplz_card": {
+      "gross_rm": 250,
+      "net_rm": 245.5
+    },
+    "billplz_wallet": {
+      "gross_rm": 250,
+      "net_rm": 246.25
+    },
+    "paypal_domestic": {
+      "gross_rm": 250,
+      "net_rm": 230.25
+    }
+  },
+  "note": "Published standard rates checked 2026-12-29; negotiated or nonprofit rates may differ. One-time rails only; monthly giving stays on card rails. Fee display in checkout is a transparency feature, not a surcharge on the donor."
+}
