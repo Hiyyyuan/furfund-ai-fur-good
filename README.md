@@ -121,6 +121,8 @@ notebook/queue_turnover.py  Queue slot recycling + refresh cadence
 model/queue_turnover_v5.json  Freed slots, refill quality, capture
 notebook/ensemble_disagreement.py  Member-spread review flag (no demotion)
 model/ensemble_disagreement_v5.json  Quintile AUC, demotion simulation
+notebook/payment_rails.py    Local payment-rail fee comparison (MY rates)
+model/payment_rails.json     Net per tier/rail, FPX crossover, scenarios
 docs/WRITEUP.md             Kaggle writeup draft (<=1,500 words)
 docs/DEMO_VIDEO.md          <=3-minute demo video script + shot list
 ```
