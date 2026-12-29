@@ -8,8 +8,7 @@
 # FurFund — the pets waiting longest, funded first
 
 Kittens and puppies are adopted in days; older animals wait months,
-draining shelter budgets, while donors give to the best story, not
-the greatest need. FurFund's model, trained on 14,993 real listings,
+while donors give to the best story, not the greatest need. FurFund's model, trained on 14,993 real listings,
 predicts which animals wait 31+ days, surfaces them first, and turns
 their needs into small, itemised donations.
 
@@ -19,18 +18,17 @@ their needs into small, itemised donations.
 
 ## The problem in the data
 
-Only 2.7% of pets are adopted the same day; 49.7% wait 31+ days
-(28.0% still waiting after 100 days). The wait is not random.
-Pets listed without a photo lag at 72.4%, versus 49.2% with a photo. Dogs
-lag more than cats (53.7% vs 45.1%). Age is the strongest signal.
+Only 2.7% are adopted the same day; 49.7% wait 31+ days (28.0%
+after 100 days). No-photo listings lag at 72.4% versus 49.2% with a
+photo; dogs lag more than cats (53.7% vs 45.1%); age is strongest.
 
 ## What we built
 
 1. **Lag-risk triage.** Each listing gets a calibrated probability of
    waiting 31+ days; the donor feed ranks by it, longest-waiting first.
-2. **Concrete donation tiers.** Shelters confirm a real, itemised need per
+2. **Concrete donation tiers.** Shelters confirm an itemised need per
    pet (RM 20 food/week, RM 50 food/month, RM 120 vaccination + deworming,
-   RM 250 neutering/vet). Donors fund a named need, not a general pool.
+   RM 250 neutering/vet) — a named need, not a general pool.
 3. **AI story assistant.** Drafts a warm adoption story (English/Bahasa Melayu/中文, three variants, one-tap
    copy) from real fields — rule-based in-browser, no API key exposed;
    production uses a server-side LLM.
@@ -40,20 +38,19 @@ lag more than cats (53.7% vs 45.1%). Age is the strongest signal.
    fixable gaps before fundraising — listings scoring 0–1 lagged at
    71.0% versus 48.3% at 4/4, standardised for species and age mix.
    
-Demo: 16 test pets, illustrative progress; donors can search, sort,
-share one pet, and see a receipt ledger. WCAG-AA contrast, labelled
-dialogs, reduced-motion support.
+Demo: 16 test pets, illustrative progress; search, sort, share,
+receipt ledger, WCAG-AA contrast.
 
 ## Who pays, and how money reaches shelters
 
-Donors pay by card/FPX/GrabPay.
+Donors pay by local e-wallet/DuitNow QR, FPX, or card.
 Funds are held against the pet's itemised need and released against
 receipts, with updates shown to donors. Checkout defaults to pooling any remainder on early adoption: an earmarked RM250 food grant historically strands 20.1% of spend, pooling 0%; monthly gifts stop at adoption. Fee sponsorship is an opt-in escrow add-on capped at RM100: 83.5% of queue listings are already free, and covering every queue fee costs ≈RM1,809 per 100 listings versus ≈RM35.6k of food (`notebook/adoption_fee.py`). Slots also recycle — 15.3% free up by day 30 as members are adopted, and refilling from the highest-scored still-waiting listings lifts 100+-day capture 44.0% → 52.6% (refills waited 100+ days 58.7% vs a 28.0% base rate), so the queue refreshes weekly. Non-queue listings still waiting at day 30 get a second look: promoting the highest-scored quarter (8.4 per 100 listings) is 60.2% precise and recovers 32.4% of missed long-wait pets. At the queue edge the cutoff is soft (±0.02 band: 70.8% vs 73.4% lag), so that band rotates on donor choice, shelter need, and days waiting. Shelters pay nothing to list.
 
 ## The model, honestly validated
 
-Target: binary lag risk, AdoptionSpeed ≥ 3 (31+ days; 49.7% positive).
-A calibrated probability ranks a feed better than the 5-class label.
+Target: binary lag risk, AdoptionSpeed ≥ 3 (31+ days; 49.7% positive) —
+a calibrated probability ranks a feed better than the 5-class label.
 
 Leakage controls: `PetID` is dropped; `RescuerID` is dropped (5,595
 rescuers in train, zero overlap with test — target-encoding it would leak
@@ -121,9 +118,12 @@ A static site with batch-scored listings makes infrastructure
 effectively free at launch: **≈ RM 0–21 per 1,000 monthly active
 users** (hosting, images and story generation fit published free tiers;
 RM 21 is an optional paid tier). The real cost is payment processing:
-Stripe Malaysia charges 3% + RM 1.00, i.e. RM 2.50 (5.0%) on a RM 50
-gift. Conservatively assuming 0.5% of monthly users donate RM 50,
-1,000 users raise RM 250 gross, RM 237.50 after fees — covering
+international card rails charge 3% + RM 1.00 (RM 2.50 on a RM 50 gift),
+but published local rails are cheaper — e-wallet/DuitNow QR 1.5% nets
+RM 49.25, FPX RM 1.25 flat wins above ≈RM 83 — so checkout defaults
+local and shows fee + net upfront (`notebook/payment_rails.py`).
+Conservatively assuming 0.5% of monthly users donate RM 50, 1,000
+users raise RM 250 gross, RM 237.50 after card-rail fees — covering
 infrastructure ten times over. Break-even: under one donor per 1,000
 users. Full model: `docs/COST.md`.
 

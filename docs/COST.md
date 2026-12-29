@@ -51,15 +51,24 @@ infrastructure cost falls with scale; it never rises above the launch figure.
 | Stripe international card | +1%, +2% more if currency conversion **[S4]** | — | RM 3.00–4.00 | — |
 | PayPal domestic commercial | 3.90% + RM 2.00 **[S5]** | RM 2.78 (13.9%) | RM 3.95 (7.9%) | RM 6.68 (5.6%) |
 | PayPal international | 4.40% + fixed fee **[S5]** | — | ≥ RM 4.20 | — |
+| Billplz Wallet (DuitNow QR / e-wallets) | 1.5% **[S9]** | RM 0.30 | RM 0.75 | RM 1.80 |
+| Billplz MYR card | 1.8% **[S9]** | RM 0.36 | RM 0.90 | RM 2.16 |
+| Billplz FPX (B2C, flat) | RM 1.25 **[S9]** | RM 1.25 | RM 1.25 | RM 1.25 |
 
 Implications we will state in the writeup:
 - Default to Stripe (cheaper than PayPal at every tier); keep PayPal only if
   donor demand justifies ~3 extra points of fee.
 - The fixed RM 1 punishes micro-gifts: RM 20 loses 8%. Mitigations: default
   tier RM 50, optional "cover the fee" checkbox, GrabPay (no fixed fee).
-- Local gateways can be cheaper (e.g. published 1.2% + RM 1 cards, 1.2%
-  DuitNow QR, RM 2.50 flat FPX **[S6]**) — an optimisation to verify at
-  launch, not assumed in the numbers below.
+- Local rails verified 2026-12-29 (`notebook/payment_rails.py`): Billplz
+  Basic (free plan) wallet/DuitNow QR 1.5%, MYR card 1.8%, FPX RM 1.25
+  flat **[S9]** — a RM 50 gift nets RM 49.25 / RM 49.10 / RM 48.75 versus
+  RM 47.50 on Stripe card/FPX; 100 × RM 50 gifts keep RM 175 more via
+  wallet. Flat FPX beats the wallet percentage above ≈RM 83
+  (1.25 / 1.5%), so checkout defaults to local rails, shows fee + net
+  before paying, and steers larger gifts to FPX. Monthly giving stays
+  on card rails (FPX/wallet are one-time redirects); the scenario table
+  below stays on Stripe fees as the conservative bound.
 - Disputes cost RM 90 each on Stripe **[S4]**; excluded from the model
   (donations have low dispute rates — **[A]**, monitor in production).
 
@@ -135,6 +144,7 @@ one-off target. Reproducible in `notebook/recurring_giving.py`
 - **[S3]** Small-model LLM list price US$0.15 in / US$0.60 out per 1M tokens (GPT-4o mini, OpenAI pricing page as tracked 2026-12-13/16; model deprecated 2027-01-14, successor pricing similar order — recheck at launch): https://neurogenesys.ai/tools/llm-pricing/gpt-4o-mini
 - **[S4]** Stripe Malaysia pricing — domestic cards & FPX 3% + RM 1.00, GrabPay 3%, international +1%, currency conversion +2%, dispute RM 90, Billing 0.7%, no setup/monthly fee: https://stripe.com/en-my/payments/pricing (crawled 2026-12-14; corroborated by guides checked Oct–Nov 2026).
 - **[S5]** PayPal merchant fees (Malaysia) — domestic commercial 3.90% + RM 2.00 fixed (MYR), international 4.40% + fixed fee. Official fee sheet updated 2026-05-28: https://www.paypalobjects.com/marketing/ua/pdf/row/row-en-merchant-fees-may-28-2026.pdf
+- **[S9]** Billplz pricing (Basic free plan) — FPX B2C RM 1.25 flat, MYR card 1.8%, Wallet (DuitNow QR / Touch 'n Go / GrabPay / ShopeePay / Boost) 1.5%, FPX next-business-day payout: https://main.billplz.com/pricing (read 2026-12-29; Stripe rates re-read same day at [S4]).
 - **[S6]** HitPay Malaysia published rates (1.2% + RM 1 cards, DuitNow QR 1.2%, FPX RM 2.50 flat), checked 2026-10-23: https://hitpayapp.com/my/stripe-alternative
 - **[S7]** M+R Benchmarks 2026 (2025 data, ~180 nonprofits) — ~1.6% of website visitors donate, donation-page conversion ~11% desktop / ~8% mobile, monthly gifts ~27% of online revenue: https://goodcircles.org/resources/marketing/nonprofit-marketing-benchmarks/ (verified 2026-06-16).
 - **[S8]** M+R Benchmarks 2026 gift sizes — average one-time online gift US$139 all sectors, US$66 wildlife/animal welfare; monthly US$28 / US$20: https://givepilotdonation.com/industry-reports/nonprofit-fundraising-statistics (figures read 2026-11-16).
