@@ -39,7 +39,8 @@ photo; dogs lag more than cats (53.7% vs 45.1%); age is strongest.
    71.0% versus 48.3% at 4/4, standardised for species and age mix.
    
 Demo: 16 test pets, illustrative progress; search, sort, share,
-receipt ledger, WCAG-AA contrast.
+printable A4 posters for vet clinics and community boards that carry
+each pet's deep link offline, receipt ledger, WCAG-AA contrast.
 
 ## Who pays, and how money reaches shelters
 
@@ -78,13 +79,13 @@ to 0.673 (simple-mean ensemble also 0.746). Slice AUCs: dogs 0.757,
 cats 0.724. We also report a weakness:
 pets without photos are still under-predicted (mean prediction 0.712
 vs actual lag rate 0.724),
-so we simulated the obvious fix: a no-photo uplift equal to the
+simulating the obvious fix: a no-photo uplift equal to the
 calibration gap (+0.013) changes 12 of 2,999 queue slots and reaches
 one more truly-lagging pet — negligible, because 216 of 341 no-photo
 pets already make the queue (`notebook/no_photo_uplift.py`). The
 checklist prompt to add a photo is the intervention that matters.
 
-Does the ranking pay off? On out-of-fold predictions, the top 20% by
+On out-of-fold predictions, the top 20% by
 lag-risk are 80.7% truly-lagging pets (base rate 49.7%, 1.62× lift) and
 contain 44.0% of all pets that waited 100+ days; the top 10% reach 87.0%
 precision. Funding that top quintile reaches 2,420 truly-lagging pets
@@ -115,14 +116,14 @@ The score only orders exposure; every pet stays listed.
 ## Cost per 1,000 active users
 
 A static site with batch-scored listings makes infrastructure
-effectively free at launch: **≈ RM 0–21 per 1,000 monthly active
+free at launch: **≈ RM 0–21 per 1,000 monthly active
 users** (hosting, images and story generation fit published free tiers;
 RM 21 is an optional paid tier). The real cost is payment processing:
 international card rails charge 3% + RM 1.00 (RM 2.50 on a RM 50 gift),
 but published local rails are cheaper — e-wallet/DuitNow QR 1.5% nets
 RM 49.25, FPX RM 1.25 flat wins above ≈RM 83 — so checkout defaults
 local and shows fee + net upfront (`notebook/payment_rails.py`).
-Conservatively assuming 0.5% of monthly users donate RM 50, 1,000
+Assuming 0.5% of monthly users donate RM 50, 1,000
 users raise RM 250 gross, RM 237.50 after card-rail fees — covering
 infrastructure ten times over. Break-even: under one donor per 1,000
 users. Full model: `docs/COST.md`.
@@ -134,4 +135,4 @@ Long-waiting pets get funded *before* boarding debt accumulates.
 Verification now scales with payout in the demo (receipt-gated at every tier): 78.0% of queue payees hold one slot and stay in a light phone + bank-name + receipt tier (≤RM250 cumulative), while ID and org-document checks land on the 3–5% holding 28–34% of slots (`notebook/verification_tiers.py`). Monthly giving, sized honestly: food for 100 queue listings
 burns ≈RM14.1k/month — 298 donors at RM50/month after fees — while our
 base scenario nets RM237.50 per 1,000 users, so audience, not
-infrastructure, is the binding constraint (`docs/COST.md`). Small honest loop: triage, fund, verify.
+infrastructure, is the binding constraint (`docs/COST.md`).
