@@ -39,8 +39,9 @@ photo; dogs lag more than cats (53.7% vs 45.1%); age is strongest.
    71.0% versus 48.3% at 4/4, standardised for species and age mix.
    
 Demo: 16 test pets, illustrative progress; search, sort, share,
-printable A4 posters for vet clinics and community boards that carry
-each pet's deep link offline, receipt ledger, WCAG-AA contrast.
+adopt/foster enquiries drafting rescuer messages (no personal
+data), printable A4 posters carrying deep links offline,
+receipt ledger, WCAG-AA contrast.
 
 ## Who pays, and how money reaches shelters
 
