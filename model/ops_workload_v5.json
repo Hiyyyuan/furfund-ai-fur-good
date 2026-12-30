@@ -1,0 +1,54 @@
+{
+  "policy": "production queue top20% (60/40 dog/cat + urgent bypass), v5 OOF",
+  "queue_precision": 0.7986,
+  "tasks_total_in_cohort": {
+    "checklist_gap_fix_all_listings": 6001,
+    "checklist_gap_fix_in_queue": 1370,
+    "urgent_bypass_verification": 34,
+    "disagreement_review_top_decile": 1500,
+    "disagreement_review_in_queue": 205,
+    "day30_second_look_promotions": 1265,
+    "queue_backfill_by_day30": 604
+  },
+  "tasks_per_100_listings": {
+    "checklist_gap_fix_all_listings": 40.03,
+    "checklist_gap_fix_in_queue": 9.14,
+    "urgent_bypass_verification": 0.23,
+    "disagreement_review_top_decile": 10.0,
+    "disagreement_review_in_queue": 1.37,
+    "day30_second_look_promotions": 8.44,
+    "queue_backfill_by_day30": 4.03
+  },
+  "human_review_tasks_per_100_listings": 14.06,
+  "unique_listings_touched_by_review_per_100": 14.03,
+  "share_listings_needing_no_review": 0.8597,
+  "review_hours_per_100_listings_assumed_minutes": {
+    "low": 0.69,
+    "base": 1.17,
+    "high": 2.16
+  },
+  "minutes_per_task_assumptions_base_low_high": {
+    "urgent_bypass_verification": [
+      10,
+      5,
+      20
+    ],
+    "disagreement_review_in_queue": [
+      10,
+      5,
+      15
+    ],
+    "day30_second_look_promotions": [
+      5,
+      3,
+      10
+    ],
+    "queue_backfill_by_day30": [
+      3,
+      2,
+      5
+    ]
+  },
+  "review_everything_comparison_hours_per_100_at_10min": 16.67,
+  "note": "Task counts measured on 14,993 historical listings; minutes per task are planning assumptions (base/low/high), not timed observations. Checklist fixes are rescuer-side nudges shown in the form, excluded from staff review hours. Backfill count = queue slots freed by day 30; weekly refresh batches them. Day-30 promotions use realised waits, so in production the same count is listings still listed at day 30."
+}
