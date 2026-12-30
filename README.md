@@ -123,6 +123,8 @@ notebook/ensemble_disagreement.py  Member-spread review flag (no demotion)
 model/ensemble_disagreement_v5.json  Quintile AUC, demotion simulation
 notebook/payment_rails.py    Local payment-rail fee comparison (MY rates)
 model/payment_rails.json     Net per tier/rail, FPX crossover, scenarios
+notebook/ops_workload.py     Human-review tasks per 100 listings
+model/ops_workload_v5.json   Review counts + assumed staff-hours
 docs/WRITEUP.md             Kaggle writeup draft (<=1,500 words)
 docs/DEMO_VIDEO.md          <=3-minute demo video script + shot list
 ```
