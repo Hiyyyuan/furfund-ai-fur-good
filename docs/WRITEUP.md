@@ -32,22 +32,20 @@ photo; dogs lag more than cats (53.7% vs 45.1%); age is strongest.
 3. **AI story assistant.** Drafts a warm adoption story (English/Bahasa Melayu/中文, three variants, one-tap
    copy) from real fields — rule-based in-browser, no API key exposed;
    production uses a server-side LLM.
-4. **Shelter dashboard + listing checklist.** Rescuers list a pet in under a minute; a distilled in-browser model scores it immediately (form fields only, CV AUC 0.653 — day-one feedback with reasons and a risk band with a next action — its 65%+ band really lagged 68.9% (50.3% waited 100+ days) versus 28.6% under 35%, while v5 ranks the queue), the
-   story assistant drafts its page, and a live 4-point checklist
+4. **Shelter dashboard + listing checklist.** Rescuers list a pet in under a minute; a distilled in-browser model scores it immediately (form fields only, CV AUC 0.653 — day-one feedback with reasons and a risk band with a next action — its 65%+ band really lagged 68.9% (50.3% waited 100+ days) versus 28.6% under 35%, while v5 ranks the queue), a live 4-point checklist
    (photo, 100+ character description, name, known care status) prompts
    fixable gaps before fundraising — listings scoring 0–1 lagged at
    71.0% versus 48.3% at 4/4, standardised for species and age mix.
    
 Demo: 16 test pets, illustrative progress; search, sort, share,
 adopt/foster enquiries drafting rescuer messages (no personal
-data), printable A4 posters carrying deep links offline,
-receipt ledger, WCAG-AA contrast.
+data), printable A4 posters,
+receipt ledger, saved my-listings with CSV export, WCAG-AA contrast.
 
 ## Who pays, and how money reaches shelters
 
 Donors pay by local e-wallet/DuitNow QR, FPX, or card.
-Funds are held against the pet's itemised need and released against
-receipts, with updates shown to donors. Checkout defaults to pooling any remainder on early adoption: an earmarked RM250 food grant historically strands 20.1% of spend, pooling 0%; monthly gifts stop at adoption. Fee sponsorship is an opt-in escrow add-on capped at RM100: 83.5% of queue listings are already free, and covering every queue fee costs ≈RM1,809 per 100 listings versus ≈RM35.6k of food (`notebook/adoption_fee.py`). Slots also recycle — 15.3% free up by day 30 as members are adopted, and refilling from the highest-scored still-waiting listings lifts 100+-day capture 44.0% → 52.6% (refills waited 100+ days 58.7% vs a 28.0% base rate), so the queue refreshes weekly. Non-queue listings still waiting at day 30 get a second look: promoting the highest-scored quarter (8.4 per 100 listings) is 60.2% precise and recovers 32.4% of missed long-wait pets. At the queue edge the cutoff is soft (±0.02 band: 70.8% vs 73.4% lag), so that band rotates on donor choice, shelter need, and days waiting. Shelters pay nothing to list.
+Funds are held against the pet's itemised need, released against receipts. Checkout defaults to pooling any remainder on early adoption: an earmarked RM250 food grant historically strands 20.1% of spend, pooling 0%; monthly gifts stop at adoption. Fee sponsorship is an opt-in escrow add-on capped at RM100: 83.5% of queue listings are already free, and covering every queue fee costs ≈RM1,809 per 100 listings versus ≈RM35.6k of food (`notebook/adoption_fee.py`). Slots also recycle — 15.3% free up by day 30 as members are adopted, and refilling from the highest-scored still-waiting listings lifts 100+-day capture 44.0% → 52.6% so the queue refreshes weekly. Non-queue listings still waiting at day 30 get a second look: promoting the highest-scored quarter (8.4 per 100 listings) is 60.2% precise and recovers 32.4% of missed long-wait pets. At the queue edge the cutoff is soft (±0.02 band: 70.8% vs 73.4% lag), so that band rotates on donor choice, shelter need, and days waiting. Shelters pay nothing to list. Human review is bounded too: ≈14 tasks per 100 listings (86% need none), ≈1.2 assumed staff-hours versus 16.7 to review everything (`notebook/ops_workload.py`).
 
 ## The model, honestly validated
 

@@ -352,3 +352,22 @@ description, care status — because that is where the model is
 least sure which pet it is looking at, while the score itself stays
 calibrated enough to keep its place. Historical OOF associations;
 the review is operating policy, not a claim it changes outcomes.
+
+## Operating workload: review only where it matters
+
+Every adopted policy creates a human task somewhere, so
+`notebook/ops_workload.py` counts them per 100 listings entering the
+system (production queue, v5 OOF; task counts measured on 14,993
+historical listings, minutes per task are labelled planning
+assumptions). Urgent-bypass verification 0.2, in-queue
+model-disagreement review 1.4, day-30 second-look promotions 8.4 and
+queue backfill by day 30 4.0 total ≈14.1 review tasks touching 14.0
+unique listings per 100 — 86.0% of listings need no human review.
+At base assumptions (10/10/5/3 minutes) that is ≈1.17 staff-hours
+per 100 listings (low–high range 0.69–2.16), versus 16.7 hours to
+review everything at 10 minutes each. Checklist gaps (40.0 per 100
+listings, 9.1 of them in-queue) are rescuer-side nudges in the form,
+excluded from staff hours. Product consequence: the shelter
+dashboard keeps a persistent "My listings" list (browser-local in
+the demo, CSV-exportable) so the small review queue has somewhere
+to live between visits.
