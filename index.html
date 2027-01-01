@@ -130,6 +130,15 @@ input,select,textarea{width:100%;padding:13px 16px;border:1px solid #e5e5ea;bord
 <p class="muted">Lag-risk is the predicted chance of waiting 31+ days. Comparing helps you choose where a gift goes first — every saved pet stays listed either way.</p>
 <button class="btn ghost" style="width:100%" onclick="closeCompare()">Close</button></dialog>
 
+<dialog id="gdlg" aria-labelledby="gTitle"><div class="row"><h2 id="gTitle" style="margin:0">Split a gift</h2><span class="tag">one checkout</span></div>
+<p class="muted">One gift, shared across your saved pets in proportion to what each still needs × its lag-risk — capped at each pet's remaining goal so nobody is over-funded, and any leftover pools to the next fund-first pet. A single checkout also pays the payment fee once, not per pet.</p>
+<div class="seg" role="group" aria-label="Gift amount presets"><button type="button" id="gAmt50" onclick="setSplitAmt(50)">RM 50</button><button type="button" id="gAmt100" class="on" aria-pressed="true" onclick="setSplitAmt(100)">RM 100</button><button type="button" id="gAmt250" onclick="setSplitAmt(250)">RM 250</button></div>
+<label style="display:block;margin-top:12px">Or your own amount (RM)<input id="gAmt" type="number" min="1" step="1" value="100" oninput="renderSplit()"></label>
+<div id="gBody" aria-live="polite"></div>
+<p class="muted" id="gMsg" aria-live="polite" style="text-align:center"></p>
+<button class="btn" style="width:100%" onclick="copySplit()">Copy split plan</button>
+<p style="margin:10px 0 0"><button class="btn ghost" style="width:100%" onclick="closeSplit()">Close</button></p></dialog>
+
 <dialog id="pdlg" aria-labelledby="pTitle"><div class="poster" id="posterBody"></div>
 <div class="poster-actions no-print"><button type="button" class="btn" id="posterPrint" onclick="printPoster()">Print / Save as PDF</button> <button type="button" class="btn ghost" onclick="copyPosterLink()">Copy link</button> <button type="button" class="btn ghost" aria-label="Close poster" onclick="closePoster()">Close</button> <span class="muted" id="pMsg" aria-live="polite"></span></div></dialog>
 
@@ -185,7 +194,7 @@ function setFreq(f){freq=f;document.getElementById('freqOnce').classList.toggle(
 let SAVED=[];try{SAVED=JSON.parse(localStorage.getItem('furfund-saved-v1')||'[]');if(!Array.isArray(SAVED))SAVED=[];}catch(e){SAVED=[];}
 function toggleSave(i){const n=PETS[i].name;const k=SAVED.indexOf(n);if(k>=0)SAVED.splice(k,1);else SAVED.push(n);try{localStorage.setItem('furfund-saved-v1',JSON.stringify(SAVED));}catch(e){}render();}
 function savedPets(){return SAVED.map(n=>PETS.find(p=>p.name===n)).filter(Boolean);}
-function updateCompareBar(){const el=document.getElementById('compareBar');if(!el)return;const n=savedPets().length;el.innerHTML=n>=2?'<p style="margin:14px 0 0"><button type="button" class="btn" onclick="openCompare()">Compare '+n+' saved pets</button> <span class="muted">Side by side: lag-risk, need, and how much is left to raise.</span></p>':(n===1?'<p class="muted" style="margin:14px 0 0">Save one more pet to compare your shortlist side by side.</p>':'');}
+function updateCompareBar(){const el=document.getElementById('compareBar');if(!el)return;const n=savedPets().length;el.innerHTML=n>=2?'<p style="margin:14px 0 0;display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button type="button" class="btn" onclick="openCompare()">Compare '+n+' saved pets</button> <button type="button" class="btn ghost" onclick="openSplit()">Split a gift across '+n+' saved pets</button> <span class="muted">Side by side, or one gift shared by need and lag-risk.</span></p>':(n===1?'<p class="muted" style="margin:14px 0 0">Save one more pet to compare your shortlist side by side.</p>':'');}
 let compareReturnFocus=null;
 function openCompare(){const list=savedPets();if(list.length<2)return;compareReturnFocus=document.activeElement;
  const hi=list.reduce((a,b)=>b.risk>a.risk?b:a,list[0]);const close=list.reduce((a,b)=>(b.goal-b.raised)<(a.goal-a.raised)?b:a,list[0]);
@@ -195,6 +204,30 @@ function openCompare(){const list=savedPets();if(list.length<2)return;compareRet
  const d=document.getElementById('cdlg');if(!d.open)d.showModal();}
 function closeCompare(){const d=document.getElementById('cdlg');if(d.open)d.close();}
 function fundFromCompare(i){closeCompare();openDonate(i);}
+let splitReturnFocus=null;
+function splitGift(amount,list){const totalCap=list.reduce((a,p)=>a+Math.max(0,p.goal-p.raised),0);let budget=Math.min(Math.max(0,Math.floor(amount)||0),totalCap);const alloc=list.map(()=>0);let active=list.map((p,i)=>i).filter(i=>list[i].goal-list[i].raised>0);
+ while(budget>0&&active.length){const wsum=active.reduce((a,i)=>a+Math.max(0,list[i].goal-list[i].raised-alloc[i])*Math.max(list[i].risk,0.01),0);if(wsum<=0)break;let spent=0;const shares=active.map(i=>{const cap=list[i].goal-list[i].raised-alloc[i];const raw=budget*(cap*Math.max(list[i].risk,0.01))/wsum;return{i,cap,raw};});
+  let capped=false;shares.forEach(sh=>{if(sh.raw>=sh.cap){alloc[sh.i]+=sh.cap;spent+=sh.cap;capped=true;}});
+  if(capped){budget-=spent;active=active.filter(i=>alloc[i]<list[i].goal-list[i].raised);continue;}
+  const floors=shares.map(sh=>({i:sh.i,amt:Math.floor(sh.raw),frac:sh.raw-Math.floor(sh.raw)}));floors.forEach(f=>{alloc[f.i]+=f.amt;spent+=f.amt;});
+  let rest=budget-spent;floors.sort((a,b)=>b.frac-a.frac);for(const f of floors){if(rest<=0)break;if(alloc[f.i]<list[f.i].goal-list[f.i].raised){alloc[f.i]++;rest--;}}
+  budget=rest;active=active.filter(i=>alloc[i]<list[i].goal-list[i].raised);if(rest>0&&!active.length)break;if(rest===0)break;}
+ return{alloc,pool:Math.max(0,(Math.floor(amount)||0)-alloc.reduce((a,b)=>a+b,0))};}
+function setSplitAmt(v){document.getElementById('gAmt').value=v;[50,100,250].forEach(x=>{const b=document.getElementById('gAmt'+x);b.classList.toggle('on',x===v);b.setAttribute('aria-pressed',x===v);});renderSplit();}
+function renderSplit(){const list=savedPets();const amt=parseFloat(document.getElementById('gAmt').value);const body=document.getElementById('gBody');
+ if(list.length<2){body.innerHTML='<p class="muted">Save at least two pets first.</p>';return;}
+ if(!(amt>=1)){body.innerHTML='<p class="muted">Enter an amount of RM 1 or more.</p>';return;}
+ const r=splitGift(amt,list);const fee=Math.round(amt*0.015*100)/100;
+ body.innerHTML=list.map((p,i)=>{const left=Math.max(0,p.goal-p.raised);const pct=left?Math.round(r.alloc[i]/left*100):100;return '<div class="row" style="padding:10px 0;border-top:1px solid #eee"><div><b>'+esc(p.name)+'</b> <span class="muted">'+Math.round(p.risk*100)+'% lag-risk · RM '+left+' still to raise</span><div class="bar" style="margin-top:6px;min-width:180px" role="img" aria-label="Covers '+pct+' percent of what '+esc(p.name)+' still needs"><i style="width:'+pct+'%"></i></div></div><div style="text-align:right"><b>RM '+r.alloc[i]+'</b><br><span class="muted">covers '+pct+'% of remaining</span></div></div>';}).join('')
+ +'<p style="margin:14px 0 0"><b>Total RM '+Math.floor(amt)+'</b> <span class="muted">· one e-wallet checkout fee ≈RM '+fee.toFixed(2)+' (1.5%, paid once)'+(r.pool>0?' · RM '+r.pool+' pools to the next fund-first pet (saved goals already covered)':'')+'</span></p>';}
+function openSplit(){if(savedPets().length<2)return;splitReturnFocus=document.activeElement;document.getElementById('gMsg').textContent='';renderSplit();const d=document.getElementById('gdlg');if(!d.open)d.showModal();}
+function closeSplit(){const d=document.getElementById('gdlg');if(d.open)d.close();}
+function copySplit(){const list=savedPets();const amt=parseFloat(document.getElementById('gAmt').value);if(list.length<2||!(amt>=1))return;const r=splitGift(amt,list);
+ const txt='FurFund split gift — RM '+Math.floor(amt)+' across '+list.length+' saved pets:\n'+list.map((p,i)=>'• '+p.name+': RM '+r.alloc[i]+' ('+Math.round(p.risk*100)+'% lag-risk, '+p.need+')').join('\n')+(r.pool>0?'\n• Pooled to next fund-first pet: RM '+r.pool:'')+'\n'+location.origin+location.pathname+'#pets';
+ const done=function(){document.getElementById('gMsg').textContent='✓ Split plan copied — demo only, no payment taken.';};
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,function(){document.getElementById('gMsg').textContent=txt;});}else{document.getElementById('gMsg').textContent=txt;}}
+document.getElementById('gdlg').addEventListener('close',function(){if(splitReturnFocus&&splitReturnFocus.focus)splitReturnFocus.focus();});
+document.getElementById('gdlg').addEventListener('keydown',function(e){if(e.key==='Escape'){e.preventDefault();closeSplit();}});
 document.getElementById('cdlg').addEventListener('close',function(){if(compareReturnFocus&&compareReturnFocus.focus)compareReturnFocus.focus();});
 document.getElementById('cdlg').addEventListener('keydown',function(e){if(e.key==='Escape'){e.preventDefault();closeCompare();}});
 function render(){const f=document.getElementById('filter').value;const sf=document.getElementById('stateFilter').value;const q=(document.getElementById('search').value||'').trim().toLowerCase();const so=document.getElementById('sort').value;
