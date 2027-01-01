@@ -32,12 +32,12 @@ photo; dogs lag more than cats (53.7% vs 45.1%); age is strongest.
 3. **AI story assistant.** Drafts a warm adoption story (English/Bahasa Melayu/中文, three variants, one-tap
    copy) from real fields — rule-based in-browser, no API key exposed;
    production uses a server-side LLM.
-4. **Shelter dashboard + listing checklist.** Rescuers list a pet in under a minute; a distilled in-browser model scores it immediately (form fields only, CV AUC 0.653 — day-one feedback with reasons and a risk band with a next action — its 65%+ band really lagged 68.9% (50.3% waited 100+ days) versus 28.6% under 35%, while v5 ranks the queue), a live 4-point checklist
+4. **Shelter dashboard + listing checklist.** Rescuers list a pet in under a minute; a distilled in-browser model scores it immediately (form fields only, CV AUC 0.653 — day-one feedback with reasons and a risk band with a next action — its 65%+ band lagged 68.9% (50.3% waited 100+ days) versus 28.6% under 35%, while v5 ranks the queue), a live 4-point checklist
    (photo, 100+ character description, name, known care status) prompts
    fixable gaps before fundraising — listings scoring 0–1 lagged at
    71.0% versus 48.3% at 4/4, standardised for species and age mix.
    
-Demo: 16 test pets; search, sort, save + compare favourites, share,
+Demo: 16 test pets; search, sort, save, compare + split a gift across favourites, share,
 adopt/foster enquiries drafting rescuer messages (no personal
 data), printable A4 posters,
 receipt ledger, my-listings with CSV export, WCAG-AA contrast.
@@ -45,7 +45,7 @@ receipt ledger, my-listings with CSV export, WCAG-AA contrast.
 ## Who pays, and how money reaches shelters
 
 Donors pay by local e-wallet/DuitNow QR, FPX, or card.
-Funds are held against the pet's itemised need, released against receipts. Checkout defaults to pooling any remainder on early adoption: an earmarked RM250 food grant historically strands 20.1% of spend, pooling 0%; monthly gifts stop at adoption. Fee sponsorship is an opt-in escrow add-on capped at RM100: 83.5% of queue listings are already free, and covering every queue fee costs ≈RM1,809 per 100 listings versus ≈RM35.6k of food (`notebook/adoption_fee.py`). Slots also recycle — 15.3% free up by day 30 as members are adopted, and refilling from the highest-scored still-waiting listings lifts 100+-day capture 44.0% → 52.6% so the queue refreshes weekly. Non-queue listings still waiting at day 30 get a second look: promoting the highest-scored quarter (8.4 per 100 listings) is 60.2% precise and recovers 32.4% of missed long-wait pets. At the queue edge the cutoff is soft (±0.02 band: 70.8% vs 73.4% lag), so that band rotates on donor choice, shelter need, and days waiting. Shelters pay nothing to list. Human review is bounded too: ≈14 tasks per 100 listings (86% need none), ≈1.2 assumed staff-hours versus 16.7 to review everything (`notebook/ops_workload.py`).
+Funds are held against the pet's itemised need, released against receipts. Checkout defaults to pooling any remainder on early adoption: an earmarked RM250 food grant historically strands 20.1% of spend, pooling 0%; monthly gifts stop at adoption. Fee sponsorship is an opt-in escrow add-on capped at RM100: 83.5% of queue listings are already free, and covering every queue fee costs ≈RM1,809 per 100 listings versus ≈RM35.6k of food (`notebook/adoption_fee.py`). Slots recycle — 15.3% free up by day 30 as members are adopted, and refilling from the highest-scored still-waiting listings lifts 100+-day capture 44.0% → 52.6% so the queue refreshes weekly. Non-queue listings still waiting at day 30 get a second look: promoting the highest-scored quarter (8.4 per 100 listings) is 60.2% precise and recovers 32.4% of missed long-wait pets. At the queue edge the cutoff is soft (±0.02 band: 70.8% vs 73.4% lag), so that band rotates on donor choice, shelter need, and days waiting. Shelters pay nothing to list. Human review is bounded too: ≈14 tasks per 100 listings (86% need none), ≈1.2 assumed staff-hours versus 16.7 to review everything (`notebook/ops_workload.py`).
 
 ## The model, honestly validated
 
@@ -75,7 +75,7 @@ Same 5-fold CV (seed 42) throughout:
 Single-LightGBM ablation: tabular+text 0.728 → +photo-quality 0.733 →
 +photo embedding 0.737; multi-photo pooling lifts the embedding head
 to 0.673 (simple-mean ensemble also 0.746). Slice AUCs: dogs 0.757,
-cats 0.724. We also report a weakness:
+cats 0.724. We report a weakness:
 pets without photos are still under-predicted (mean prediction 0.712
 vs actual lag rate 0.724),
 simulating the obvious fix: a no-photo uplift equal to the
@@ -107,7 +107,7 @@ simulated on the same scores that costs 0.1 points of queue precision
 (80.0% → 79.9%) for 100% serious-injury coverage. Queue size is a budget knob: a tight top-10% queue is 85.7% precise,
 the default top-20% captures 44.0% of 100+-day pets at 79.9%, and
 widening 30% → 40% still adds 58.8 truly-lagging pets per 100 slots
-versus 49.7 at random. In shelter-days (100+-day pets floored at 100), the queue holds 32.1% of waiting days (mean 75.5 vs 47.1), 2.07× youngest-first; at RM20/week food that is ≈RM647k pointed at the longest waits. Priced at our tiers, 59.2% of queue listings have no confirmed vaccination/neutering gap; per 100 listings (163 animals) food over the realised wait is ≈RM35.6k versus ≈RM21.5k confirmed care, so tiers lead with food. The queue is not captured by large shelters: 2,999 slots across 1,655 rescuers (78.0% one slot; single-listing rescuers 29.1% at 82.3% precision); a 10-slot cap would cost 51 truly-lagging pets, so verification stays light for one-pet payees. Geography: Selangor + Kuala Lumpur are 83.8% of listings, 75.6% of slots; a state quota would cost 15 truly-lagging pets, so donors filter by state. Black-coated pets are calibrated within ~0.3 points (47.2% of slots, no coat quota); mixed/domestic breeds take 88.4% of slots at 80.4% precision; stories also come in Bahasa Melayu. Drift stress: heavy score noise (AUC 0.746 → 0.720) drops precision only 79.9% → 76.9% — no cliff; retrain around AUC 0.72. Ensemble disagreement is a review flag, never a demotion: ranking weakens as the four GBM members diverge (disagreement-quintile AUC 0.770 → 0.709) yet calibration holds, and swapping out the queue's most-disagreed fifth would cut precision 79.9% → 78.3% and 100+-day capture 44.0% → 42.6% — so the top decile (10 per 100 listings, 6.8% of the queue) gets a human listing-quality check instead (`notebook/ensemble_disagreement.py`).
+versus 49.7 at random. In shelter-days (100+-day pets floored at 100), the queue holds 32.1% of waiting days (mean 75.5 vs 47.1), 2.07× youngest-first; at RM20/week food that is ≈RM647k pointed at the longest waits. Priced at our tiers, 59.2% of queue listings have no confirmed vaccination/neutering gap; per 100 listings (163 animals) food over the realised wait is ≈RM35.6k versus ≈RM21.5k confirmed care, so tiers lead with food. The queue is not captured by large shelters: 2,999 slots across 1,655 rescuers (78.0% one slot; single-listing rescuers 29.1% at 82.3% precision); a 10-slot cap would cost 51 truly-lagging pets, so verification stays light for one-pet payees. Geography: Selangor + Kuala Lumpur are 83.8% of listings, 75.6% of slots; a state quota would cost 15 truly-lagging pets, so donors filter by state. Black-coated pets are calibrated within ~0.3 points (47.2% of slots, no coat quota); mixed/domestic breeds take 88.4% of slots at 80.4% precision; stories come in Bahasa Melayu. Drift stress: heavy score noise (AUC 0.746 → 0.720) drops precision only 79.9% → 76.9% — no cliff; retrain around AUC 0.72. Ensemble disagreement is a review flag, never a demotion: ranking weakens as the four GBM members diverge (disagreement-quintile AUC 0.770 → 0.709) yet calibration holds, and swapping out the queue's most-disagreed fifth would cut precision 79.9% → 78.3% and 100+-day capture 44.0% → 42.6% — so the top decile (10 per 100 listings, 6.8% of the queue) gets a human listing-quality check instead (`notebook/ensemble_disagreement.py`).
 
 
 The score only orders exposure; every pet stays listed.
