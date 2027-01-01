@@ -37,7 +37,7 @@ photo; dogs lag more than cats (53.7% vs 45.1%); age is strongest.
    fixable gaps before fundraising — listings scoring 0–1 lagged at
    71.0% versus 48.3% at 4/4, standardised for species and age mix.
    
-Demo: 16 test pets; search, sort, save favourites, share,
+Demo: 16 test pets; search, sort, save + compare favourites, share,
 adopt/foster enquiries drafting rescuer messages (no personal
 data), printable A4 posters,
 receipt ledger, my-listings with CSV export, WCAG-AA contrast.
