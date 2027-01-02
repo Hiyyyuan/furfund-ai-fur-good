@@ -31,6 +31,20 @@ input,select,textarea{width:100%;padding:13px 16px;border:1px solid #e5e5ea;bord
 .poster-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
 @page{size:A4;margin:12mm}
 @media print{body>*:not(#pdlg){display:none!important}#pdlg{position:static;max-width:none;width:auto;box-shadow:none;border-radius:0;padding:0;margin:0}#pdlg::backdrop{display:none}.no-print{display:none!important}.poster img{height:380px}}
+#ddlg{max-width:640px;max-height:92vh;overflow-y:auto}
+.details{background:#fff;border-radius:24px;padding:4px 2px}
+.details img{width:100%;height:300px;object-fit:cover;border-radius:20px;background:#e8e8ec}
+.details .eyebrow{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#5c5c62;margin:18px 0 6px}
+.details h2{font-size:40px;margin:0 0 8px;line-height:1.05}
+.details .dtrait{font-size:17px;line-height:1.55;color:#3a3a3f;margin:0 0 14px}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:14px 0}
+.dcell{background:#f5f5f7;border-radius:18px;padding:12px 14px}
+.dcell span{display:block;color:#5c5c62;font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;margin-bottom:4px}
+.dcell b{font-size:15px;line-height:1.4}
+.details .dneed{font-size:18px;font-weight:700;margin:14px 0 8px;line-height:1.4}
+.details .dlink{background:#f5f5f7;border-radius:16px;padding:14px 16px;margin:16px 0 6px;font-size:14px;line-height:1.55;word-break:break-all}
+.details .dlink b{display:block;margin-bottom:4px}
+.details-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
 #cdlg{max-width:860px}.cmpwrap{overflow-x:auto;margin-top:14px}.cmp{border-collapse:separate;border-spacing:0;width:100%;min-width:560px}.cmp th,.cmp td{text-align:left;vertical-align:top;padding:12px 14px;border-top:1px solid #eee;font-size:14px;line-height:1.45}.cmp thead th{border-top:0;background:#f5f5f7}.cmp thead th:first-child{border-radius:18px 0 0 18px}.cmp thead th:last-child{border-radius:0 18px 18px 0}.cmp img{width:100%;max-width:150px;height:96px;object-fit:cover;border-radius:14px;background:#e8e8ec;display:block;margin-bottom:8px}.cmp .best{font-weight:800}
 </style></head><body><a class="skip" href="#pets">Skip to pets needing funding</a><div class="wrap">
 <p class="tag">PetFinder.my · AI Fur Good</p>
@@ -142,6 +156,9 @@ input,select,textarea{width:100%;padding:13px 16px;border:1px solid #e5e5ea;bord
 <dialog id="pdlg" aria-labelledby="pTitle"><div class="poster" id="posterBody"></div>
 <div class="poster-actions no-print"><button type="button" class="btn" id="posterPrint" onclick="printPoster()">Print / Save as PDF</button> <button type="button" class="btn ghost" onclick="copyPosterLink()">Copy link</button> <button type="button" class="btn ghost" aria-label="Close poster" onclick="closePoster()">Close</button> <span class="muted" id="pMsg" aria-live="polite"></span></div></dialog>
 
+<dialog id="ddlg" aria-labelledby="detTitle" aria-label="Pet details"><div class="details" id="detailsBody"></div>
+<div class="details-actions"><button type="button" class="btn" id="detailsFund" onclick="detailAction('fund')">Fund</button> <button type="button" class="btn ghost" id="detailsAdopt" onclick="detailAction('adopt')">Adopt</button> <button type="button" class="btn ghost" id="detailsPoster" onclick="detailAction('poster')">Poster</button> <button type="button" class="btn ghost" id="detailsShare" onclick="detailAction('share')">Share</button> <button type="button" class="btn ghost" id="detailsClose" onclick="closeDetails()">Close</button></div></dialog>
+
 <dialog id="adlg" aria-labelledby="aTitle"><h2 id="aTitle" style="margin-top:0"></h2><p class="muted" id="aSub"></p>
 <p class="muted">Funding keeps a pet fed; a home ends the wait. This drafts a rescuer-ready enquiry from your answers — demo only, nothing is sent and no name, phone or address is asked for. In production it routes to the verified rescuer, who decides.</p>
 <div class="seg" role="group" aria-label="Enquiry type"><button type="button" id="aTypeAdopt" class="on" aria-pressed="true" onclick="setAdoptType('adopt')">Adopt</button><button type="button" id="aTypeFoster" aria-pressed="false" onclick="setAdoptType('foster')">Foster first</button></div>
@@ -243,7 +260,7 @@ function render(){const f=document.getElementById('filter').value;const sf=docum
  <div class="row" style="margin-top:14px"><b style="font-size:20px">${esc(p.name)}</b><span>${p.urgent?'<span class="tag hot">Urgent · bypass</span> ':''}<span class="tag ${p.risk>=.6?'hot':''}">lag-risk ${Math.round(p.risk*100)}%</span></span></div>
  <p class="muted">${p.type==1?'Dog':'Cat'} · ${p.age} mo${p.qty>1?' · '+p.qty+' animals':''}${p.breed?' · '+esc(p.breed):''}${p.state?' · '+esc(p.state):''}<br>${esc(p.need)}</p>
  <div class="bar" role="progressbar" aria-label="Fundraising progress for ${esc(p.name)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${p.raisedPct}"><i style="width:${p.raisedPct}%"></i></div>
- <div class="row" style="flex-wrap:wrap"><span class="muted">RM ${p.raised} of RM ${p.goal}</span><span style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end"><button class="btn ghost" aria-pressed="${SAVED.includes(p.name)}" aria-label="${SAVED.includes(p.name)?'Remove':'Save'} ${esc(p.name)} ${SAVED.includes(p.name)?'from':'to'} saved pets" onclick="toggleSave(${PETS.indexOf(p)})">${SAVED.includes(p.name)?'♥ Saved':'♡ Save'}</button> <button class="btn ghost" onclick="openStory(${PETS.indexOf(p)})">✨ AI story</button> <button class="btn ghost" onclick="sharePet(${PETS.indexOf(p)})">Share</button> <button class="btn ghost" aria-label="Printable poster for ${esc(p.name)}" onclick="openPoster(${PETS.indexOf(p)})">Poster</button> <button class="btn ghost" aria-label="Adopt or foster enquiry for ${esc(p.name)}" onclick="openAdopt(${PETS.indexOf(p)})">Adopt</button> <button class="btn" onclick="openDonate(${PETS.indexOf(p)})">Fund</button></span></div></article>`).join('')||'<p class="muted">No pets match these filters. <button type="button" class="btn ghost" onclick="resetFilters()">Show all pets</button></p>';updateCompareBar();}
+ <div class="row" style="flex-wrap:wrap"><span class="muted">RM ${p.raised} of RM ${p.goal}</span><span style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end"><button class="btn ghost" aria-pressed="${SAVED.includes(p.name)}" aria-label="${SAVED.includes(p.name)?'Remove':'Save'} ${esc(p.name)} ${SAVED.includes(p.name)?'from':'to'} saved pets" onclick="toggleSave(${PETS.indexOf(p)})">${SAVED.includes(p.name)?'♥ Saved':'♡ Save'}</button> <button class="btn ghost" aria-label="View details for ${esc(p.name)}" onclick="openDetails(${PETS.indexOf(p)})">Details</button> <button class="btn ghost" onclick="openStory(${PETS.indexOf(p)})">✨ AI story</button> <button class="btn ghost" onclick="sharePet(${PETS.indexOf(p)})">Share</button> <button class="btn ghost" aria-label="Printable poster for ${esc(p.name)}" onclick="openPoster(${PETS.indexOf(p)})">Poster</button> <button class="btn ghost" aria-label="Adopt or foster enquiry for ${esc(p.name)}" onclick="openAdopt(${PETS.indexOf(p)})">Adopt</button> <button class="btn" onclick="openDonate(${PETS.indexOf(p)})">Fund</button></span></div></article>`).join('')||'<p class="muted">No pets match these filters. <button type="button" class="btn ghost" onclick="resetFilters()">Show all pets</button></p>';updateCompareBar();}
 function resetFilters(){document.getElementById('filter').value='all';document.getElementById('stateFilter').value='all';document.getElementById('search').value='';document.getElementById('sort').value='risk';render();}
 function sharePet(i){const p=PETS[i];const url=location.origin+location.pathname+'?pet='+encodeURIComponent(p.name)+'#pets';const done=function(){document.getElementById('shareMsg').textContent='✓ Link to '+p.name+' copied — anyone opening it lands on this pet.';};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(done,function(){document.getElementById('shareMsg').textContent=url;});}else{document.getElementById('shareMsg').textContent=url;}}
 let posterPet=null,posterReturnFocus=null;
@@ -280,8 +297,48 @@ function copyAdopt(){const t=document.getElementById('aMsg').value;const done=fu
 function closeAdopt(){const d=document.getElementById('adlg');if(d.open)d.close();}
 document.getElementById('adlg').addEventListener('close',function(){if(adoptReturnFocus&&adoptReturnFocus.focus)adoptReturnFocus.focus();});
 document.getElementById('adlg').addEventListener('keydown',function(e){if(e.key==='Escape'){e.preventDefault();closeAdopt();}});
-function openDonate(i){cur=PETS[i];dTitle.textContent='Fund '+cur.name;dSub.textContent=cur.need+' · lag-risk '+Math.round(cur.risk*100)+'% · demo only, no real payment.';
- setFreq('once');payMsg.textContent='';dlg.showModal();}
+let detailsPet=null,detailsIndex=-1,detailsReturnFocus=null,detailsSuppressFocusRestore=false;
+const careLabel=v=>({1:'Yes',2:'No',3:'Not sure'}[v]||'Not sure');
+const healthLabel=v=>({1:'Healthy',2:'Minor injury',3:'Serious injury'}[v]||'Not sure');
+const sexLabel=v=>({1:'Male',2:'Female',3:'Mixed litter'}[v]||'Not sure');
+function openDetails(i){const p=PETS[i];if(!p)return;detailsPet=p;detailsIndex=i;detailsReturnFocus=document.activeElement;detailsSuppressFocusRestore=false;
+ const left=Math.max(0,p.goal-p.raised);const url=petUrl(p);
+ const trait=p.traitEn?(p.traitEn.charAt(0).toUpperCase()+p.traitEn.slice(1)).replace(/\.+$/,'')+'.':'';
+ const cell=(k,v)=>'<div class="dcell"><span>'+k+'</span><b>'+v+'</b></div>';
+ document.getElementById('detailsBody').innerHTML=(p.img?'<img src="'+esc(p.img)+'" alt="Photo of '+esc(p.name)+'">':'<div style="height:300px;border-radius:20px;background:#ececf0;display:grid;place-items:center;font-size:96px" aria-hidden="true">'+(p.type==1?'🐶':'🐱')+'</div>')
+ +'<p class="eyebrow">'+(p.type==1?'Dog':'Cat')+' · pet profile</p><h2 id="detTitle">'+esc(p.name)+'</h2>'
+ +(trait?'<p class="dtrait">'+esc(trait)+'</p>':'')
+ +'<p><span class="tag '+(p.risk>=.6?'hot':'')+'">lag-risk '+Math.round(p.risk*100)+'%</span> <span class="muted">predicted chance of waiting 31+ days for adoption</span></p>'
+ +'<div class="dgrid">'
+ +cell('Breed',esc(p.breed||'—'))+cell('State',esc(p.state||'—'))+cell('Age',esc(p.age)+' months')
+ +cell('Sex',sexLabel(p.gender))+cell('Colour',esc(p.color||'—'))+cell('Animals in listing',esc(p.qty||1))
+ +cell('Health',healthLabel(p.health))+cell('Vaccinated',careLabel(p.vacc))+cell('Dewormed',careLabel(p.deworm))+cell('Neutered / spayed',careLabel(p.ster))
+ +'</div>'
+ +'<p class="muted">'+esc(healthEn(p))+'</p>'
+ +'<p class="dneed">Needs: '+esc(p.need)+'</p>'
+ +'<div class="bar" role="progressbar" aria-label="Fundraising progress for '+esc(p.name)+'" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+p.raisedPct+'"><i style="width:'+p.raisedPct+'%"></i></div>'
+ +'<p class="muted" style="margin-top:8px">RM '+p.raised+' raised of RM '+p.goal+' goal ('+p.raisedPct+'%) · RM '+left+' still to raise</p>'
+ +'<div class="dlink"><b>Share '+esc(p.name)+' — direct link:</b>'+esc(url)+'</div>';
+ const d=document.getElementById('ddlg');d.setAttribute('aria-label','Details for '+p.name);
+ document.getElementById('detailsFund').setAttribute('aria-label','Fund '+p.name);
+ document.getElementById('detailsAdopt').setAttribute('aria-label','Adopt or foster '+p.name);
+ document.getElementById('detailsPoster').setAttribute('aria-label','Printable poster for '+p.name);
+ document.getElementById('detailsShare').setAttribute('aria-label','Share '+p.name);
+ document.getElementById('detailsClose').setAttribute('aria-label','Close details for '+p.name);
+ if(!d.open)d.showModal();document.getElementById('detailsFund').focus();}
+function closeDetails(){const d=document.getElementById('ddlg');if(d.open)d.close();}
+function detailAction(action){if(detailsIndex<0||!detailsPet)return;const i=detailsIndex;const trigger=detailsReturnFocus;
+ if(action==='share'){closeDetails();sharePet(i);return;}
+ detailsSuppressFocusRestore=true;closeDetails();
+ if(action==='fund'){openDonate(i);donateReturnFocus=trigger;}
+ else if(action==='adopt'){openAdopt(i);adoptReturnFocus=trigger;}
+ else if(action==='poster'){openPoster(i);posterReturnFocus=trigger;}}
+document.getElementById('ddlg').addEventListener('close',function(){if(detailsSuppressFocusRestore){detailsSuppressFocusRestore=false;return;}if(detailsReturnFocus&&detailsReturnFocus.focus)detailsReturnFocus.focus();});
+document.getElementById('ddlg').addEventListener('keydown',function(e){if(e.key==='Escape'){e.preventDefault();closeDetails();}});
+let donateReturnFocus=null;
+function openDonate(i){cur=PETS[i];donateReturnFocus=document.activeElement;dTitle.textContent='Fund '+cur.name;dSub.textContent=cur.need+' · lag-risk '+Math.round(cur.risk*100)+'% · demo only, no real payment.';
+ setFreq('once');payMsg.textContent='';if(!dlg.open)dlg.showModal();document.getElementById('freqOnce').focus();}
+document.getElementById('dlg').addEventListener('close',function(){if(donateReturnFocus&&donateReturnFocus.focus)donateReturnFocus.focus();});
 function tiersEl(){railEl();const tiers=freq==='monthly'?tiersMonthly:tiersOnce;document.getElementById('tiers').innerHTML=tiers.map(t=>`<button type="button" aria-pressed="${selTier===t[0]}" class="tier ${selTier===t[0]?'sel':''}" onclick="selTier=${t[0]};tiersEl()"><b>RM ${t[0]}${freq==='monthly'?'/month':''}</b><br><span class="muted">${t[1]}</span></button>`).join('');}
 function pay(){payMsg.textContent=freq==='monthly'?'✓ Demo: RM '+selTier+'/month pledged to '+cur.name+' (cancel anytime; first month counted below). In production this settles monthly to the verified shelter with receipt tracking.':'✓ Demo: RM '+selTier+' pledged to '+cur.name+'. In production this settles to the verified shelter with receipt tracking.';cur.raised+=selTier;cur.raisedPct=Math.min(100,Math.round(cur.raised/cur.goal*100));render();if(document.getElementById('sponsorFee').checked)payMsg.textContent+=' Adoption-fee sponsorship (up to RM100) is held in escrow for '+cur.name+' and releases only on adoption.';if(document.getElementById('poolRemainder').checked)payMsg.textContent+=' Remainder pooling is on: anything unspent when '+cur.name+' goes home moves to the next fund-first pet.';}
 const TIER_RM={'Food for 1 month':50,'Vaccination':120,'Neutering':250};
