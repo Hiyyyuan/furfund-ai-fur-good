@@ -37,12 +37,12 @@ photo; dogs lag more than cats (53.7% vs 45.1%); age is strongest.
    fixable gaps before fundraising — listings scoring 0–1 lagged at
    71.0% versus 48.3% at 4/4, standardised for species and age mix.
    
-Demo (16 pets): search, sort, save, per-pet detail profiles (breed,
+Demo (16 pets): search, sort, save, detail profiles (breed,
 health/care status, remaining need, deep link) linking to
 fund/adopt/poster/share, compare + split a gift across favourites, share,
 adopt/foster enquiries drafting rescuer messages (no personal
 data), printable A4 posters,
-receipt ledger, CSV-exportable my-listings, WCAG-AA contrast.
+receipt ledger, interactive scale calculator, WCAG-AA contrast.
 
 ## Who pays, and how money reaches shelters
 
