@@ -25,11 +25,11 @@ photo; dogs lag more than cats (53.7% vs 45.1%); age is strongest.
 ## What we built
 
 1. **Lag-risk triage.** Each listing gets a calibrated probability of
-   waiting 31+ days; the donor feed ranks by it, longest-waiting first.
+   waiting 31+ days; the donor feed ranks by it.
 2. **Concrete donation tiers.** Shelters confirm an itemised need per
    pet (RM 20 food/week, RM 50 food/month, RM 120 vaccination + deworming,
-   RM 250 neutering/vet) — a named need, not a general pool.
-3. **AI story assistant.** Drafts a warm adoption story (English/Bahasa Melayu/中文, three variants, one-tap
+   RM 250 neutering/vet).
+3. **AI story assistant.** Drafts an adoption story (English/Bahasa Melayu/中文, three variants, one-tap
    copy) from real fields — rule-based in-browser, no API key exposed;
    production uses a server-side LLM.
 4. **Shelter dashboard + listing checklist.** Rescuers list a pet in under a minute; a distilled in-browser model scores it immediately (form fields only, CV AUC 0.653 — day-one feedback with reasons and a risk band with a next action — its 65%+ band lagged 68.9% (50.3% waited 100+ days) versus 28.6% under 35%, while v5 ranks the queue), a live 4-point checklist
@@ -37,10 +37,12 @@ photo; dogs lag more than cats (53.7% vs 45.1%); age is strongest.
    fixable gaps before fundraising — listings scoring 0–1 lagged at
    71.0% versus 48.3% at 4/4, standardised for species and age mix.
    
-Demo: 16 test pets; search, sort, save, compare + split a gift across favourites, share,
+Demo (16 pets): search, sort, save, per-pet detail profiles (breed,
+health/care status, remaining need, deep link) linking to
+fund/adopt/poster/share, compare + split a gift across favourites, share,
 adopt/foster enquiries drafting rescuer messages (no personal
 data), printable A4 posters,
-receipt ledger, my-listings with CSV export, WCAG-AA contrast.
+receipt ledger, CSV-exportable my-listings, WCAG-AA contrast.
 
 ## Who pays, and how money reaches shelters
 
