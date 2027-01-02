@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FurFund — AI Fur Good</title><meta name="description" content="FurFund ranks shelter pets by lag-risk so the animals waiting longest get funded first."><style>
+<title>FurFund — AI Fur Good</title><meta name="description" content="FurFund ranks shelter pets by lag-risk so the animals waiting longest get funded first."><meta property="og:type" content="website"><meta property="og:title" content="FurFund — AI Fur Good"><meta property="og:description" content="The pets waiting longest, funded first: lag-risk triage (AUC 0.746) turns food, vet and shelter needs into small, concrete donations."><meta property="og:url" content="https://hiyyyuan.github.io/furfund-ai-fur-good/"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="FurFund — AI Fur Good"><meta name="twitter:description" content="The pets waiting longest, funded first."><style>
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,sans-serif;background:#fff;color:#111}
 .wrap{max-width:1080px;margin:0 auto;padding:24px 20px 120px}
 nav{position:fixed;left:50%;transform:translateX(-50%);bottom:22px;z-index:9;display:flex;gap:6px;padding:8px;border-radius:999px;background:rgba(255,255,255,.72);backdrop-filter:blur(22px) saturate(1.6);border:1px solid rgba(0,0,0,.08);box-shadow:0 18px 50px rgba(0,0,0,.14)}
@@ -46,7 +46,7 @@ input,select,textarea{width:100%;padding:13px 16px;border:1px solid #e5e5ea;bord
 .details .dlink b{display:block;margin-bottom:4px}
 .details-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
 #cdlg{max-width:860px}.cmpwrap{overflow-x:auto;margin-top:14px}.cmp{border-collapse:separate;border-spacing:0;width:100%;min-width:560px}.cmp th,.cmp td{text-align:left;vertical-align:top;padding:12px 14px;border-top:1px solid #eee;font-size:14px;line-height:1.45}.cmp thead th{border-top:0;background:#f5f5f7}.cmp thead th:first-child{border-radius:18px 0 0 18px}.cmp thead th:last-child{border-radius:0 18px 18px 0}.cmp img{width:100%;max-width:150px;height:96px;object-fit:cover;border-radius:14px;background:#e8e8ec;display:block;margin-bottom:8px}.cmp .best{font-weight:800}
-</style></head><body><a class="skip" href="#pets">Skip to pets needing funding</a><div class="wrap">
+.calc{background:#f5f5f7;border-radius:28px;padding:22px;margin-top:14px}.calc label{display:block;font-weight:700;font-size:14px;margin-top:14px}.calc input[type=range]{width:100%;accent-color:#111;margin:8px 0 2px;padding:0;border:0}.calc .val{font-weight:800}.calc .out{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:18px}.calc .out div{background:#fff;border-radius:20px;padding:16px}.calc .out b{font-size:24px;display:block;letter-spacing:-.02em}.calc .out span{color:#5c5c62;font-size:13px;line-height:1.45;display:block;margin-top:4px}</style></head><body><a class="skip" href="#pets">Skip to pets needing funding</a><div class="wrap">
 <p class="tag">PetFinder.my · AI Fur Good</p>
 <h1>The pets waiting longest,<br>funded first.</h1>
 <p class="sub">FurFund uses a lag-risk model trained on 14,993 real PetFinder listings to surface animals likely to wait 31+ days — then turns their food, vet and shelter needs into small, concrete donations.</p>
@@ -101,6 +101,23 @@ input,select,textarea{width:100%;padding:13px 16px;border:1px solid #e5e5ea;bord
 <div class="stats" style="margin-top:14px">
 <div class="stat"><b>Verification scales with payout</b><p class="muted">78.0% of fund-first payees hold a single queue slot, so the first RM250 needs only phone + bank-name match + receipt; ID checks start above RM250 and org documents / site visit above RM1,000 — heavy checks land on the 3–5% of payees who hold 28–34% of queue slots (notebook/verification_tiers.py). Receipts are checked at every tier before money moves.</p></div>
 </div>
+<div class="calc" id="scaleCalc"><b style="font-size:20px">Try the scale maths yourself</b>
+<p class="muted" style="margin:8px 0 0">Audience, not infrastructure, is the bottleneck — drag the sliders. Presets are the Low / Base / High conversion scenarios from COST.md (1.6% is the M+R Benchmarks ceiling, not a forecast).</p>
+<div class="seg" style="margin-top:14px" role="group" aria-label="Conversion preset">
+<button type="button" id="presetLow" aria-pressed="false" onclick="scalePreset(0.2,this)">Low 0.2%</button>
+<button type="button" id="presetBase" class="on" aria-pressed="true" onclick="scalePreset(0.5,this)">Base 0.5%</button>
+<button type="button" id="presetHigh" aria-pressed="false" onclick="scalePreset(1.6,this)">High 1.6%</button></div>
+<label>Monthly visitors <span class="val" id="mauVal">10,000</span><input id="mau" type="range" min="1000" max="100000" step="1000" value="10000" oninput="scaleCalc()"></label>
+<label>Share who donate <span class="val" id="convVal">0.5%</span><input id="conv" type="range" min="0.1" max="2" step="0.1" value="0.5" oninput="scaleCalc()"></label>
+<label>Average gift <span class="val" id="giftVal">RM 50</span><input id="gift" type="range" min="10" max="250" step="10" value="50" oninput="scaleCalc()"></label>
+<div class="out" aria-live="polite">
+<div><b id="outDonors">50</b><span>donors / month</span></div>
+<div><b id="outNet">RM 2,375</b><span>net / month after payment fees</span></div>
+<div><b id="outFood">≈27</b><span>animal-months of food (RM20/week each)</span></div>
+<div><b id="outCover">16.8%</b><span>of the food bill for 100 fund-first listings (≈RM14,111/mo)</span></div>
+</div>
+<p class="muted" id="outNeed" style="margin:14px 0 0"></p>
+<p class="muted" style="margin:8px 0 0">Assumptions, stated plainly: fees at the conservative card rate (3% + RM1 per gift — local e-wallet/DuitNow at 1.5% nets more, see above); food at our RM20/week tier; 100 queue listings ≈163 animals. Infrastructure stays ≈RM0–25 per 1,000 monthly users, so it barely moves these numbers. At 1,000 visitors, Base conversion and RM50, this reproduces COST.md exactly: RM237.50 net.</p></div>
 <div class="stats" style="margin-top:14px">
 <div class="stat"><b id="costStat">≈ RM 0–25 / 1,000 users·mo</b><p class="muted">Static hosting + images + story generation are ~RM 0 at this scale on free tiers; the real cost is payment fees (≈5% of donations via Stripe MY). Itemised in COST.md.</p></div>
 </div></section>
@@ -460,6 +477,26 @@ function checkPayout(){const v=verifyTier();const missing=[];
  vMsg.textContent='✓ Payout packet ready for review ('+v.tier+' tier).';
  vSummary.textContent='Receipt "'+f.name+'" ('+Math.max(1,Math.round(f.size/1024))+' KB, stays in your browser in this demo) supports releasing RM '+release.toLocaleString()+' of RM '+v.amt.toLocaleString()+' held'+(rest>0?'; RM '+rest.toLocaleString()+' stays held for the next receipt, or pools to the next fund-first pet if this pet is adopted early.':'.')+' The donor ledger gets the same line-by-line trail shown above.';}
 
+
+function scaleMath(mau,convPct,gift){const donors=mau*convPct/100;const netPer=Math.max(0,gift*0.97-1);const net=donors*netPer;
+ const foodMonths=net/(20*52/12);const cover=net/14111*100;
+ const mauNeeded=(convPct>0&&netPer>0)?Math.ceil(14111/(convPct/100*netPer)):Infinity;
+ return{donors:donors,netPer:netPer,net:net,foodMonths:foodMonths,cover:cover,mauNeeded:mauNeeded};}
+function scalePreset(c,btn){document.getElementById('conv').value=c;
+ ['presetLow','presetBase','presetHigh'].forEach(function(id){const b=document.getElementById(id);const on=b===btn;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');});
+ scaleCalc();}
+function scaleCalc(){const mau=+document.getElementById('mau').value,conv=+document.getElementById('conv').value,gift=+document.getElementById('gift').value;
+ const r=scaleMath(mau,conv,gift);const fmt=function(n){return Math.round(n).toLocaleString('en-MY');};
+ document.getElementById('mauVal').textContent=fmt(mau);
+ document.getElementById('convVal').textContent=conv.toFixed(1)+'%';
+ document.getElementById('giftVal').textContent='RM '+fmt(gift);
+ document.getElementById('outDonors').textContent=fmt(r.donors);
+ document.getElementById('outNet').textContent='RM '+fmt(r.net);
+ document.getElementById('outFood').textContent='\u2248'+fmt(r.foodMonths);
+ document.getElementById('outCover').textContent=r.cover.toFixed(1)+'%';
+ document.getElementById('outNeed').textContent=isFinite(r.mauNeeded)?('To cover food for 100 fund-first listings at this conversion and gift size takes \u2248'+fmt(r.mauNeeded)+' monthly visitors \u2014 that audience, not servers, is what FurFund has to earn.'):'';
+ return r;}
+scaleCalc();
 sName.addEventListener('input',function(){checkListing();instantScore();});checkListing();suggestTarget();instantScore();verifyTier();
 (function(){const pet=new URLSearchParams(location.search).get('pet');if(pet&&PETS.some(function(p){return p.name===pet;})){document.getElementById('search').value=pet;}})();
 MINE.slice().reverse().forEach(function(m){PETS.unshift(Object.assign({raised:0,raisedPct:0,img:'',deworm:3,health:1},m));});renderMine();render();
